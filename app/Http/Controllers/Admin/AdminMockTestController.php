@@ -7,6 +7,7 @@ use App\Models\AuditLog;
 use App\Models\Course;
 use App\Models\MockTest;
 use App\Models\MockTestAttempt;
+use App\Models\MockTestPurchase;
 use App\Models\MockTestQuestion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -14,11 +15,13 @@ use Illuminate\Support\Str;
 class AdminMockTestController extends Controller
 {
     /**
-     * Display listing of mock tests.
+     * Display listing of mock tests (packages & standalone tests).
      */
     public function index(Request $request)
     {
-        $query = MockTest::with('course')->withCount(['questions', 'attempts', 'purchases']);
+        $query = MockTest::whereNull('parent_id')
+            ->with('course')
+            ->withCount(['chapters', 'questions', 'attempts', 'purchases']);
 
         if ($request->filled('search')) {
             $s = trim($request->search);
@@ -41,9 +44,10 @@ class AdminMockTestController extends Controller
         $courses = Course::where('status', true)->orderBy('course_name')->get();
 
         $stats = [
-            'total'       => MockTest::count(),
-            'free'        => MockTest::where('price', '<=', 0)->count(),
-            'paid'        => MockTest::where('price', '>', 0)->count(),
+            'total'       => MockTest::whereNull('parent_id')->count(),
+            'free'        => MockTest::whereNull('parent_id')->where('price', '<=', 0)->count(),
+            'paid'        => MockTest::whereNull('parent_id')->where('price', '>', 0)->count(),
+            'chapters'    => MockTest::whereNotNull('parent_id')->count(),
             'questions'   => MockTestQuestion::count(),
             'attempts'    => MockTestAttempt::count(),
         ];
@@ -75,7 +79,19 @@ class AdminMockTestController extends Controller
             'description'        => 'nullable|string',
             'instructions'       => 'nullable|string',
             'status'             => 'required|boolean',
+            'thumbnail'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
         ]);
+
+        if ($request->hasFile('thumbnail')) {
+            $file = $request->file('thumbnail');
+            $filename = 'mt_' . time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
+            $destPath = public_path('uploads/mock_tests');
+            if (!file_exists($destPath)) {
+                mkdir($destPath, 0777, true);
+            }
+            $file->move($destPath, $filename);
+            $validated['thumbnail_image'] = 'uploads/mock_tests/' . $filename;
+        }
 
         $mockTest = MockTest::create($validated);
 
@@ -84,8 +100,8 @@ class AdminMockTestController extends Controller
             'price' => $mockTest->price,
         ]);
 
-        return redirect()->route('admin.mock-tests.questions', $mockTest->id)
-            ->with('success', "Mock Test '{$mockTest->title}' created successfully! Now add questions below.");
+        return redirect()->route('admin.mock-tests.index')
+            ->with('success', "Mock Test '{$mockTest->title}' created successfully! You can now add chapters or questions.");
     }
 
     /**
@@ -112,7 +128,19 @@ class AdminMockTestController extends Controller
             'description'        => 'nullable|string',
             'instructions'       => 'nullable|string',
             'status'             => 'required|boolean',
+            'thumbnail'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
         ]);
+
+        if ($request->hasFile('thumbnail')) {
+            $file = $request->file('thumbnail');
+            $filename = 'mt_' . time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
+            $destPath = public_path('uploads/mock_tests');
+            if (!file_exists($destPath)) {
+                mkdir($destPath, 0777, true);
+            }
+            $file->move($destPath, $filename);
+            $validated['thumbnail_image'] = 'uploads/mock_tests/' . $filename;
+        }
 
         $old = $mockTest->toArray();
         $mockTest->update($validated);
@@ -138,11 +166,118 @@ class AdminMockTestController extends Controller
     }
 
     /**
-     * Questions management for a specific mock test.
+     * Chapter / Multiple Tests Management for a parent mock test.
+     */
+    public function chapters(MockTest $mockTest)
+    {
+        $mockTest->load(['chapters.questions', 'course']);
+        $chapters = $mockTest->chapters()->withCount('questions')->get();
+
+        return view('admin.mock_tests.chapters', compact('mockTest', 'chapters'));
+    }
+
+    /**
+     * Store new Chapter under parent Mock Test.
+     */
+    public function storeChapter(Request $request, MockTest $mockTest)
+    {
+        $validated = $request->validate([
+            'chapter_no'         => 'required|integer|min:1',
+            'title'              => 'required|string|max:191',
+            'duration_minutes'   => 'required|integer|min:1|max:300',
+            'passing_percentage' => 'required|integer|min:1|max:100',
+            'description'        => 'nullable|string',
+            'instructions'       => 'nullable|string',
+            'status'             => 'required|boolean',
+            'thumbnail'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+        ]);
+
+        $thumbnailPath = null;
+        if ($request->hasFile('thumbnail')) {
+            $file = $request->file('thumbnail');
+            $filename = 'chap_' . time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
+            $destPath = public_path('uploads/mock_tests');
+            if (!file_exists($destPath)) {
+                mkdir($destPath, 0777, true);
+            }
+            $file->move($destPath, $filename);
+            $thumbnailPath = 'uploads/mock_tests/' . $filename;
+        }
+
+        $chapter = MockTest::create([
+            'parent_id'          => $mockTest->id,
+            'chapter_no'         => $validated['chapter_no'],
+            'title'              => $validated['title'],
+            'course_id'          => $mockTest->course_id,
+            'duration_minutes'   => $validated['duration_minutes'],
+            'passing_percentage' => $validated['passing_percentage'],
+            'price'              => 0.00, // Chapter unlocked via parent series
+            'description'        => $validated['description'] ?? null,
+            'instructions'       => $validated['instructions'] ?? $mockTest->instructions,
+            'status'             => $validated['status'],
+            'thumbnail_image'    => $thumbnailPath,
+        ]);
+
+        AuditLog::record('mock_test_chapter_created', $chapter, null, [
+            'parent' => $mockTest->title,
+            'chapter' => $chapter->title,
+        ]);
+
+        return redirect()->route('admin.mock-tests.chapters', $mockTest->id)
+            ->with('success', "Chapter #{$chapter->chapter_no} '{$chapter->title}' added successfully! You can now add its questions.");
+    }
+
+    /**
+     * Update Chapter under parent Mock Test.
+     */
+    public function updateChapter(Request $request, MockTest $mockTest, MockTest $chapter)
+    {
+        $validated = $request->validate([
+            'chapter_no'         => 'required|integer|min:1',
+            'title'              => 'required|string|max:191',
+            'duration_minutes'   => 'required|integer|min:1|max:300',
+            'passing_percentage' => 'required|integer|min:1|max:100',
+            'description'        => 'nullable|string',
+            'instructions'       => 'nullable|string',
+            'status'             => 'required|boolean',
+            'thumbnail'          => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+        ]);
+
+        if ($request->hasFile('thumbnail')) {
+            $file = $request->file('thumbnail');
+            $filename = 'chap_' . time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
+            $destPath = public_path('uploads/mock_tests');
+            if (!file_exists($destPath)) {
+                mkdir($destPath, 0777, true);
+            }
+            $file->move($destPath, $filename);
+            $validated['thumbnail_image'] = 'uploads/mock_tests/' . $filename;
+        }
+
+        $chapter->update($validated);
+
+        return redirect()->route('admin.mock-tests.chapters', $mockTest->id)
+            ->with('success', "Chapter #{$chapter->chapter_no} updated successfully.");
+    }
+
+    /**
+     * Delete Chapter.
+     */
+    public function destroyChapter(MockTest $mockTest, MockTest $chapter)
+    {
+        $chapterTitle = $chapter->title;
+        $chapter->delete();
+
+        return redirect()->route('admin.mock-tests.chapters', $mockTest->id)
+            ->with('success', "Chapter '{$chapterTitle}' deleted successfully.");
+    }
+
+    /**
+     * Questions management for a specific mock test / chapter.
      */
     public function questions(MockTest $mockTest)
     {
-        $mockTest->load(['course', 'questions']);
+        $mockTest->load(['course', 'questions', 'parent']);
         return view('admin.mock_tests.questions', compact('mockTest'));
     }
 
@@ -221,7 +356,7 @@ class AdminMockTestController extends Controller
      */
     public function attempts(MockTest $mockTest)
     {
-        $mockTest->load('course');
+        $mockTest->load(['course', 'parent']);
         $attempts = MockTestAttempt::with('student')
             ->where('mock_test_id', $mockTest->id)
             ->latest('completed_at')
@@ -229,5 +364,55 @@ class AdminMockTestController extends Controller
             ->paginate(20);
 
         return view('admin.mock_tests.attempts', compact('mockTest', 'attempts'));
+    }
+
+    /**
+     * Admin Orders & Revenue Hub for Mock Tests (Point 6).
+     */
+    public function orders(Request $request)
+    {
+        $status = $request->query('status');
+        $search = trim((string) $request->query('q', ''));
+
+        $query = MockTestPurchase::with(['mockTest', 'student'])->latest('id');
+
+        if (!empty($status)) {
+            $query->where('status', $status);
+        }
+
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('order_id', 'like', "%{$search}%")
+                  ->orWhere('payment_id', 'like', "%{$search}%")
+                  ->orWhere('customer_name', 'like', "%{$search}%")
+                  ->orWhere('customer_email', 'like', "%{$search}%")
+                  ->orWhere('customer_mobile', 'like', "%{$search}%")
+                  ->orWhere('access_token', 'like', "%{$search}%")
+                  ->orWhereHas('mockTest', function ($mq) use ($search) {
+                      $mq->where('title', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        $orders = $query->paginate(20)->withQueryString();
+
+        $totalRevenue = (float) MockTestPurchase::where('status', 'completed')->sum('amount_paid');
+        $totalOrders = MockTestPurchase::where('status', 'completed')->count();
+        $todayRevenue = (float) MockTestPurchase::where('status', 'completed')
+            ->whereDate('created_at', now()->today())
+            ->sum('amount_paid');
+        $todayOrders = MockTestPurchase::where('status', 'completed')
+            ->whereDate('created_at', now()->today())
+            ->count();
+
+        return view('admin.mock_tests.orders', compact(
+            'orders',
+            'status',
+            'search',
+            'totalRevenue',
+            'totalOrders',
+            'todayRevenue',
+            'todayOrders'
+        ));
     }
 }

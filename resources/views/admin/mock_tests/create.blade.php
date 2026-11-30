@@ -33,14 +33,14 @@
                     </h6>
                 </div>
                 <div class="card-body p-4">
-                    <form action="{{ route('admin.mock-tests.store') }}" method="POST">
+                    <form action="{{ route('admin.mock-tests.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <div class="row g-3">
                             <!-- Title -->
                             <div class="col-md-8">
-                                <label class="form-label fw-semibold">Mock Test Title <span class="text-danger">*</span></label>
-                                <input type="text" name="title" class="form-control" placeholder="e.g. CCC Full Syllabus Practice Mock Test #1" value="{{ old('title') }}" required>
+                                <label class="form-label fw-semibold">Mock Test Title / Package Name <span class="text-danger">*</span></label>
+                                <input type="text" name="title" class="form-control" placeholder="e.g. CCC Full Syllabus Practice Mock Test #1 or Complete CCC Test Series" value="{{ old('title') }}" required>
                             </div>
 
                             <!-- Course -->
@@ -50,11 +50,27 @@
                                     <option value="">-- Open to All Students (No Course Restriction) --</option>
                                     @foreach($courses as $c)
                                         <option value="{{ $c->id }}" {{ old('course_id') == $c->id ? 'selected' : '' }}>
-                                            {{ $c->course_name }} ({{ $c->course_code }})
+                                             {{ $c->course_name }} ({{ $c->course_code }})
                                         </option>
                                     @endforeach
                                 </select>
                                 <small class="text-muted d-block mt-1"><i class="fa-solid fa-circle-check text-success me-1"></i>Open to all students across all courses (Course tag is optional & purely informational).</small>
+                            </div>
+
+                            <!-- Thumbnail / Cover Image -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Thumbnail / Cover Image (Clickable)</label>
+                                <input type="file" name="thumbnail" class="form-control" accept="image/jpeg,image/png,image/jpg,image/webp">
+                                <small class="text-muted">Upload high-quality banner/cover image (JPEG, PNG, WebP up to 3MB). Displayed on cards & landing page.</small>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Test Status <span class="text-danger">*</span></label>
+                                <select name="status" class="form-select" required>
+                                    <option value="1" {{ old('status', '1') == '1' ? 'selected' : '' }}>Active (Visible in Store & Portal)</option>
+                                    <option value="0" {{ old('status') === '0' ? 'selected' : '' }}>Inactive / Draft</option>
+                                </select>
                             </div>
 
                             <!-- Duration -->
@@ -86,17 +102,8 @@
                                 <small class="text-success fw-semibold">Set <strong>0</strong> for Free / Unpaid test</small>
                             </div>
 
-                            <!-- Status -->
-                            <div class="col-md-6">
-                                <label class="form-label fw-semibold">Test Status <span class="text-danger">*</span></label>
-                                <select name="status" class="form-select" required>
-                                    <option value="1" {{ old('status', '1') == '1' ? 'selected' : '' }}>Active (Visible to Students)</option>
-                                    <option value="0" {{ old('status') === '0' ? 'selected' : '' }}>Inactive / Draft</option>
-                                </select>
-                            </div>
-
                             <!-- Initial Total Marks -->
-                            <div class="col-md-6">
+                            <div class="col-12">
                                 <label class="form-label fw-semibold">Initial Total Marks (Auto-updates with questions)</label>
                                 <input type="number" name="total_marks" class="form-control" value="{{ old('total_marks', 0) }}" min="0">
                             </div>

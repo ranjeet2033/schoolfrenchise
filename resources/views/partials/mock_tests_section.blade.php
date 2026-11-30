@@ -1,89 +1,104 @@
 @if(isset($mockTests) && $mockTests->isNotEmpty())
-<section class="py-5 bg-white border-top border-bottom" id="mockTestsSection">
+<section class="py-4 py-md-5 bg-white border-top border-bottom" id="mockTestsSection">
     <div class="container">
         <!-- Section Header -->
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-3 mb-md-4">
             <div>
-                <span class="dce-section-tag bg-warning-subtle text-dark mb-2 d-inline-flex align-items-center gap-1.5 px-3 py-1 rounded-pill font-monospace fw-bold" style="font-size: 0.75rem;">
+                <span class="dce-section-tag bg-warning-subtle text-dark mb-1.5 mb-md-2 d-inline-flex align-items-center gap-1.5 px-2.5 px-md-3 py-1 rounded-pill font-monospace fw-bold" style="font-size: 0.72rem;">
                     <i class="fa-solid fa-stopwatch-20 text-danger"></i> Online Exam Practice Series
                 </span>
-                <h2 class="fw-extrabold text-dark mb-1 fs-3 fs-md-2" style="letter-spacing: -0.5px;">
-                    Online Mock Tests & Assessments
+                <h2 class="fw-extrabold text-dark mb-1 fs-4 fs-md-2" style="letter-spacing: -0.5px;">
+                    Online Mock Tests &amp; Assessments
                 </h2>
                 <p class="text-muted mb-0 small fs-md-6" style="max-width: 650px;">
-                    Simulate real computer board exams with real-time countdown timer, automated grading, and instant performance analysis.
+                    Simulate real computer board exams with real-time countdown timer, chapter tests, automated grading, and instant performance analysis.
                 </p>
             </div>
-            <div class="mt-3 mt-md-0">
-                <a href="{{ route('mock-tests.index') }}" class="btn btn-outline-primary fw-bold rounded-2 px-4 shadow-sm" style="min-height: 42px; display: inline-flex; align-items: center; justify-content: center;">
+            <div class="mt-2.5 mt-md-0">
+                <a href="{{ route('mock-tests.index') }}" class="btn btn-outline-primary fw-bold rounded-pill px-3 px-md-4 shadow-sm btn-sm btn-md" style="min-height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                     View All Mock Tests <i class="fa-solid fa-arrow-right ms-2"></i>
                 </a>
             </div>
         </div>
 
-        <!-- 6 Mock Tests Cards Grid -->
-        <div class="row g-3 g-md-4">
+        <!-- 6 Mock Tests Cards 2-Column Grid on Mobile (col-6), 3-Column on Desktop (col-lg-4) -->
+        <div class="row g-2 g-md-4">
             @foreach($mockTests->take(6) as $test)
                 @php
                     $isFree = $test->isFree();
+                    $hasChapters = ($test->chapters_count ?? $test->chapters()->count()) > 0;
                 @endphp
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden d-flex flex-column transition-hover" style="border: 1px solid #e2e8f0 !important; background: #ffffff;">
-                        <!-- Top Header Bar -->
-                        <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
-                            <span class="badge {{ $isFree ? 'bg-success' : 'bg-warning text-dark' }} px-2.5 py-1.5 fw-bold rounded-pill shadow-xs">
-                                <i class="fa-solid {{ $isFree ? 'fa-gift' : 'fa-lock' }} me-1"></i>
-                                {{ $isFree ? 'FREE TEST' : 'PREMIUM (₹' . number_format($test->price, 2) . ')' }}
-                            </span>
-                            <span class="small text-muted font-monospace">
-                                <i class="fa-regular fa-clock me-1 text-primary"></i>{{ $test->duration_minutes }} Mins
-                            </span>
-                        </div>
+                <div class="col-6 col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 rounded-md-4 overflow-hidden d-flex flex-column transition-hover" style="border: 1px solid #e2e8f0 !important; background: #ffffff;">
+                        
+                        <!-- Thumbnail Cover Image (Clickable) -->
+                        @if($test->thumbnail_url)
+                            <a href="{{ route('mock-tests.show', $test->id) }}" class="d-block overflow-hidden bg-light border-bottom position-relative" style="height: 120px; max-height: 175px;">
+                                <img src="{{ $test->thumbnail_url }}" alt="{{ $test->title }}" class="w-100 h-100 object-fit-cover">
+                                <span class="position-absolute top-0 end-0 m-1.5 badge {{ $isFree ? 'bg-success' : 'bg-warning text-dark' }} px-2 py-1 fw-bold rounded-pill shadow-sm" style="font-size: 0.65rem;">
+                                    {{ $isFree ? 'FREE' : '₹' . number_format($test->price, 0) }}
+                                </span>
+                            </a>
+                        @else
+                            <!-- Top Header Bar if no thumbnail -->
+                            <div class="p-2 p-md-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+                                <span class="badge {{ $isFree ? 'bg-success' : 'bg-warning text-dark' }} px-2 py-1 fw-bold rounded-pill shadow-xs" style="font-size: 0.68rem;">
+                                    {{ $isFree ? 'FREE TEST' : '₹' . number_format($test->price, 0) }}
+                                </span>
+                                <span class="small text-muted font-monospace d-none d-sm-inline" style="font-size: 0.72rem;">
+                                    <i class="fa-regular fa-clock me-1 text-primary"></i>{{ $test->duration_minutes }}m
+                                </span>
+                            </div>
+                        @endif
 
                         <!-- Card Body -->
-                        <div class="card-body p-3 p-md-4 d-flex flex-column flex-grow-1">
-                            <div class="mb-2">
-                                @if($test->course)
-                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 font-monospace" style="font-size: 0.68rem;">
-                                        <i class="fa-solid fa-graduation-cap me-1"></i>{{ $test->course->course_name }}
+                        <div class="card-body p-2.5 p-md-3 p-lg-4 d-flex flex-column flex-grow-1">
+                            <div class="mb-1.5 d-flex align-items-center gap-1 flex-wrap">
+                                @if($hasChapters)
+                                    <span class="badge bg-primary text-white px-1.5 py-0.5 rounded font-monospace" style="font-size: 0.62rem;">
+                                        <i class="fa-solid fa-layer-group me-1"></i>{{ $test->chapters_count ?? $test->chapters()->count() }} Ch.
                                     </span>
-                                @else
-                                    <span class="badge bg-secondary-subtle text-secondary border px-2 py-1 font-monospace" style="font-size: 0.68rem;">
-                                        <i class="fa-solid fa-users me-1"></i>Open to All Students
+                                @endif
+                                @if($test->course)
+                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-1.5 py-0.5 font-monospace text-truncate" style="font-size: 0.62rem; max-width: 140px;">
+                                        {{ $test->course->course_name }}
                                     </span>
                                 @endif
                             </div>
 
-                            <h5 class="fw-bold text-dark mb-2 fs-6 fs-md-5 line-clamp-2" title="{{ $test->title }}">
-                                {{ $test->title }}
+                            <h5 class="fw-bold text-dark mb-1.5 fs-6 line-clamp-2" title="{{ $test->title }}" style="font-size: clamp(0.82rem, 1.8vw, 1.05rem); min-height: 2.4em;">
+                                <a href="{{ route('mock-tests.show', $test->id) }}" class="text-dark text-decoration-none hover-primary">
+                                    {{ $test->title }}
+                                </a>
                             </h5>
 
-                            <p class="text-muted small mb-3 flex-grow-1 line-clamp-2" style="min-height: 2.6em;">
-                                {{ $test->description ?: 'Comprehensive multiple choice mock assessment test with real-time countdown timer.' }}
+                            <p class="text-muted small mb-2 flex-grow-1 line-clamp-2 d-none d-sm-block" style="font-size: 0.75rem; min-height: 2.2em;">
+                                {{ $test->description ?: 'Multiple choice practice assessment with countdown timer.' }}
                             </p>
 
                             <!-- Mini Metrics Box -->
-                            <div class="p-2.5 rounded-3 bg-light border mb-3">
-                                <div class="row text-center g-1">
+                            <div class="p-1.5 p-md-2 rounded-2 bg-light border mb-2 mb-md-3">
+                                <div class="row text-center g-0">
                                     <div class="col-4 border-end">
-                                        <div class="text-muted" style="font-size: 0.68rem; text-transform: uppercase;">Questions</div>
-                                        <div class="fw-bold text-dark">{{ $test->questions_count }}</div>
+                                        <div class="text-muted" style="font-size: 0.60rem; text-transform: uppercase;">MCQs</div>
+                                        <div class="fw-bold text-dark small" style="font-size: 0.75rem;">{{ $test->totalQuestionsCount() }}</div>
                                     </div>
                                     <div class="col-4 border-end">
-                                        <div class="text-muted" style="font-size: 0.68rem; text-transform: uppercase;">Marks</div>
-                                        <div class="fw-bold text-primary">{{ $test->total_marks }}</div>
+                                        <div class="text-muted" style="font-size: 0.60rem; text-transform: uppercase;">Time</div>
+                                        <div class="fw-bold text-primary small" style="font-size: 0.75rem;">{{ $test->duration_minutes }}m</div>
                                     </div>
                                     <div class="col-4">
-                                        <div class="text-muted" style="font-size: 0.68rem; text-transform: uppercase;">Passing</div>
-                                        <div class="fw-bold text-success">{{ $test->passing_percentage }}%</div>
+                                        <div class="text-muted" style="font-size: 0.60rem; text-transform: uppercase;">Pass</div>
+                                        <div class="fw-bold text-success small" style="font-size: 0.75rem;">{{ $test->passing_percentage }}%</div>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Action Button -->
                             <div class="mt-auto">
-                                <a href="{{ route('mock-tests.show', $test->id) }}" class="btn btn-primary w-100 py-2.5 rounded-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2">
-                                    <i class="fa-solid fa-play"></i> Start Mock Test
+                                <a href="{{ route('mock-tests.show', $test->id) }}" class="btn btn-primary w-100 py-1.5 py-md-2 rounded-2 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-1.5" style="font-size: clamp(0.72rem, 1.4vw, 0.88rem);">
+                                    <i class="fa-solid fa-play" style="font-size: 0.70rem;"></i>
+                                    <span>{{ $hasChapters ? 'Open Series' : ($isFree ? 'Start Test' : 'Buy & Start') }}</span>
                                 </a>
                             </div>
                         </div>
@@ -93,12 +108,12 @@
         </div>
 
         @php
-            $totalCount = \App\Models\MockTest::where('status', true)->count();
+            $totalCount = \App\Models\MockTest::whereNull('parent_id')->where('status', true)->count();
         @endphp
         @if($totalCount > 6)
-            <div class="text-center mt-4 pt-2">
-                <a href="{{ route('mock-tests.index') }}" class="btn btn-outline-primary px-4 py-2.5 rounded-pill fw-bold shadow-sm">
-                    View All Mock Tests ({{ $totalCount }} Tests Available) <i class="fa-solid fa-arrow-right ms-2"></i>
+            <div class="text-center mt-3 mt-md-4 pt-1">
+                <a href="{{ route('mock-tests.index') }}" class="btn btn-outline-primary px-3 px-md-4 py-2 rounded-pill fw-bold shadow-sm small">
+                    View All Mock Tests ({{ $totalCount }} Tests Available) <i class="fa-solid fa-arrow-right ms-1"></i>
                 </a>
             </div>
         @endif

@@ -128,9 +128,22 @@
                         </a>
                     </div>
                 </div>
-                <a class="nav-link {{ request()->routeIs('admin.mock-tests*') ? 'active' : '' }}" href="{{ route('admin.mock-tests.index') }}">
-                    <i class="fa-solid fa-clipboard-question"></i> Mock Tests
+                <a class="nav-link d-flex justify-content-between align-items-center {{ request()->routeIs('admin.mock-tests*') ? '' : 'collapsed' }}"
+                   data-bs-toggle="collapse" href="#mockTestsCollapse" role="button"
+                   aria-expanded="{{ request()->routeIs('admin.mock-tests*') ? 'true' : 'false' }}">
+                    <span><i class="fa-solid fa-clipboard-question"></i> Mock Tests</span>
+                    <i class="fa-solid fa-chevron-down small"></i>
                 </a>
+                <div class="collapse {{ request()->routeIs('admin.mock-tests*') ? 'show' : '' }}" id="mockTestsCollapse">
+                    <div class="ps-3 py-1 bg-dark bg-opacity-25 rounded-2 my-1">
+                        <a class="nav-link py-1 small {{ request()->routeIs('admin.mock-tests.index') || request()->routeIs('admin.mock-tests.create') || request()->routeIs('admin.mock-tests.edit') || request()->routeIs('admin.mock-tests.chapters') || request()->routeIs('admin.mock-tests.questions') ? 'active fw-bold' : '' }}" href="{{ route('admin.mock-tests.index') }}">
+                            <i class="fa-solid fa-list-check me-2" style="font-size: 0.8rem;"></i> All Mock Tests
+                        </a>
+                        <a class="nav-link py-1 small {{ request()->routeIs('admin.mock-tests.orders') ? 'active fw-bold' : '' }}" href="{{ route('admin.mock-tests.orders') }}">
+                            <i class="fa-solid fa-receipt me-2" style="font-size: 0.8rem;"></i> Orders & Revenue
+                        </a>
+                    </div>
+                </div>
                 <a class="nav-link {{ request()->routeIs('admin.materials*') ? 'active' : '' }}" href="{{ Route::has('admin.materials.index') ? route('admin.materials.index') : '#' }}">
                     <i class="fa-solid fa-file-pdf"></i> Study Materials
                 </a>

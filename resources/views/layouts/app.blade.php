@@ -210,6 +210,11 @@
                                         <i class="fa-solid fa-stopwatch-20 text-warning me-2"></i>Online Mock Tests
                                     </a>
                                 </li>
+                                <li>
+                                    <a class="dropdown-item py-2" href="{{ route('mock-tests.my-purchases') }}">
+                                        <i class="fa-solid fa-receipt text-success me-2"></i>My Purchases
+                                    </a>
+                                </li>
                             </ul>
                         </li>
 

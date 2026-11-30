@@ -158,6 +158,7 @@ Route::get('/store/watch/video/{accessToken}', [DigitalStoreController::class, '
 
 // 6.2 Public Mock Tests (Zero login required - open to all visitors & students, exactly like PDF store)
 Route::get('/mock-tests', [PublicMockTestController::class, 'index'])->name('mock-tests.index');
+Route::get('/mock-tests/my-purchases', [PublicMockTestController::class, 'myPurchases'])->name('mock-tests.my-purchases');
 Route::get('/mock-tests/{mock_test}', [PublicMockTestController::class, 'show'])->name('mock-tests.show');
 Route::post('/mock-tests/{mock_test}/guest-start', [PublicMockTestController::class, 'guestStart'])->name('mock-tests.guest-start');
 Route::post('/mock-tests/{mock_test}/checkout/initiate', [PublicMockTestController::class, 'checkoutInitiate'])->name('mock-tests.checkout.initiate');
@@ -296,6 +297,11 @@ Route::middleware(['role:super_admin,admin'])->prefix('admin')->name('admin.')->
     Route::resource('exams', AdminExamController::class);
 
     // Module 6B: Online Mock Tests
+    Route::get('/mock-tests/orders', [AdminMockTestController::class, 'orders'])->name('mock-tests.orders');
+    Route::get('/mock-tests/{mock_test}/chapters', [AdminMockTestController::class, 'chapters'])->name('mock-tests.chapters');
+    Route::post('/mock-tests/{mock_test}/chapters', [AdminMockTestController::class, 'storeChapter'])->name('mock-tests.chapters.store');
+    Route::put('/mock-tests/{mock_test}/chapters/{chapter}', [AdminMockTestController::class, 'updateChapter'])->name('mock-tests.chapters.update');
+    Route::delete('/mock-tests/{mock_test}/chapters/{chapter}', [AdminMockTestController::class, 'destroyChapter'])->name('mock-tests.chapters.destroy');
     Route::get('/mock-tests/{mock_test}/questions', [AdminMockTestController::class, 'questions'])->name('mock-tests.questions');
     Route::post('/mock-tests/{mock_test}/questions', [AdminMockTestController::class, 'storeQuestion'])->name('mock-tests.questions.store');
     Route::put('/mock-tests/{mock_test}/questions/{question}', [AdminMockTestController::class, 'updateQuestion'])->name('mock-tests.questions.update');

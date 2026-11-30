@@ -18,8 +18,11 @@
             </nav>
         </div>
         <div class="d-flex gap-2">
+            <a href="{{ route('admin.mock-tests.orders') }}" class="btn btn-outline-success rounded-2 shadow-sm fw-semibold">
+                <i class="fa-solid fa-receipt me-1"></i> Orders & Revenue
+            </a>
             <a href="{{ route('admin.mock-tests.create') }}" class="btn btn-primary rounded-2 shadow-sm fw-semibold">
-                <i class="fa-solid fa-plus-circle me-1"></i> Create Mock Test
+                <i class="fa-solid fa-plus-circle me-1"></i> Create Mock Test / Series
             </a>
         </div>
     </div>
@@ -143,8 +146,30 @@
                     @forelse($mockTests as $test)
                     <tr>
                         <td class="ps-3">
-                            <div class="fw-bold text-dark fs-6">{{ $test->title }}</div>
-                            <div class="small text-muted font-monospace">Slug: {{ $test->slug }}</div>
+                            <div class="d-flex align-items-center gap-3">
+                                @if($test->thumbnail_url)
+                                    <a href="{{ route('mock-tests.show', $test->id) }}" target="_blank" title="Click to view">
+                                        <img src="{{ $test->thumbnail_url }}" alt="{{ $test->title }}" class="rounded border shadow-sm" style="width: 58px; height: 40px; object-fit: cover;">
+                                    </a>
+                                @else
+                                    <div class="rounded border bg-light d-flex align-items-center justify-content-center text-secondary shadow-sm" style="width: 58px; height: 40px;">
+                                        <i class="fa-solid fa-file-lines fa-lg"></i>
+                                    </div>
+                                @endif
+                                <div>
+                                    <div class="fw-bold text-dark fs-6 d-flex align-items-center flex-wrap gap-1">
+                                        <a href="{{ route('mock-tests.show', $test->id) }}" target="_blank" class="text-dark text-decoration-none hover-primary">
+                                            {{ $test->title }}
+                                        </a>
+                                        @if($test->chapters_count > 0)
+                                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle small px-2">
+                                                <i class="fa-solid fa-layer-group me-1"></i>{{ $test->chapters_count }} Chapters
+                                            </span>
+                                        @endif
+                                    </div>
+                                    <div class="small text-muted font-monospace">Slug: {{ $test->slug }}</div>
+                                </div>
+                            </div>
                         </td>
                         <td>
                             @if($test->course)
@@ -160,7 +185,7 @@
                         </td>
                         <td>
                             <div>
-                                <strong class="text-primary">{{ $test->questions_count }}</strong> Questions
+                                <strong class="text-primary">{{ $test->totalQuestionsCount() }}</strong> Questions
                             </div>
                             <div class="small text-muted">Total: {{ $test->total_marks }} Marks</div>
                         </td>
@@ -186,17 +211,20 @@
                             @endif
                         </td>
                         <td class="text-end pe-3">
-                            <div class="d-flex justify-content-end gap-1">
+                            <div class="d-flex justify-content-end gap-1 flex-wrap">
+                                <a href="{{ route('admin.mock-tests.chapters', $test->id) }}" class="btn btn-sm btn-outline-info" title="Manage Chapters ({{ $test->chapters_count }})">
+                                    <i class="fa-solid fa-layer-group me-1"></i> Chapters ({{ $test->chapters_count }})
+                                </a>
                                 <a href="{{ route('admin.mock-tests.questions', $test->id) }}" class="btn btn-sm btn-outline-primary" title="Manage Questions ({{ $test->questions_count }})">
                                     <i class="fa-solid fa-list-check me-1"></i> Questions ({{ $test->questions_count }})
                                 </a>
-                                <a href="{{ route('admin.mock-tests.attempts', $test->id) }}" class="btn btn-sm btn-outline-info" title="View Student Results">
+                                <a href="{{ route('admin.mock-tests.attempts', $test->id) }}" class="btn btn-sm btn-outline-secondary" title="View Student Results">
                                     <i class="fa-solid fa-square-poll-vertical"></i>
                                 </a>
                                 <a href="{{ route('admin.mock-tests.edit', $test->id) }}" class="btn btn-sm btn-outline-secondary" title="Edit Mock Test">
                                     <i class="fa-solid fa-pen"></i>
                                 </a>
-                                <form action="{{ route('admin.mock-tests.destroy', $test->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this mock test and all its questions?');" class="d-inline">
+                                <form action="{{ route('admin.mock-tests.destroy', $test->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this mock test, its chapters, and all questions?');" class="d-inline">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">

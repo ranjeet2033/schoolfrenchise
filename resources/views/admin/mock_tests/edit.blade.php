@@ -36,14 +36,14 @@
                     </h6>
                 </div>
                 <div class="card-body p-4">
-                    <form action="{{ route('admin.mock-tests.update', $mockTest->id) }}" method="POST">
+                    <form action="{{ route('admin.mock-tests.update', $mockTest->id) }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
 
                         <div class="row g-3">
                             <!-- Title -->
                             <div class="col-md-8">
-                                <label class="form-label fw-semibold">Mock Test Title <span class="text-danger">*</span></label>
+                                <label class="form-label fw-semibold">Mock Test Title / Package Name <span class="text-danger">*</span></label>
                                 <input type="text" name="title" class="form-control" value="{{ old('title', $mockTest->title) }}" required>
                             </div>
 
@@ -59,6 +59,28 @@
                                     @endforeach
                                 </select>
                                 <small class="text-muted d-block mt-1"><i class="fa-solid fa-circle-check text-success me-1"></i>Open to all students across all courses (Course tag is optional & purely informational).</small>
+                            </div>
+
+                            <!-- Thumbnail / Cover Image -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Cover / Thumbnail Image (Clickable)</label>
+                                <input type="file" name="thumbnail" class="form-control" accept="image/jpeg,image/png,image/jpg,image/webp">
+                                @if($mockTest->thumbnail_url)
+                                    <div class="mt-2 d-flex align-items-center gap-2">
+                                        <img src="{{ $mockTest->thumbnail_url }}" alt="Cover" class="rounded border" style="width: 80px; height: 50px; object-fit: cover;">
+                                        <span class="small text-muted">Current cover preview</span>
+                                    </div>
+                                @endif
+                                <small class="text-muted">Upload to replace existing image. Recommended 16:9 or 4:3 (JPEG, PNG, WebP up to 3MB).</small>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Test Status <span class="text-danger">*</span></label>
+                                <select name="status" class="form-select" required>
+                                    <option value="1" {{ old('status', $mockTest->status) ? 'selected' : '' }}>Active (Visible to Students)</option>
+                                    <option value="0" {{ !old('status', $mockTest->status) ? 'selected' : '' }}>Inactive / Draft</option>
+                                </select>
                             </div>
 
                             <!-- Duration -->
@@ -89,13 +111,10 @@
                                 <small class="text-success fw-semibold">Set <strong>0</strong> for Free / Unpaid test</small>
                             </div>
 
-                            <!-- Status -->
-                            <div class="col-md-6">
-                                <label class="form-label fw-semibold">Test Status <span class="text-danger">*</span></label>
-                                <select name="status" class="form-select" required>
-                                    <option value="1" {{ old('status', $mockTest->status) ? 'selected' : '' }}>Active (Visible to Students)</option>
-                                    <option value="0" {{ !old('status', $mockTest->status) ? 'selected' : '' }}>Inactive / Draft</option>
-                                </select>
+                            <!-- Initial Total Marks -->
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Total Marks</label>
+                                <input type="number" name="total_marks" class="form-control" value="{{ old('total_marks', $mockTest->total_marks) }}" min="0">
                             </div>
 
                             <!-- Total Marks -->

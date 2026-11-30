@@ -512,7 +512,34 @@
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-2 mt-3 mt-lg-0">
                     <li class="nav-item"><a class="nav-link fw-semibold" href="#about">About Centre</a></li>
                     <li class="nav-item"><a class="nav-link fw-semibold" href="#courses">Courses</a></li>
-                    <li class="nav-item"><a class="nav-link fw-semibold" href="#digital-store">E-Books & Videos</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link fw-semibold dropdown-toggle" href="#" id="centreStoreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-book-open text-primary me-1"></i> E-Books &amp; Videos
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 p-2" aria-labelledby="centreStoreDropdown">
+                            <li>
+                                <a class="dropdown-item rounded-2 py-2 small fw-semibold" href="#digital-store">
+                                    <i class="fa-solid fa-file-pdf text-danger me-2"></i>E-Books &amp; Video Courses
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item rounded-2 py-2 small fw-semibold" href="#mockTestsSection">
+                                    <i class="fa-solid fa-stopwatch-20 text-warning me-2"></i>Online Mock Tests
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider my-1"></li>
+                            <li>
+                                <a class="dropdown-item rounded-2 py-2 small fw-semibold text-primary" href="{{ route('mock-tests.index') }}">
+                                    <i class="fa-solid fa-layer-group me-2"></i>All Mock Tests Catalog
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item rounded-2 py-2 small fw-semibold text-muted" href="{{ route('mock-tests.my-purchases') }}">
+                                    <i class="fa-solid fa-receipt me-2"></i>My Purchases
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
                     <li class="nav-item"><a class="nav-link fw-semibold" href="#facilities">Facilities</a></li>
                     <li class="nav-item"><a class="nav-link fw-semibold" href="#gallery">Gallery</a></li>
                     <li class="nav-item"><a class="nav-link fw-semibold" href="#contact">Contact</a></li>

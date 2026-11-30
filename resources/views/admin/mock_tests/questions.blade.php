@@ -24,9 +24,15 @@
             <button type="button" class="btn btn-primary rounded-2 shadow-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#addQuestionModal">
                 <i class="fa-solid fa-plus-circle me-1"></i> Add Question
             </button>
-            <a href="{{ route('admin.mock-tests.index') }}" class="btn btn-outline-secondary rounded-2">
-                <i class="fa-solid fa-arrow-left me-1"></i> Back to Mock Tests
-            </a>
+            @if($mockTest->parent_id)
+                <a href="{{ route('admin.mock-tests.chapters', $mockTest->parent_id) }}" class="btn btn-outline-secondary rounded-2">
+                    <i class="fa-solid fa-arrow-left me-1"></i> Back to Chapters
+                </a>
+            @else
+                <a href="{{ route('admin.mock-tests.index') }}" class="btn btn-outline-secondary rounded-2">
+                    <i class="fa-solid fa-arrow-left me-1"></i> Back to Mock Tests
+                </a>
+            @endif
         </div>
     </div>
 

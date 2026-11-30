@@ -25,6 +25,61 @@ class PublicMockTestController extends Controller
     }
 
     /**
+     * Helper to verify if user has access to a mock test or its parent series.
+     */
+    protected function isTestUnlocked(Request $request, MockTest $mockTest, &$matchedPurchase = null): bool
+    {
+        if ($mockTest->isFree()) {
+            return true;
+        }
+
+        $student = (Auth::check() && Auth::user()->isStudent()) ? Auth::user()->student : null;
+
+        // Check student enrolment purchase
+        if ($student && $mockTest->isPurchasedByStudent($student->id)) {
+            return true;
+        }
+
+        // Check direct or parent session unlock
+        if ($request->session()->has('mock_test_unlocked_' . $mockTest->id)) {
+            return true;
+        }
+        if ($mockTest->parent_id && $request->session()->has('mock_test_unlocked_' . $mockTest->parent_id)) {
+            return true;
+        }
+
+        // Check token from request
+        $token = $request->query('token');
+        if ($token) {
+            $testIds = [$mockTest->id];
+            if ($mockTest->parent_id) {
+                $testIds[] = $mockTest->parent_id;
+            }
+
+            $purchase = MockTestPurchase::whereIn('mock_test_id', $testIds)
+                ->where('access_token', $token)
+                ->where('status', 'completed')
+                ->first();
+
+            if ($purchase) {
+                $matchedPurchase = $purchase;
+                $request->session()->put('mock_test_unlocked_' . $mockTest->id, $token);
+                if ($mockTest->parent_id) {
+                    $request->session()->put('mock_test_unlocked_' . $mockTest->parent_id, $token);
+                }
+                $request->session()->put('mock_test_user_' . $mockTest->id, [
+                    'name'   => $purchase->customer_name,
+                    'email'  => $purchase->customer_email,
+                    'mobile' => $purchase->customer_mobile,
+                ]);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Public Catalog of Mock Tests.
      */
     public function index(Request $request)
@@ -32,7 +87,11 @@ class PublicMockTestController extends Controller
         $tab = $request->query('tab', 'all');
         $search = trim((string) $request->query('q', ''));
 
-        $query = MockTest::where('status', true)->with('course')->withCount('questions');
+        // Display top-level test series & standalone tests
+        $query = MockTest::whereNull('parent_id')
+            ->where('status', true)
+            ->with(['course', 'chapters.questions'])
+            ->withCount(['questions', 'chapters']);
 
         if (!empty($search)) {
             $query->where(function ($q) use ($search) {
@@ -66,9 +125,9 @@ class PublicMockTestController extends Controller
         }
 
         $stats = [
-            'total_available' => MockTest::where('status', true)->count(),
-            'free_count'      => MockTest::where('status', true)->where('price', '<=', 0)->count(),
-            'paid_count'      => MockTest::where('status', true)->where('price', '>', 0)->count(),
+            'total_available' => MockTest::whereNull('parent_id')->where('status', true)->count(),
+            'free_count'      => MockTest::whereNull('parent_id')->where('status', true)->where('price', '<=', 0)->count(),
+            'paid_count'      => MockTest::whereNull('parent_id')->where('status', true)->where('price', '>', 0)->count(),
             'my_attempts'     => $student ? MockTestAttempt::where('student_id', $student->id)->count() : 0,
             'passed_tests'    => $student ? MockTestAttempt::where('student_id', $student->id)->where('is_passed', true)->count() : 0,
         ];
@@ -88,7 +147,7 @@ class PublicMockTestController extends Controller
     }
 
     /**
-     * Public Mock Test Overview & Instructions.
+     * Public Mock Test / Series Overview & Chapter Listing.
      */
     public function show(Request $request, $idOrSlug)
     {
@@ -96,25 +155,23 @@ class PublicMockTestController extends Controller
             ->where(function ($q) use ($idOrSlug) {
                 $q->where('id', $idOrSlug)->orWhere('slug', $idOrSlug);
             })
-            ->with(['course', 'questions'])
+            ->with(['course', 'questions', 'chapters.questions', 'parent'])
             ->firstOrFail();
 
         $student = (Auth::check() && Auth::user()->isStudent()) ? Auth::user()->student : null;
 
         // Check if unlocked / purchased
-        $isUnlocked = false;
-        if ($mockTest->isFree()) {
-            $isUnlocked = true;
-        } elseif ($student && $mockTest->isPurchasedByStudent($student->id)) {
-            $isUnlocked = true;
-        } elseif ($request->session()->has('mock_test_unlocked_' . $mockTest->id)) {
-            $isUnlocked = true;
-        }
+        $isUnlocked = $this->isTestUnlocked($request, $mockTest);
 
         // Student's previous attempts if logged in
         $attempts = collect();
         if ($student) {
-            $attempts = MockTestAttempt::where('mock_test_id', $mockTest->id)
+            $testIds = [$mockTest->id];
+            if ($mockTest->chapters->isNotEmpty()) {
+                $testIds = array_merge($testIds, $mockTest->chapters->pluck('id')->toArray());
+            }
+
+            $attempts = MockTestAttempt::whereIn('mock_test_id', $testIds)
                 ->where('student_id', $student->id)
                 ->latest('id')
                 ->get();
@@ -159,6 +216,14 @@ class PublicMockTestController extends Controller
             'mobile' => $validated['customer_mobile'],
             'email'  => $validated['customer_email'] ?? '',
         ]);
+
+        if ($mockTest->parent_id) {
+            $request->session()->put('mock_test_user_' . $mockTest->parent_id, [
+                'name'   => $validated['customer_name'],
+                'mobile' => $validated['customer_mobile'],
+                'email'  => $validated['customer_email'] ?? '',
+            ]);
+        }
 
         return redirect()->route('mock-tests.start', $mockTest->id);
     }
@@ -280,7 +345,7 @@ class PublicMockTestController extends Controller
             'status'       => 'completed',
         ]);
 
-        // Save session unlock
+        // Save session unlock for this mock test
         $request->session()->put('mock_test_unlocked_' . $mockTest->id, $accessToken);
         $request->session()->put('mock_test_user_' . $mockTest->id, [
             'name'   => $purchase->customer_name,
@@ -288,31 +353,43 @@ class PublicMockTestController extends Controller
             'mobile' => $purchase->customer_mobile,
         ]);
 
+        // Also unlock child chapters if this is a series
+        foreach ($mockTest->chapters as $chap) {
+            $request->session()->put('mock_test_unlocked_' . $chap->id, $accessToken);
+            $request->session()->put('mock_test_user_' . $chap->id, [
+                'name'   => $purchase->customer_name,
+                'email'  => $purchase->customer_email,
+                'mobile' => $purchase->customer_mobile,
+            ]);
+        }
+
+        // Determine destination: If series with chapters, redirect to package overview with chapters unlocked, else to start
+        $destUrl = ($mockTest->chapters()->count() > 0)
+            ? route('mock-tests.show', $mockTest->id)
+            : route('mock-tests.start', $mockTest->id);
+
         return response()->json([
             'success'      => true,
-            'redirect_url' => route('mock-tests.start', $mockTest->id),
+            'redirect_url' => $destUrl,
         ]);
     }
 
     /**
-     * Interactive Quiz Screen (Taking the mock test).
+     * Interactive Quiz Screen (Taking the mock test / chapter).
      */
     public function start(Request $request, MockTest $mockTest)
     {
-        $student = (Auth::check() && Auth::user()->isStudent()) ? Auth::user()->student : null;
+        $mockTest->load(['parent', 'course']);
 
-        // Access verification
-        $isUnlocked = false;
-        if ($mockTest->isFree()) {
-            $isUnlocked = true;
-        } elseif ($student && $mockTest->isPurchasedByStudent($student->id)) {
-            $isUnlocked = true;
-        } elseif ($request->session()->has('mock_test_unlocked_' . $mockTest->id)) {
-            $isUnlocked = true;
+        // If this mock test is a package containing chapters and has NO direct questions, redirect to chapter selection
+        if ($mockTest->chapters()->count() > 0 && $mockTest->questions()->count() === 0) {
+            return redirect()->route('mock-tests.show', $mockTest->id)
+                ->with('info', 'Please choose a chapter below to start the test.');
         }
 
-        if (!$isUnlocked) {
-            return redirect()->route('mock-tests.show', $mockTest->id)
+        if (!$this->isTestUnlocked($request, $mockTest)) {
+            $parentTest = $mockTest->parent ?: $mockTest;
+            return redirect()->route('mock-tests.show', $parentTest->id)
                 ->with('error', 'This is a premium mock test. Please complete payment to unlock.');
         }
 
@@ -323,12 +400,17 @@ class PublicMockTestController extends Controller
             ->get();
 
         if ($questions->isEmpty()) {
-            return redirect()->route('mock-tests.show', $mockTest->id)
+            $backRoute = $mockTest->parent_id ? route('mock-tests.show', $mockTest->parent_id) : route('mock-tests.show', $mockTest->id);
+            return redirect($backRoute)
                 ->with('error', 'This mock test does not have any questions yet. Please check back later.');
         }
 
+        $student = (Auth::check() && Auth::user()->isStudent()) ? Auth::user()->student : null;
+
         // Candidate details
-        $guestUser = $request->session()->get('mock_test_user_' . $mockTest->id, []);
+        $guestUser = $request->session()->get('mock_test_user_' . $mockTest->id)
+            ?? ($mockTest->parent_id ? $request->session()->get('mock_test_user_' . $mockTest->parent_id) : []);
+
         $candidateName = $student?->full_name ?? ($guestUser['name'] ?? 'Candidate');
 
         $attemptNumber = 1;
@@ -355,21 +437,11 @@ class PublicMockTestController extends Controller
      */
     public function submit(Request $request, MockTest $mockTest)
     {
-        $student = (Auth::check() && Auth::user()->isStudent()) ? Auth::user()->student : null;
-
-        // Access check
-        $isUnlocked = false;
-        if ($mockTest->isFree()) {
-            $isUnlocked = true;
-        } elseif ($student && $mockTest->isPurchasedByStudent($student->id)) {
-            $isUnlocked = true;
-        } elseif ($request->session()->has('mock_test_unlocked_' . $mockTest->id)) {
-            $isUnlocked = true;
-        }
-
-        if (!$isUnlocked) {
+        if (!$this->isTestUnlocked($request, $mockTest)) {
             abort(403, 'Unauthorized access to mock test.');
         }
+
+        $student = (Auth::check() && Auth::user()->isStudent()) ? Auth::user()->student : null;
 
         $studentAnswers = $request->input('answers', []);
         $questions = $mockTest->questions()->get();
@@ -417,10 +489,12 @@ class PublicMockTestController extends Controller
         $percentage = round(($totalScore / $maxPossibleScore) * 100, 2);
         $isPassed = $percentage >= $mockTest->passing_percentage;
 
-        $guestUser = $request->session()->get('mock_test_user_' . $mockTest->id, []);
+        $guestUser = $request->session()->get('mock_test_user_' . $mockTest->id)
+            ?? ($mockTest->parent_id ? $request->session()->get('mock_test_user_' . $mockTest->parent_id) : []);
+
         $customerName = $student?->full_name ?? ($guestUser['name'] ?? 'Candidate');
         $customerEmail = $student?->email ?? ($guestUser['email'] ?? null);
-        $customerMobile = $student?->mobile ?? ($guestUser['mobile'] ?? null);
+        $customerMobile = $student?->mobile_number ?? ($guestUser['mobile'] ?? null);
 
         $attemptNumber = 1;
         if ($student) {
@@ -429,13 +503,16 @@ class PublicMockTestController extends Controller
                 ->count() + 1;
         }
 
+        $accessToken = $request->session()->get('mock_test_unlocked_' . $mockTest->id)
+            ?? ($mockTest->parent_id ? $request->session()->get('mock_test_unlocked_' . $mockTest->parent_id) : null);
+
         $attempt = MockTestAttempt::create([
             'mock_test_id'        => $mockTest->id,
             'student_id'          => $student?->id,
             'customer_name'       => $customerName,
             'customer_email'      => $customerEmail,
             'customer_mobile'     => $customerMobile,
-            'access_token'        => $request->session()->get('mock_test_unlocked_' . $mockTest->id),
+            'access_token'        => $accessToken,
             'attempt_number'      => $attemptNumber,
             'total_questions'     => $totalQuestions,
             'attempted_questions' => $attemptedQuestions,
@@ -459,12 +536,55 @@ class PublicMockTestController extends Controller
      */
     public function result(Request $request, MockTestAttempt $attempt)
     {
-        $attempt->load(['mockTest.course', 'student.centre']);
+        $attempt->load(['mockTest.course', 'student.centre', 'mockTest.parent']);
         $mockTest = $attempt->mockTest;
         $student = $attempt->student;
 
         $layout = $this->getLayout();
 
         return view('pages.mock_tests.result', compact('attempt', 'mockTest', 'student', 'layout'));
+    }
+
+    /**
+     * My Purchases Portal for Mock Tests (Point 3).
+     * Candidates can enter Mobile, Email, or Access Token to see all their purchased mock tests.
+     */
+    public function myPurchases(Request $request)
+    {
+        $student = (Auth::check() && Auth::user()->isStudent()) ? Auth::user()->student : null;
+        $query = trim((string) $request->input('query', ''));
+
+        // If query is empty and logged in as student, pre-fill with mobile or email
+        if (empty($query) && $student) {
+            $query = $student->mobile_number ?: $student->email;
+        }
+
+        $purchases = collect();
+
+        if (!empty($query)) {
+            $purchases = MockTestPurchase::with(['mockTest.chapters', 'mockTest.course'])
+                ->where('status', 'completed')
+                ->where(function ($q) use ($query, $student) {
+                    $q->where('customer_mobile', $query)
+                      ->orWhere('customer_email', $query)
+                      ->orWhere('access_token', $query)
+                      ->orWhere('order_id', $query)
+                      ->orWhere('payment_id', $query);
+
+                    if ($student) {
+                        $q->orWhere('student_id', $student->id);
+                    }
+                })
+                ->latest()
+                ->get();
+
+            if ($purchases->isEmpty()) {
+                session()->flash('not_found', "No mock test purchases found matching '{$query}'. Please check your mobile number or email address.");
+            }
+        }
+
+        $layout = $this->getLayout();
+
+        return view('pages.mock_tests.my_purchases', compact('purchases', 'query', 'student', 'layout'));
     }
 }

@@ -97,9 +97,10 @@ class FranchiseLandingController extends Controller
 
         $courses = Course::with('category')->where('status', true)->orderBy('course_code')->get();
         $digitalProducts = DigitalProduct::active()->orderBy('sort_order')->get();
-        $mockTests = MockTest::where('status', true)
-            ->with('course')
-            ->withCount('questions')
+        $mockTests = MockTest::whereNull('parent_id')
+            ->where('status', true)
+            ->with(['course', 'chapters'])
+            ->withCount(['questions', 'chapters'])
             ->latest('id')
             ->take(6)
             ->get();

@@ -1060,6 +1060,12 @@
                             </a>
                         </li>
                         <li>
+                            <a href="{{ route('mock-tests.my-purchases') }}" class="student-drawer-link py-2 {{ request()->routeIs('mock-tests.my-purchases') ? 'active' : '' }}">
+                                <i class="fa-solid fa-receipt text-success me-2"></i>
+                                <span>My Purchased Mock Tests</span>
+                            </a>
+                        </li>
+                        <li>
                             <a href="{{ route('student.study-materials') }}" class="student-drawer-link py-2 {{ request()->routeIs('student.study-materials*') ? 'active' : '' }}">
                                 <i class="fa-solid fa-folder-open text-info me-2"></i>
                                 <span>Study Materials &amp; Notes</span>
@@ -1237,6 +1243,16 @@
                                     <div>
                                         <div class="fw-bold">Online Mock Tests</div>
                                         <div class="text-muted" style="font-size: 0.70rem;">Exam practice tests &amp; instant results</div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider my-1"></li>
+                            <li>
+                                <a class="dropdown-item py-2 d-flex align-items-center" href="{{ route('mock-tests.my-purchases') }}">
+                                    <i class="fa-solid fa-receipt text-success me-2.5 fs-6"></i>
+                                    <div>
+                                        <div class="fw-bold">My Purchased Mock Tests</div>
+                                        <div class="text-muted" style="font-size: 0.70rem;">View all your test orders &amp; chapters</div>
                                     </div>
                                 </a>
                             </li>

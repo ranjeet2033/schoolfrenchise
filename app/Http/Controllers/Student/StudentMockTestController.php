@@ -22,7 +22,10 @@ class StudentMockTestController extends Controller
     public function index(Request $request)
     {
         $student = $this->getStudent();
-        $query = MockTest::where('status', true)->with('course')->withCount('questions');
+        $query = MockTest::whereNull('parent_id')
+            ->where('status', true)
+            ->with(['course', 'chapters.questions'])
+            ->withCount(['questions', 'chapters']);
 
         $tab = $request->input('tab', 'all');
 
@@ -68,7 +71,7 @@ class StudentMockTestController extends Controller
     public function show(MockTest $mockTest)
     {
         $student = $this->getStudent();
-        $mockTest->load(['course', 'questions']);
+        $mockTest->load(['course', 'questions', 'chapters.questions', 'parent']);
 
         $isPurchased = $mockTest->isPurchasedByStudent($student->id);
         $attempts = MockTestAttempt::where('mock_test_id', $mockTest->id)

@@ -32,6 +32,15 @@
         <div class="row g-4">
             <!-- Left Column: Details & Instructions -->
             <div class="col-12 col-lg-8 order-2 order-lg-1">
+                <!-- Cover Banner Image (Clickable) -->
+                @if($mockTest->thumbnail_url)
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-white">
+                        <a href="{{ $mockTest->thumbnail_url }}" target="_blank" title="View Full Cover Image">
+                            <img src="{{ $mockTest->thumbnail_url }}" alt="{{ $mockTest->title }}" class="w-100 object-fit-cover" style="max-height: 320px; object-position: center;">
+                        </a>
+                    </div>
+                @endif
+
                 <!-- Test Card -->
                 <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
                     <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
@@ -39,6 +48,11 @@
                             <i class="fa-solid {{ $mockTest->isFree() ? 'fa-gift' : 'fa-lock' }} me-1"></i>
                             {{ $mockTest->isFree() ? 'FREE MOCK TEST' : 'PREMIUM TEST — ₹' . number_format($mockTest->price, 2) }}
                         </span>
+                        @if($mockTest->chapters->isNotEmpty())
+                            <span class="badge bg-primary text-white px-2.5 py-1.5 rounded-pill font-monospace">
+                                <i class="fa-solid fa-layer-group me-1"></i>Series: {{ $mockTest->chapters->count() }} Chapter Tests
+                            </span>
+                        @endif
                         @if($mockTest->course)
                             <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2.5 py-1.5 rounded-pill font-monospace">
                                 <i class="fa-solid fa-graduation-cap me-1"></i>{{ $mockTest->course->course_name }}
@@ -71,7 +85,7 @@
                             <div class="p-3 rounded-3 bg-light border">
                                 <i class="fa-solid fa-list-ol fa-2x text-info mb-1 d-block"></i>
                                 <div class="text-muted small" style="font-size: 0.72rem; text-transform: uppercase;">Questions</div>
-                                <strong class="fs-6 text-dark">{{ $mockTest->questions->count() }} MCQs</strong>
+                                <strong class="fs-6 text-dark">{{ $mockTest->totalQuestionsCount() }} MCQs</strong>
                             </div>
                         </div>
                         <div class="col-6 col-sm-3">
@@ -90,6 +104,57 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Chapter-wise Multiple Tests in this Package (Point 1 from handwritten note) -->
+                @if($mockTest->chapters->isNotEmpty())
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white" id="chaptersSection">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <div>
+                                <h5 class="fw-bold text-dark mb-0 fs-6 fs-md-5">
+                                    <i class="fa-solid fa-layer-group text-primary me-2"></i>Included Chapter Tests ({{ $mockTest->chapters->count() }})
+                                </h5>
+                                <div class="text-muted small">Purchasing this series unlocks all chapter tests below:</div>
+                            </div>
+                            <span class="badge {{ $isUnlocked ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-warning-subtle text-warning-emphasis border border-warning-subtle' }} px-2.5 py-1.5 rounded-pill small">
+                                <i class="fa-solid {{ $isUnlocked ? 'fa-lock-open' : 'fa-lock' }} me-1"></i>
+                                {{ $isUnlocked ? 'All Chapters Unlocked' : 'Package Unlocks All Tests' }}
+                            </span>
+                        </div>
+
+                        <div class="list-group list-group-flush border rounded-3 overflow-hidden">
+                            @foreach($mockTest->chapters as $ch)
+                                <div class="list-group-item p-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <span class="badge bg-primary text-white rounded-pill px-2.5 py-2 fs-6 fw-bold">
+                                            Ch. {{ $ch->chapter_no }}
+                                        </span>
+                                        <div>
+                                            <div class="fw-bold text-dark fs-6">{{ $ch->title }}</div>
+                                            <div class="small text-muted d-flex align-items-center gap-2 flex-wrap">
+                                                <span><i class="fa-regular fa-clock text-primary me-1"></i>{{ $ch->duration_minutes }} Mins</span>
+                                                <span>&bull;</span>
+                                                <span><i class="fa-solid fa-clipboard-question text-info me-1"></i>{{ $ch->questions->count() }} MCQs</span>
+                                                <span>&bull;</span>
+                                                <span>Pass: {{ $ch->passing_percentage }}%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        @if($isUnlocked)
+                                            <a href="{{ route('mock-tests.start', $ch->id) }}" class="btn btn-success btn-sm rounded-pill px-3 fw-bold shadow-sm text-nowrap">
+                                                <i class="fa-solid fa-play me-1"></i> Start Chapter {{ $ch->chapter_no }}
+                                            </a>
+                                        @else
+                                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold text-nowrap" data-bs-toggle="modal" data-bs-target="#checkoutModal">
+                                                <i class="fa-solid fa-lock me-1 text-warning"></i> Locked
+                                            </button>
+                                        @endif
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
 
                 <!-- Rules & Instructions -->
                 <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
@@ -208,9 +273,15 @@
                             <div><strong>Access Granted!</strong> This mock test is unlocked and ready.</div>
                         </div>
 
-                        <a href="{{ route('mock-tests.start', $mockTest->id) }}" class="btn btn-success btn-lg w-100 py-3 rounded-3 fw-bold shadow d-flex align-items-center justify-content-center gap-2">
-                            <i class="fa-solid fa-play"></i> Start Mock Test Now
-                        </a>
+                        @if($mockTest->chapters->isNotEmpty())
+                            <a href="#chaptersSection" class="btn btn-success btn-lg w-100 py-3 rounded-3 fw-bold shadow d-flex align-items-center justify-content-center gap-2">
+                                <i class="fa-solid fa-list-ol"></i> Select Chapter to Start
+                            </a>
+                        @else
+                            <a href="{{ route('mock-tests.start', $mockTest->id) }}" class="btn btn-success btn-lg w-100 py-3 rounded-3 fw-bold shadow d-flex align-items-center justify-content-center gap-2">
+                                <i class="fa-solid fa-play"></i> Start Mock Test Now
+                            </a>
+                        @endif
                     @else
                         <!-- Paid Test Checkout CTA -->
                         <div class="alert alert-primary py-2 px-3 small border-0 mb-3 rounded-3">
