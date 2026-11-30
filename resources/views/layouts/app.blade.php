@@ -194,10 +194,23 @@
                             </ul>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('store.*') ? 'active' : '' }}" href="{{ route('store.index') }}">
-                                <i class="fa-solid fa-graduation-cap text-warning me-1"></i> Store / E-Books
+                        <!-- Store / E-Books Dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle {{ request()->routeIs('store.*') || request()->routeIs('student.mock-tests.*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-store text-warning me-1"></i> Store / E-Books
                             </a>
+                            <ul class="dropdown-menu shadow-sm border-0 mt-2">
+                                <li>
+                                    <a class="dropdown-item py-2" href="{{ route('store.index') }}">
+                                        <i class="fa-solid fa-book-open text-primary me-2"></i>E-Books &amp; Video Store
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item py-2" href="{{ route('student.mock-tests.index') }}">
+                                        <i class="fa-solid fa-stopwatch-20 text-warning me-2"></i>Online Mock Tests
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
 
                         <li class="nav-item">
@@ -324,10 +337,22 @@
                             </div>
                         </li>
 
-                        <li>
-                            <a href="{{ route('store.index') }}" class="dce-mobile-nav-item {{ request()->routeIs('store.*') ? 'active' : '' }}">
-                                <i class="fa-solid fa-graduation-cap me-3 text-warning"></i> E-Books &amp; Video Store
+                        <!-- Store / E-Books Accordion -->
+                        <li class="dce-mobile-accordion-group">
+                            <a class="dce-mobile-nav-item d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#mobileStoreCollapse" role="button" aria-expanded="false">
+                                <span><i class="fa-solid fa-store me-3 text-warning"></i> Store / E-Books</span>
+                                <i class="fa-solid fa-chevron-down small text-muted"></i>
                             </a>
+                            <div class="collapse {{ request()->routeIs('store.*') || request()->routeIs('student.mock-tests.*') ? 'show' : '' }}" id="mobileStoreCollapse">
+                                <div class="ps-4 bg-light py-1 border-start border-3 border-warning ms-3">
+                                    <a href="{{ route('store.index') }}" class="dce-mobile-sub-item">
+                                        <i class="fa-solid fa-book-open me-2 text-primary"></i>E-Books &amp; Video Store
+                                    </a>
+                                    <a href="{{ route('student.mock-tests.index') }}" class="dce-mobile-sub-item">
+                                        <i class="fa-solid fa-stopwatch-20 me-2 text-warning"></i>Online Mock Tests
+                                    </a>
+                                </div>
+                            </div>
                         </li>
 
                         <li>

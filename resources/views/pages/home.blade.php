@@ -484,6 +484,9 @@
     </section>
     @endif
 
+    <!-- 5.6 Online Mock Tests Section (6 Mock Tests) -->
+    @include('partials.mock_tests_section')
+
     <!-- 6. Why Study With Us (Why Choose TECH ERA COMPUTER - 2-Column Mobile Optimized) -->
     <section class="py-5 dce-why-section border-top border-bottom">
         <div class="container">

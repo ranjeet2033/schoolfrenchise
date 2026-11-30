@@ -169,18 +169,58 @@
             background: #ffffff;
             border-bottom: 1px solid var(--dce-border-subtle);
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+            position: relative;
+            z-index: 1025;
+            overflow: visible !important;
+        }
+
+        .student-subnav .container {
+            overflow: visible !important;
+            position: relative;
         }
 
         .student-subnav-scroll {
-            overflow-x: auto;
+            overflow: visible !important;
             white-space: nowrap;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
         }
 
-        .student-subnav-scroll::-webkit-scrollbar {
-            display: none;
+        .student-subnav .nav-item.dropdown {
+            position: relative;
+        }
+
+        .student-subnav .dropdown-menu {
+            position: absolute !important;
+            top: 100% !important;
+            left: 0 !important;
+            z-index: 1060 !important;
+            min-width: 240px !important;
+            margin-top: 6px !important;
+            border-radius: 8px !important;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15) !important;
+            border: 1px solid #e2e8f0 !important;
+            background: #ffffff !important;
+            padding: 6px 0 !important;
+        }
+
+        .student-subnav .dropdown-item {
+            padding: 8px 16px !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+            color: #334155 !important;
+            transition: all 0.15s ease !important;
+            white-space: normal !important;
+        }
+
+        .student-subnav .dropdown-item:hover,
+        .student-subnav .dropdown-item:focus {
+            background-color: #f0f9ff !important;
+            color: #0284c7 !important;
+        }
+
+        @media (min-width: 768px) {
+            .student-subnav .nav-item.dropdown:hover > .dropdown-menu {
+                display: block !important;
+            }
         }
 
         .student-subnav .nav-link {
@@ -969,11 +1009,11 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('student.study-materials') }}" class="student-drawer-link {{ request()->routeIs('student.study-materials*') ? 'active' : '' }}">
-                        <div class="student-drawer-icon bg-warning-subtle text-warning">
-                            <i class="fa-solid fa-folder-open"></i>
+                    <a href="{{ route('student.mock-tests.index') }}" class="student-drawer-link {{ request()->routeIs('student.mock-tests*') ? 'active' : '' }}">
+                        <div class="student-drawer-icon bg-warning-subtle text-warning-emphasis">
+                            <i class="fa-solid fa-stopwatch-20"></i>
                         </div>
-                        <span>Study Materials</span>
+                        <span>Online Mock Tests</span>
                     </a>
                 </li>
                 <li>
@@ -994,19 +1034,46 @@
                 </li>
             </ul>
 
-            <!-- 2. EXAMINATIONS & RECORDS -->
+            <!-- 2. STORE / E-BOOKS ACCORDION -->
+            <div class="mb-2">
+                <a class="student-drawer-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#drawerStoreCollapse" role="button" aria-expanded="true">
+                    <div class="d-flex align-items-center">
+                        <div class="student-drawer-icon bg-warning-subtle text-warning">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <span class="fw-bold">Store / E-Books</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down small text-muted"></i>
+                </a>
+                <div class="collapse show ps-3 border-start border-2 border-warning ms-3 mt-1" id="drawerStoreCollapse">
+                    <ul class="list-unstyled mb-1">
+                        <li>
+                            <a href="{{ route('store.index') }}" class="student-drawer-link py-2 {{ request()->routeIs('store.*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-book-open text-primary me-2"></i>
+                                <span>E-Books &amp; Video Store</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('student.mock-tests.index') }}" class="student-drawer-link py-2 {{ request()->routeIs('student.mock-tests*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-stopwatch-20 text-warning me-2"></i>
+                                <span>Online Mock Tests</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('student.study-materials') }}" class="student-drawer-link py-2 {{ request()->routeIs('student.study-materials*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-folder-open text-info me-2"></i>
+                                <span>Study Materials &amp; Notes</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. EXAMINATIONS & RECORDS -->
             <div class="student-drawer-section-title">
                 Examinations & Records
             </div>
             <ul class="list-unstyled mb-2">
-                <li>
-                    <a href="{{ route('student.mock-tests.index') }}" class="student-drawer-link {{ request()->routeIs('student.mock-tests*') ? 'active' : '' }}">
-                        <div class="student-drawer-icon bg-warning-subtle text-warning-emphasis">
-                            <i class="fa-solid fa-stopwatch-20"></i>
-                        </div>
-                        <span>Mock Tests</span>
-                    </a>
-                </li>
                 <li>
                     <a href="{{ route('student.exams') }}" class="student-drawer-link {{ request()->routeIs('student.exams*') ? 'active' : '' }}">
                         <div class="student-drawer-icon bg-primary-subtle text-primary">
@@ -1033,7 +1100,7 @@
                 </li>
             </ul>
 
-            <!-- 3. FINANCE & IDENTITY -->
+            <!-- 4. FINANCE & IDENTITY -->
             <div class="student-drawer-section-title">
                 Finance & Identity
             </div>
@@ -1133,14 +1200,37 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('student.mock-tests*') ? 'active' : '' }}" href="{{ route('student.mock-tests.index') }}">
+                            <i class="fa-solid fa-stopwatch-20 me-1.5 text-warning"></i> Mock Tests
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('student.fees*') ? 'active' : '' }}" href="{{ route('student.fees') }}">
                             <i class="fa-solid fa-receipt me-1.5"></i> Fees & Payments
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('student.study-materials*') ? 'active' : '' }}" href="{{ route('student.study-materials') }}">
-                            <i class="fa-solid fa-folder-open me-1.5"></i> Study Materials
+                    <!-- Store / E-Books Dropdown with Submenu -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {{ request()->routeIs('student.mock-tests*') || request()->routeIs('student.study-materials*') || request()->routeIs('store.*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-store me-1.5 text-warning"></i> Store / E-Books
                         </a>
+                        <ul class="dropdown-menu shadow-sm border-0 mt-2">
+                            <li>
+                                <a class="dropdown-item py-2 small" href="{{ route('store.index') }}">
+                                    <i class="fa-solid fa-book-open text-primary me-2"></i>E-Books &amp; Video Store
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item py-2 small" href="{{ route('student.mock-tests.index') }}">
+                                    <i class="fa-solid fa-stopwatch-20 text-warning me-2"></i>Online Mock Tests
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item py-2 small" href="{{ route('student.study-materials') }}">
+                                    <i class="fa-solid fa-folder-open text-info me-2"></i>Study Materials &amp; Notes
+                                </a>
+                            </li>
+                        </ul>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('student.schedule*') ? 'active' : '' }}" href="{{ route('student.schedule') }}">
@@ -1150,11 +1240,6 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('student.attendance*') ? 'active' : '' }}" href="{{ route('student.attendance') }}">
                             <i class="fa-solid fa-clipboard-user me-1.5"></i> Attendance
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('student.mock-tests*') ? 'active' : '' }}" href="{{ route('student.mock-tests.index') }}">
-                            <i class="fa-solid fa-stopwatch-20 me-1.5"></i> Mock Tests
                         </a>
                     </li>
                     <li class="nav-item">

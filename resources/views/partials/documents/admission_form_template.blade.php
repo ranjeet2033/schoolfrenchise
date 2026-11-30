@@ -246,12 +246,12 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="font-monospace">₹{{ number_format($courseFee, 2) }}</td>
-                                <td class="font-monospace">₹{{ number_format($regFee, 2) }}</td>
-                                <td class="font-monospace text-muted">₹{{ number_format($discount, 2) }}</td>
-                                <td class="font-monospace fw-bold text-primary">₹{{ number_format($netFee, 2) }}</td>
-                                <td class="font-monospace fw-bold text-success">₹{{ number_format($totalPaid, 2) }}</td>
-                                <td class="font-monospace fw-bold text-danger">₹{{ number_format($balanceDue, 2) }}</td>
+                                <td data-label="Course Fee" class="font-monospace">₹{{ number_format($courseFee, 2) }}</td>
+                                <td data-label="Registration Fee" class="font-monospace">₹{{ number_format($regFee, 2) }}</td>
+                                <td data-label="Scholarship / Discount" class="font-monospace text-muted">₹{{ number_format($discount, 2) }}</td>
+                                <td data-label="Net Total Payable" class="font-monospace fw-bold text-primary">₹{{ number_format($netFee, 2) }}</td>
+                                <td data-label="Paid Amount" class="font-monospace fw-bold text-success">₹{{ number_format($totalPaid, 2) }}</td>
+                                <td data-label="Balance Due" class="font-monospace fw-bold text-danger">₹{{ number_format($balanceDue, 2) }}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -851,11 +851,14 @@
     }
     .adm-title-badge {
         font-size: 0.62rem !important;
-        padding: 3px 10px !important;
+        padding: 4px 8px !important;
         letter-spacing: 0.5px !important;
-        line-height: 1.25 !important;
+        line-height: 1.3 !important;
         width: 100% !important;
         box-sizing: border-box !important;
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        text-align: center !important;
     }
     .adm-top-meta-grid {
         grid-template-columns: 1fr 75px !important;
@@ -864,9 +867,12 @@
     }
     .adm-meta-pill-box {
         grid-template-columns: 1fr !important;
-        gap: 2px !important;
+        gap: 3px !important;
         padding: 4px 6px !important;
         font-size: 0.62rem !important;
+    }
+    .adm-meta-item {
+        flex-wrap: wrap !important;
     }
     .adm-photo-frame {
         width: 70px !important;
@@ -882,28 +888,78 @@
     .adm-data-table {
         font-size: 0.62rem !important;
         width: 100% !important;
+        display: block !important;
     }
-    .adm-data-table td {
-        padding: 3px 4px !important;
-        word-break: break-word !important;
-    }
-    .adm-data-table tr {
-        display: flex !important;
-        flex-wrap: wrap !important;
-    }
-    .adm-data-table tr td.adm-td-lbl:nth-child(1) { width: 34% !important; }
-    .adm-data-table tr td.adm-td-val:nth-child(2) { width: 66% !important; border-bottom: 1px dashed #cbd5e1 !important; }
-    .adm-data-table tr td.adm-td-lbl:nth-child(3) { width: 34% !important; }
-    .adm-data-table tr td.adm-td-val:nth-child(4) { width: 66% !important; }
-    .adm-data-table tr td[colspan="3"] { width: 66% !important; }
-
-    .adm-fee-table {
+    .adm-data-table tbody {
+        display: block !important;
         width: 100% !important;
     }
-    .adm-fee-table th, .adm-fee-table td {
-        padding: 3px 2px !important;
-        font-size: 0.58rem !important;
+    .adm-data-table tr {
+        display: grid !important;
+        grid-template-columns: 36% 64% !important;
+        width: 100% !important;
+        border-bottom: 1px solid #cbd5e1 !important;
     }
+    .adm-data-table td {
+        display: block !important;
+        box-sizing: border-box !important;
+        padding: 3px 5px !important;
+        word-break: break-word !important;
+        border: none !important;
+    }
+    .adm-data-table td.adm-td-lbl {
+        background: #f1f5f9 !important;
+        font-weight: 700 !important;
+        border-right: 1px solid #cbd5e1 !important;
+    }
+    .adm-data-table td.adm-td-val {
+        border-bottom: 1px dashed #e2e8f0 !important;
+    }
+    .adm-data-table tr:last-child td.adm-td-val {
+        border-bottom: none !important;
+    }
+    .adm-data-table tr td[colspan="3"] {
+        grid-column: 2 / -1 !important;
+        border-bottom: none !important;
+    }
+
+    .adm-fee-table thead {
+        display: none !important;
+    }
+    .adm-fee-table,
+    .adm-fee-table tbody,
+    .adm-fee-table tr {
+        display: block !important;
+        width: 100% !important;
+    }
+    .adm-fee-table tr {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 4px !important;
+    }
+    .adm-fee-table td {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 4px 2px !important;
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 4px !important;
+        box-sizing: border-box !important;
+        font-size: 0.65rem !important;
+    }
+    .adm-fee-table td::before {
+        content: attr(data-label);
+        font-size: 0.48rem !important;
+        font-weight: 700 !important;
+        color: #475569 !important;
+        text-transform: uppercase !important;
+        margin-bottom: 2px !important;
+        text-align: center !important;
+        line-height: 1.1 !important;
+    }
+
     .adm-declaration-box {
         padding: 3px 6px !important;
         margin: 3px 0 !important;
@@ -912,9 +968,18 @@
         font-size: 0.52rem !important;
     }
     .adm-sign-grid {
-        grid-template-columns: 55px 1fr 1fr !important;
-        gap: 4px !important;
-        margin-bottom: 2px !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 6px 3px !important;
+        margin-bottom: 4px !important;
+    }
+    .adm-qr-cell {
+        grid-column: 1 / -1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-bottom: 4px !important;
     }
     .adm-qr-box svg {
         width: 44px !important;

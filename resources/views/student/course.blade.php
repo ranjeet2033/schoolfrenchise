@@ -11,7 +11,10 @@
             </h4>
             <div class="text-muted small">Course syllabus, curriculum subjects and learning modules</div>
         </div>
-        <div class="align-self-start align-self-sm-auto">
+        <div class="d-flex gap-2 align-self-start align-self-sm-auto">
+            <a href="{{ route('student.mock-tests.index') }}" class="btn btn-warning btn-sm rounded-2 px-3 py-2 fw-semibold text-dark">
+                <i class="fa-solid fa-stopwatch-20 me-1"></i> Practice Mock Tests
+            </a>
             <a href="{{ route('student.study-materials') }}" class="btn btn-outline-primary btn-sm rounded-2 px-3 py-2 fw-semibold">
                 <i class="fa-solid fa-folder-open me-1"></i> Access Notes
             </a>

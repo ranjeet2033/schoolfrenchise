@@ -45,15 +45,16 @@
 
                             <!-- Course -->
                             <div class="col-md-4">
-                                <label class="form-label fw-semibold">Associated Course (Optional)</label>
+                                <label class="form-label fw-semibold">Course Tag (Optional - For Reference Only)</label>
                                 <select name="course_id" class="form-select">
-                                    <option value="">-- General (All Courses) --</option>
+                                    <option value="">-- Open to All Students (No Course Restriction) --</option>
                                     @foreach($courses as $c)
                                         <option value="{{ $c->id }}" {{ old('course_id') == $c->id ? 'selected' : '' }}>
                                             {{ $c->course_name }} ({{ $c->course_code }})
                                         </option>
                                     @endforeach
                                 </select>
+                                <small class="text-muted d-block mt-1"><i class="fa-solid fa-circle-check text-success me-1"></i>Open to all students across all courses (Course tag is optional & purely informational).</small>
                             </div>
 
                             <!-- Duration -->

@@ -926,6 +926,9 @@
         </section>
     @endif
 
+    <!-- Centre Online Mock Tests Section (6 Mock Tests) -->
+    @include('partials.mock_tests_section')
+
     <!-- Photo Gallery -->
     @if($centre->galleries->isNotEmpty())
         <section id="gallery" class="py-4 bg-light">

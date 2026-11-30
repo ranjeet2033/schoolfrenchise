@@ -7,6 +7,7 @@ use App\Models\Course;
 use App\Models\DigitalProduct;
 use App\Models\Enquiry;
 use App\Models\Gallery;
+use App\Models\MockTest;
 use App\Models\Notice;
 use App\Models\Setting;
 use App\Models\State;
@@ -32,6 +33,13 @@ class PublicController extends Controller
             ->take(8)
             ->get();
 
+        $mockTests = MockTest::where('status', true)
+            ->with('course')
+            ->withCount('questions')
+            ->latest('id')
+            ->take(6)
+            ->get();
+
         $stats = [
             'franchises' => Setting::get('total_franchises_count', '12042'),
             'states' => Setting::get('total_states_count', '28'),
@@ -39,7 +47,7 @@ class PublicController extends Controller
             'courses' => Setting::get('total_courses_count', '364'),
         ];
 
-        return view('pages.home', compact('featuredCourses', 'allCourses', 'states', 'galleries', 'notices', 'stats', 'banners', 'digitalProducts'));
+        return view('pages.home', compact('featuredCourses', 'allCourses', 'states', 'galleries', 'notices', 'stats', 'banners', 'digitalProducts', 'mockTests'));
     }
 
     public function about()

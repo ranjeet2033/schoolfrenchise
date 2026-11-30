@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Attendance;
 use App\Models\Certificate;
 use App\Models\District;
+use App\Models\MockTest;
 use App\Models\State;
 use App\Models\StudyMaterial;
 use App\Models\SystemNotification;
@@ -81,6 +82,15 @@ class StudentPortalController extends Controller
         // Certification
         $certificate = Certificate::where('student_id', $student->id)->where('status', 'issued')->first();
 
+        // Available Online Mock Tests (Latest 6, rest on View All)
+        $totalMockTestsCount = MockTest::where('status', true)->count();
+        $availableMockTests = MockTest::where('status', true)
+            ->with('course')
+            ->withCount('questions')
+            ->latest()
+            ->take(6)
+            ->get();
+
         return view('student.dashboard', compact(
             'student',
             'admission',
@@ -89,6 +99,8 @@ class StudentPortalController extends Controller
             'totalDues',
             'recentPayments',
             'studyMaterials',
+            'availableMockTests',
+            'totalMockTestsCount',
             'recentNotifications',
             'unreadNotificationsCount',
             'totalSessions',

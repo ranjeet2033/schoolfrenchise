@@ -126,7 +126,7 @@
             </div>
         </div>
     </section>
-            </div>
-        </div>
-    </section>
+
+    <!-- Franchise Benefits Mock Tests Section -->
+    @include('partials.mock_tests_section')
 @endsection

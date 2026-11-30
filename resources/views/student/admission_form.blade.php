@@ -32,4 +32,14 @@
         ])
     </div>
 </div>
+
+<style>
+@media screen and (max-width: 820px) {
+    .admission-doc-scroll-wrapper {
+        overflow-x: hidden !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+</style>
 @endsection

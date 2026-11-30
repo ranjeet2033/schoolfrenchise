@@ -7,6 +7,7 @@ use App\Models\CentreLandingPage;
 use App\Models\Course;
 use App\Models\DigitalProduct;
 use App\Models\Enquiry;
+use App\Models\MockTest;
 use Illuminate\Http\Request;
 
 class FranchiseLandingController extends Controller
@@ -96,8 +97,14 @@ class FranchiseLandingController extends Controller
 
         $courses = Course::with('category')->where('status', true)->orderBy('course_code')->get();
         $digitalProducts = DigitalProduct::active()->orderBy('sort_order')->get();
+        $mockTests = MockTest::where('status', true)
+            ->with('course')
+            ->withCount('questions')
+            ->latest('id')
+            ->take(6)
+            ->get();
 
-        return view('pages.centre-landing', compact('centre', 'landingPage', 'courses', 'digitalProducts'));
+        return view('pages.centre-landing', compact('centre', 'landingPage', 'courses', 'digitalProducts', 'mockTests'));
     }
 
     /**

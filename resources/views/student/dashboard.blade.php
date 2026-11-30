@@ -402,6 +402,66 @@
         </div>
     </div>
 
+    <!-- 4. ONLINE MOCK TESTS & PRACTICE EXAMS -->
+    <div class="card border border-light-subtle shadow-sm rounded-3 mb-4 bg-white">
+        <div class="card-header bg-white border-bottom border-light p-3 p-md-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div>
+                <h5 class="fw-bold mb-1 text-dark fs-6 fs-md-5">
+                    <i class="fa-solid fa-stopwatch-20 text-warning me-2"></i>Online Mock Tests &amp; Practice Exams
+                </h5>
+                <div class="text-muted small">Real-time timer assessment tests with instant scoring and explanations</div>
+            </div>
+            <a href="{{ route('student.mock-tests.index') }}" class="btn btn-sm btn-outline-primary rounded-2 px-3 py-1.5 fw-semibold">
+                Explore All Tests ({{ $totalMockTestsCount ?? count($availableMockTests) }}) <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+        <div class="card-body p-3 p-md-4">
+            <div class="row g-3">
+                @forelse($availableMockTests->take(6) as $mTest)
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <div class="card h-100 border rounded-3 p-3 bg-light-subtle d-flex flex-column hover-scale">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge {{ $mTest->isFree() ? 'bg-success' : 'bg-warning text-dark' }} px-2.5 py-1 rounded-pill small fw-bold">
+                                    {{ $mTest->isFree() ? 'FREE' : '₹' . number_format($mTest->price, 2) }}
+                                </span>
+                                <span class="text-muted small font-monospace">
+                                    <i class="fa-regular fa-clock me-1 text-primary"></i>{{ $mTest->duration_minutes }} Mins
+                                </span>
+                            </div>
+                            <h6 class="fw-bold text-dark mb-1 line-clamp-1" title="{{ $mTest->title }}">
+                                {{ $mTest->title }}
+                            </h6>
+                            <p class="text-muted small mb-3 flex-grow-1 line-clamp-2" style="font-size: 0.78rem;">
+                                {{ $mTest->description ?: 'Comprehensive multiple choice mock assessment test.' }}
+                            </p>
+                            <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                <span class="small text-muted" style="font-size: 0.75rem;">
+                                    <strong>{{ $mTest->questions_count }}</strong> Questions &bull; Pass: <strong>{{ $mTest->passing_percentage }}%</strong>
+                                </span>
+                                <a href="{{ route('student.mock-tests.show', $mTest->id) }}" class="btn btn-sm btn-primary rounded-2 px-2.5 py-1 fw-bold" style="font-size: 0.75rem;">
+                                    Start Test <i class="fa-solid fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-12 text-center py-4 text-muted">
+                        <i class="fa-solid fa-clipboard-question fa-2x mb-2 text-secondary opacity-50"></i>
+                        <p class="mb-0">No active mock tests available right now. Please check back later!</p>
+                    </div>
+                @endforelse
+            </div>
+
+            @if(isset($totalMockTestsCount) && $totalMockTestsCount > 6)
+                <div class="text-center mt-4 pt-2 border-top">
+                    <a href="{{ route('student.mock-tests.index') }}" class="btn btn-primary px-4 py-2 rounded-2 fw-bold shadow-sm">
+                        View All Mock Tests ({{ $totalMockTestsCount }} Available) <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            @endif
+        </div>
+    </div>
+
     <!-- 5. Study Materials & Notifications Section -->
     <div class="row g-4 mb-4">
         <!-- Study Materials -->

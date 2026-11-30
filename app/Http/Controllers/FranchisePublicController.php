@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Centre;
 use App\Models\District;
 use App\Models\FranchiseApplication;
+use App\Models\MockTest;
 use App\Models\State;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -14,7 +15,13 @@ class FranchisePublicController extends Controller
     public function create()
     {
         $states = State::where('status', true)->orderBy('name')->get();
-        return view('pages.franchise-apply', compact('states'));
+        $mockTests = MockTest::where('status', true)
+            ->with('course')
+            ->withCount('questions')
+            ->latest('id')
+            ->take(6)
+            ->get();
+        return view('pages.franchise-apply', compact('states', 'mockTests'));
     }
 
     public function store(Request $request)
