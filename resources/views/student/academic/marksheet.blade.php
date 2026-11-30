@@ -26,6 +26,28 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
         }
 
+        @media screen and (max-width: 820px) {
+            body {
+                padding: 10px 4px !important;
+            }
+            .no-print-bar {
+                max-width: 100% !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 10px !important;
+                padding: 10px 12px !important;
+            }
+            .no-print-bar > div {
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                gap: 6px !important;
+            }
+            .no-print-bar .btn {
+                font-size: 0.76rem !important;
+                padding: 0.35rem 0.65rem !important;
+            }
+        }
+
         @media print {
             body {
                 background: none !important;
@@ -87,7 +109,8 @@
     </div>
 </div>
 
-<!-- EMBEDDED MARKSHEET TEMPLATE -->
+<!-- EMBEDDED MARKSHEET TEMPLATE WITH RESPONSIVE OVERFLOW PROTECTION -->
+<div class="w-100 overflow-x-auto pb-4" style="-webkit-overflow-scrolling: touch;">
 @include('partials.documents.marksheet_template', [
     'result'    => $result,
     'marksheet' => $result->marksheet,
@@ -95,6 +118,7 @@
     'course'    => $result->course,
     'centre'    => $result->centre,
 ])
+</div>
 
 <script>
 function closeWindow(fallbackUrl) {

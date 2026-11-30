@@ -63,12 +63,67 @@
                             </div>
                         </div>
 
-                        <!-- Sandbox Direct Action Form -->
                         @php
+                            $isRzp = !empty($order['key_id']) && str_starts_with($order['key_id'], 'rzp_');
                             $testPaymentId = 'pay_' . strtolower(\Illuminate\Support\Str::random(14));
                             $validSignature = \App\Services\PaymentGatewayService::generateSignature($order['order_id'], $testPaymentId);
                         @endphp
 
+                        @if($isRzp)
+                            <!-- Razorpay Live Checkout Button -->
+                            <button type="button" id="btnRzpCheckout" class="btn btn-primary w-100 py-3 fw-bold fs-6 rounded-2 shadow mb-3" style="background-color: #0284c7; border-color: #0284c7;">
+                                <i class="fa-solid fa-lock me-2"></i> Pay Now via Razorpay (₹{{ number_format($order['amount'], 2) }})
+                            </button>
+
+                            <form id="rzpCheckoutVerifyForm" action="{{ route('payment.verify') }}" method="POST" class="d-none">
+                                @csrf
+                                <input type="hidden" name="order_id" id="rzp_order_id" value="{{ $order['order_id'] }}">
+                                <input type="hidden" name="gateway_payment_id" id="rzp_payment_id">
+                                <input type="hidden" name="signature" id="rzp_signature">
+                            </form>
+
+                            <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+                            <script>
+                            document.addEventListener('DOMContentLoaded', function () {
+                                const btnRzp = document.getElementById('btnRzpCheckout');
+                                if (!btnRzp) return;
+
+                                btnRzp.addEventListener('click', function () {
+                                    const options = {
+                                        key: "{{ $order['key_id'] }}",
+                                        amount: {{ $order['amount_paise'] }},
+                                        currency: "{{ $order['currency'] ?? 'INR' }}",
+                                        name: "{{ addslashes($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') }}",
+                                        description: "{{ addslashes($transaction->purpose) }}",
+                                        image: "{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}",
+                                        order_id: "{{ $order['order_id'] }}",
+                                        prefill: {
+                                            name: "{{ addslashes($transaction->payer_name) }}",
+                                            contact: "{{ $transaction->payer_mobile }}",
+                                            email: "{{ $transaction->payer_email ?? '' }}"
+                                        },
+                                        theme: {
+                                            color: "#0284c7"
+                                        },
+                                        handler: function (response) {
+                                            btnRzp.disabled = true;
+                                            btnRzp.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Verifying Payment...';
+                                            document.getElementById('rzp_order_id').value = response.razorpay_order_id || "{{ $order['order_id'] }}";
+                                            document.getElementById('rzp_payment_id').value = response.razorpay_payment_id;
+                                            document.getElementById('rzp_signature').value = response.razorpay_signature;
+                                            document.getElementById('rzpCheckoutVerifyForm').submit();
+                                        }
+                                    };
+
+                                    const rzp = new Razorpay(options);
+                                    rzp.open();
+                                });
+                            });
+                            </script>
+                        @endif
+
+                        @if($order['mode'] === 'sandbox' || !$isRzp)
+                        <!-- Sandbox Direct Action Form -->
                         <form action="{{ route('payment.verify') }}" method="POST" class="mb-3">
                             @csrf
                             <input type="hidden" name="order_id" value="{{ $order['order_id'] }}">
@@ -91,6 +146,7 @@
                                 <i class="fa-solid fa-triangle-exclamation me-1"></i> Simulate Signature Mismatch (Security Test)
                             </button>
                         </form>
+                        @endif
 
                         <div class="text-center mt-4">
                             <a href="{{ route('payment.index') }}" class="text-muted small text-decoration-none">

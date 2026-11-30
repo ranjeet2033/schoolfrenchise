@@ -4,19 +4,19 @@
 
 @section('content')
 <div class="container-fluid px-0">
-    <div class="d-flex align-items-center justify-content-between mb-4 no-print">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between mb-4 no-print gap-2">
         <div>
-            <h4 class="fw-bold mb-1 text-dark">
+            <h4 class="fw-bold mb-1 text-dark fs-5 fs-md-4">
                 <i class="fa-solid fa-receipt text-success me-2"></i> Computerized Fee Receipt
             </h4>
             <div class="text-muted small">Official tax & fee payment confirmation issued by {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</div>
         </div>
-        <div class="d-flex gap-2">
-            <button onclick="window.print()" class="btn btn-primary rounded-2 px-4 btn-sm fw-semibold">
-                <i class="fa-solid fa-print me-1"></i> Print / Download PDF
+        <div class="d-flex gap-2 align-self-start align-self-sm-auto">
+            <button onclick="window.print()" class="btn btn-primary rounded-2 px-3 py-2 btn-sm fw-semibold">
+                <i class="fa-solid fa-print me-1"></i> Print / PDF
             </button>
-            <a href="{{ route('student.fees.history') }}" class="btn btn-outline-secondary rounded-2 px-3 btn-sm fw-semibold">
-                <i class="fa-solid fa-arrow-left me-1"></i> Back to History
+            <a href="{{ route('student.fees.history') }}" class="btn btn-outline-secondary rounded-2 px-3 py-2 btn-sm fw-semibold">
+                <i class="fa-solid fa-arrow-left me-1"></i> Back
             </a>
         </div>
     </div>

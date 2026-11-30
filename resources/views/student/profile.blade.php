@@ -5,15 +5,15 @@
 @section('content')
 <div class="container-fluid px-0">
     <!-- Header -->
-    <div class="d-flex align-items-center justify-content-between mb-4">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between mb-4 gap-2">
         <div>
-            <h4 class="fw-bold mb-1 text-dark">
+            <h4 class="fw-bold mb-1 text-dark fs-5 fs-md-4">
                 <i class="fa-solid fa-user-graduate text-primary me-2"></i> Student Profile
             </h4>
             <div class="text-muted small">Manage your personal records, contact details and identity information</div>
         </div>
-        <div>
-            <a href="{{ route('student.id-card') }}" class="btn btn-outline-primary btn-sm rounded-2 px-3 fw-semibold">
+        <div class="align-self-start align-self-sm-auto">
+            <a href="{{ route('student.id-card') }}" class="btn btn-outline-primary btn-sm rounded-2 px-3 py-2 fw-semibold">
                 <i class="fa-solid fa-id-card me-1"></i> View ID Card
             </a>
         </div>

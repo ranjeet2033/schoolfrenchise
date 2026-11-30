@@ -790,6 +790,138 @@
     font-weight: 600;
 }
 
+/* MOBILE SCREEN RESPONSIVE MEDIA QUERIES (< 820px) */
+@media screen and (max-width: 820px) {
+    .ms-outer-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        padding: 3px !important;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08) !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+    }
+    .ms-gold-frame {
+        border-width: 2px !important;
+        padding: 1.5px !important;
+    }
+    .ms-inner-frame {
+        border-width: 1px !important;
+        padding: 8px 6px !important;
+    }
+    .ms-corner {
+        width: 16px !important;
+        height: 16px !important;
+        border-width: 2px !important;
+    }
+    .ms-corner::after {
+        width: 10px !important;
+        height: 10px !important;
+        border-width: 1.5px !important;
+    }
+    .ms-header-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 4px !important;
+    }
+    .ms-header-spacer {
+        display: none !important;
+    }
+    .ms-franchise-logo {
+        max-height: 48px !important;
+        margin-bottom: 2px !important;
+    }
+    .ms-title-franchise {
+        font-size: 1.05rem !important;
+    }
+    .ms-tagline-script {
+        font-size: 0.95rem !important;
+    }
+    .ms-legal-text {
+        font-size: 0.52rem !important;
+        line-height: 1.25 !important;
+    }
+    .ms-title-banner-wrap {
+        margin: 4px 0 !important;
+    }
+    .ms-title-badge {
+        font-size: 0.65rem !important;
+        padding: 3px 12px !important;
+        letter-spacing: 1px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .ms-particulars-grid {
+        grid-template-columns: 1fr 75px !important;
+        gap: 6px !important;
+        margin-bottom: 4px !important;
+    }
+    .ms-meta-row {
+        font-size: 0.62rem !important;
+        line-height: 1.3 !important;
+        margin-bottom: 2px !important;
+    }
+    .ms-lbl {
+        width: 95px !important;
+        font-size: 0.6rem !important;
+    }
+    .ms-photo-frame {
+        width: 70px !important;
+        height: 86px !important;
+    }
+    .ms-marks-table {
+        font-size: 0.6rem !important;
+        width: 100% !important;
+    }
+    .ms-marks-table th, .ms-marks-table td {
+        padding: 3px 2px !important;
+        height: auto !important;
+    }
+    .ms-th-sl { width: 30px !important; }
+    .ms-th-max { width: 60px !important; }
+    .ms-th-obt { width: 60px !important; }
+    .ms-grade-summary-box {
+        padding: 3px 0 !important;
+    }
+    .ms-summary-item {
+        font-size: 0.68rem !important;
+    }
+    .ms-sign-grid {
+        grid-template-columns: 55px 1fr 1fr !important;
+        gap: 4px !important;
+        margin-bottom: 2px !important;
+    }
+    .ms-qr-box svg {
+        width: 44px !important;
+        height: 44px !important;
+    }
+    .ms-seal-wrap, .ms-sig-box {
+        height: 28px !important;
+    }
+    .ms-verified-seal-img {
+        max-height: 26px !important;
+    }
+    .ms-sig-img {
+        max-height: 26px !important;
+    }
+    .ms-accred-strip {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+        margin-bottom: 2px !important;
+    }
+    .ms-corporate-address {
+        font-size: 0.48rem !important;
+    }
+    .ms-contact-strip {
+        flex-direction: column !important;
+        gap: 1px !important;
+        font-size: 0.5rem !important;
+    }
+}
+
 /* PRINT MEDIA QUERIES */
 @media print {
     @page {

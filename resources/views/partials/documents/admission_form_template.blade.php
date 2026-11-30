@@ -793,6 +793,163 @@
     font-weight: 600;
 }
 
+/* MOBILE SCREEN RESPONSIVE MEDIA QUERIES (< 820px) */
+@media screen and (max-width: 820px) {
+    .adm-outer-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        padding: 3px !important;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08) !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+    }
+    .adm-gold-frame {
+        border-width: 2px !important;
+        padding: 1.5px !important;
+    }
+    .adm-inner-frame {
+        border-width: 1px !important;
+        padding: 8px 6px !important;
+    }
+    .adm-corner {
+        width: 16px !important;
+        height: 16px !important;
+        border-width: 2px !important;
+    }
+    .adm-corner::after {
+        width: 10px !important;
+        height: 10px !important;
+        border-width: 1.5px !important;
+    }
+    .adm-header-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 4px !important;
+    }
+    .adm-header-spacer {
+        display: none !important;
+    }
+    .adm-franchise-logo {
+        max-height: 48px !important;
+        margin-bottom: 2px !important;
+    }
+    .adm-title-franchise {
+        font-size: 1.05rem !important;
+    }
+    .adm-tagline-script {
+        font-size: 0.95rem !important;
+    }
+    .adm-legal-text {
+        font-size: 0.52rem !important;
+        line-height: 1.25 !important;
+    }
+    .adm-title-banner-wrap {
+        margin: 4px 0 !important;
+    }
+    .adm-title-badge {
+        font-size: 0.62rem !important;
+        padding: 3px 10px !important;
+        letter-spacing: 0.5px !important;
+        line-height: 1.25 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .adm-top-meta-grid {
+        grid-template-columns: 1fr 75px !important;
+        gap: 6px !important;
+        margin-bottom: 4px !important;
+    }
+    .adm-meta-pill-box {
+        grid-template-columns: 1fr !important;
+        gap: 2px !important;
+        padding: 4px 6px !important;
+        font-size: 0.62rem !important;
+    }
+    .adm-photo-frame {
+        width: 70px !important;
+        height: 86px !important;
+    }
+    .adm-section-box {
+        margin-bottom: 4px !important;
+    }
+    .adm-section-title {
+        font-size: 0.66rem !important;
+        margin-bottom: 2px !important;
+    }
+    .adm-data-table {
+        font-size: 0.62rem !important;
+        width: 100% !important;
+    }
+    .adm-data-table td {
+        padding: 3px 4px !important;
+        word-break: break-word !important;
+    }
+    .adm-data-table tr {
+        display: flex !important;
+        flex-wrap: wrap !important;
+    }
+    .adm-data-table tr td.adm-td-lbl:nth-child(1) { width: 34% !important; }
+    .adm-data-table tr td.adm-td-val:nth-child(2) { width: 66% !important; border-bottom: 1px dashed #cbd5e1 !important; }
+    .adm-data-table tr td.adm-td-lbl:nth-child(3) { width: 34% !important; }
+    .adm-data-table tr td.adm-td-val:nth-child(4) { width: 66% !important; }
+    .adm-data-table tr td[colspan="3"] { width: 66% !important; }
+
+    .adm-fee-table {
+        width: 100% !important;
+    }
+    .adm-fee-table th, .adm-fee-table td {
+        padding: 3px 2px !important;
+        font-size: 0.58rem !important;
+    }
+    .adm-declaration-box {
+        padding: 3px 6px !important;
+        margin: 3px 0 !important;
+    }
+    .adm-dec-text {
+        font-size: 0.52rem !important;
+    }
+    .adm-sign-grid {
+        grid-template-columns: 55px 1fr 1fr !important;
+        gap: 4px !important;
+        margin-bottom: 2px !important;
+    }
+    .adm-qr-box svg {
+        width: 44px !important;
+        height: 44px !important;
+    }
+    .adm-seal-wrap, .adm-sig-box {
+        height: 28px !important;
+    }
+    .adm-verified-seal-img {
+        max-height: 26px !important;
+    }
+    .adm-sig-img {
+        max-height: 26px !important;
+    }
+    .adm-sig-lbl {
+        font-size: 0.55rem !important;
+    }
+    .adm-sig-sub {
+        font-size: 0.48rem !important;
+    }
+    .adm-accred-strip {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+        margin-bottom: 2px !important;
+    }
+    .adm-corporate-address {
+        font-size: 0.48rem !important;
+    }
+    .adm-contact-strip {
+        flex-direction: column !important;
+        gap: 1px !important;
+        font-size: 0.5rem !important;
+    }
+}
+
 /* PRINT MEDIA QUERIES */
 @media print {
     @page {

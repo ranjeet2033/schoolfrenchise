@@ -313,6 +313,42 @@ class AdminCertificateController extends Controller
         return view('admin.certificates.marksheet', compact('certificate', 'marksheet'));
     }
 
+    public function printMarksheet(Marksheet $marksheet)
+    {
+        $marksheet->load([
+            'student.centre',
+            'course',
+            'centre',
+            'result.subjectResults.subject',
+            'certificate',
+        ]);
+
+        $certificate = $marksheet->certificate ?? Certificate::where('exam_result_id', $marksheet->exam_result_id)
+            ->orWhere(function ($q) use ($marksheet) {
+                $q->where('student_id', $marksheet->student_id)
+                  ->where('course_id', $marksheet->course_id);
+            })
+            ->first();
+
+        if (!$certificate) {
+            $certificate = new Certificate([
+                'student_id'     => $marksheet->student_id,
+                'centre_id'      => $marksheet->centre_id,
+                'course_id'      => $marksheet->course_id,
+                'exam_result_id' => $marksheet->exam_result_id,
+                'certificate_no' => $marksheet->marksheet_no,
+                'issue_date'     => $marksheet->issue_date,
+                'status'         => 'issued',
+            ]);
+            $certificate->setRelation('student', $marksheet->student);
+            $certificate->setRelation('course', $marksheet->course);
+            $certificate->setRelation('centre', $marksheet->centre);
+            $certificate->setRelation('result', $marksheet->result);
+        }
+
+        return view('admin.certificates.marksheet', compact('certificate', 'marksheet'));
+    }
+
     public function revoke(Request $request, Certificate $certificate)
     {
         $request->validate([

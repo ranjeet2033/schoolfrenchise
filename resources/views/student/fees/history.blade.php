@@ -4,15 +4,15 @@
 
 @section('content')
 <div class="container-fluid px-0">
-    <div class="d-flex align-items-center justify-content-between mb-4">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between mb-4 gap-2">
         <div>
-            <h4 class="fw-bold mb-1 text-dark">
-                <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i> Payment History & Transaction Ledger
+            <h4 class="fw-bold mb-1 text-dark fs-5 fs-md-4">
+                <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i> Payment History Ledger
             </h4>
             <div class="text-muted small">Complete audit trail of all verified fee payment transactions and computerized receipts</div>
         </div>
-        <div>
-            <a href="{{ route('student.fees') }}" class="btn btn-outline-secondary rounded-2 px-3 btn-sm fw-semibold">
+        <div class="align-self-start align-self-sm-auto">
+            <a href="{{ route('student.fees') }}" class="btn btn-outline-secondary rounded-2 px-3 py-2 btn-sm fw-semibold">
                 <i class="fa-solid fa-arrow-left me-1"></i> Back to Fees
             </a>
         </div>

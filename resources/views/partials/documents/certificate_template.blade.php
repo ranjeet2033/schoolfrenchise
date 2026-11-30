@@ -835,6 +835,74 @@
     margin-bottom: 2px;
 }
 
+/* MOBILE SCREEN RESPONSIVE MEDIA QUERIES (< 991px) */
+@media screen and (max-width: 991px) {
+    .cert-outer-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        padding: 3px !important;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08) !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+    }
+    .cert-gold-frame {
+        border-width: 2px !important;
+        padding: 1.5px !important;
+    }
+    .cert-inner-frame {
+        border-width: 1px !important;
+        padding: 8px 6px !important;
+    }
+    .cert-corner {
+        width: 16px !important;
+        height: 16px !important;
+        border-width: 2px !important;
+    }
+    .cert-header-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 4px !important;
+    }
+    .cert-franchise-logo {
+        max-height: 48px !important;
+    }
+    .cert-title-franchise {
+        font-size: 1.1rem !important;
+    }
+    .cert-tagline-script {
+        font-size: 0.95rem !important;
+    }
+    .cert-award-title {
+        font-size: 1.15rem !important;
+    }
+    .cert-recipient-name {
+        font-size: 1.3rem !important;
+    }
+    .cert-course-name {
+        font-size: 1.05rem !important;
+    }
+    .cert-prose {
+        font-size: 0.72rem !important;
+        line-height: 1.4 !important;
+    }
+    .cert-details-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 4px !important;
+    }
+    .cert-signatures-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+    }
+    .cert-qr-svg svg {
+        width: 44px !important;
+        height: 44px !important;
+    }
+}
+
 /* PRINT MEDIA QUERIES */
 @media print {
     @page {

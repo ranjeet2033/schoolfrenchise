@@ -4,16 +4,16 @@
 
 @section('content')
 <div class="container-fluid px-0">
-    <div class="d-flex align-items-center justify-content-between mb-4">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between mb-4 gap-2">
         <div>
-            <h4 class="fw-bold mb-1 text-dark">
+            <h4 class="fw-bold mb-1 text-dark fs-5 fs-md-4">
                 <i class="fa-solid fa-clipboard-user text-primary me-2"></i> Attendance Record & Ledger
             </h4>
             <div class="text-muted small">Daily attendance records, cumulative percentage, and session status</div>
         </div>
-        <div>
+        <div class="align-self-start align-self-sm-auto">
             <span class="badge {{ $attendanceRate >= 75 ? 'bg-success' : 'bg-danger' }} fs-6 px-3 py-2 rounded-2 fw-semibold">
-                {{ $attendanceRate }}% Cumulative Attendance
+                {{ $attendanceRate }}% Attendance
             </span>
         </div>
     </div>

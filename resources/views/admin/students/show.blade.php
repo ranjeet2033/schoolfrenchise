@@ -487,7 +487,7 @@
                                     <strong class="text-primary font-monospace">{{ $mark->marksheet_no }}</strong>
                                     <div>
                                         <span class="badge bg-info me-1">Issued</span>
-                                        <a href="{{ route('admin.certificates.marksheet', $mark->exam_result_id ?? $mark->id) }}" target="_blank" class="btn btn-xs btn-outline-info py-0 px-2 rounded" title="Print Marksheet">
+                                        <a href="{{ route('admin.marksheets.print', $mark->id) }}" target="_blank" class="btn btn-xs btn-outline-info py-0 px-2 rounded" title="Print Marksheet">
                                             <i class="fa-solid fa-print me-1"></i>Print
                                         </a>
                                     </div>

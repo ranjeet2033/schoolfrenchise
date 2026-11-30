@@ -126,7 +126,16 @@
 
     <!-- 2. Quick Action Shortcuts Row -->
     <div class="row g-2 g-md-3 mb-4">
-        <div class="col-6 col-sm-4 col-md-3 col-lg">
+        <div class="col-6 col-sm-4 col-md-3">
+            <a href="{{ route('student.mock-tests.index') }}" class="card border border-light-subtle shadow-sm rounded-3 p-2.5 p-md-3 bg-white text-decoration-none text-center h-100 hover-scale">
+                <div class="rounded-2 bg-warning-subtle text-warning-emphasis mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
+                    <i class="fa-solid fa-stopwatch-20 fs-5"></i>
+                </div>
+                <div class="fw-bold text-dark small">Mock Tests</div>
+                <div class="text-muted d-none d-sm-block" style="font-size: 0.70rem;">Practice exams</div>
+            </a>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3">
             <a href="{{ route('student.fees.history') }}" class="card border border-light-subtle shadow-sm rounded-3 p-2.5 p-md-3 bg-white text-decoration-none text-center h-100 hover-scale">
                 <div class="rounded-2 bg-success-subtle text-success mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
                     <i class="fa-solid fa-receipt fs-5"></i>
@@ -135,7 +144,7 @@
                 <div class="text-muted d-none d-sm-block" style="font-size: 0.70rem;">Fee receipts</div>
             </a>
         </div>
-        <div class="col-6 col-sm-4 col-md-3 col-lg">
+        <div class="col-6 col-sm-4 col-md-3">
             <a href="{{ route('student.id-card') }}" class="card border border-light-subtle shadow-sm rounded-3 p-2.5 p-md-3 bg-white text-decoration-none text-center h-100 hover-scale">
                 <div class="rounded-2 bg-primary-subtle text-primary mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
                     <i class="fa-solid fa-id-card fs-5"></i>
@@ -144,7 +153,7 @@
                 <div class="text-muted d-none d-sm-block" style="font-size: 0.70rem;">CR80 ID card</div>
             </a>
         </div>
-        <div class="col-6 col-sm-4 col-md-3 col-lg">
+        <div class="col-6 col-sm-4 col-md-3">
             <a href="{{ route('student.admission-form') }}" class="card border border-light-subtle shadow-sm rounded-3 p-2.5 p-md-3 bg-white text-decoration-none text-center h-100 hover-scale">
                 <div class="rounded-2 bg-info-subtle text-info mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
                     <i class="fa-solid fa-file-contract fs-5"></i>
@@ -153,7 +162,7 @@
                 <div class="text-muted d-none d-sm-block" style="font-size: 0.70rem;">Verified dossier</div>
             </a>
         </div>
-        <div class="col-6 col-sm-4 col-md-3 col-lg">
+        <div class="col-6 col-sm-4 col-md-3">
             <a href="{{ route('student.study-materials') }}" class="card border border-light-subtle shadow-sm rounded-3 p-2.5 p-md-3 bg-white text-decoration-none text-center h-100 hover-scale">
                 <div class="rounded-2 bg-warning-subtle text-warning mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
                     <i class="fa-solid fa-book-bookmark fs-5"></i>
@@ -162,7 +171,7 @@
                 <div class="text-muted d-none d-sm-block" style="font-size: 0.70rem;">Notes & PDFs</div>
             </a>
         </div>
-        <div class="col-6 col-sm-4 col-md-3 col-lg">
+        <div class="col-6 col-sm-4 col-md-3">
             <a href="{{ route('student.attendance') }}" class="card border border-light-subtle shadow-sm rounded-3 p-2.5 p-md-3 bg-white text-decoration-none text-center h-100 hover-scale">
                 <div class="rounded-2 bg-success-subtle text-success mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
                     <i class="fa-solid fa-clipboard-user fs-5"></i>
@@ -171,7 +180,7 @@
                 <div class="text-muted d-none d-sm-block" style="font-size: 0.70rem;">Sessions log</div>
             </a>
         </div>
-        <div class="col-6 col-sm-4 col-md-3 col-lg">
+        <div class="col-6 col-sm-4 col-md-3">
             <a href="{{ route('student.results') }}" class="card border border-light-subtle shadow-sm rounded-3 p-2.5 p-md-3 bg-white text-decoration-none text-center h-100 hover-scale">
                 <div class="rounded-2 bg-primary-subtle text-primary mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
                     <i class="fa-solid fa-square-poll-vertical fs-5"></i>
@@ -180,7 +189,7 @@
                 <div class="text-muted d-none d-sm-block" style="font-size: 0.70rem;">Grades & marks</div>
             </a>
         </div>
-        <div class="col-6 col-sm-4 col-md-3 col-lg">
+        <div class="col-6 col-sm-4 col-md-3">
             <a href="{{ route('student.certificates') }}" class="card border border-light-subtle shadow-sm rounded-3 p-2.5 p-md-3 bg-white text-decoration-none text-center h-100 hover-scale">
                 <div class="rounded-2 bg-warning-subtle text-warning mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
                     <i class="fa-solid fa-award fs-5"></i>

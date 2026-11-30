@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\AdminExamController;
 use App\Http\Controllers\Admin\AdminExpenseController;
 use App\Http\Controllers\Admin\AdminFeeController;
 use App\Http\Controllers\Admin\AdminMaterialController;
+use App\Http\Controllers\Admin\AdminMockTestController;
 use App\Http\Controllers\Admin\AdminNotificationController;
 use App\Http\Controllers\Admin\AdminReportController;
 use App\Http\Controllers\Admin\AdminSettingController;
@@ -53,6 +54,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Student\StudentAcademicController;
 use App\Http\Controllers\Student\StudentDashboardController;
 use App\Http\Controllers\Student\StudentFeeController;
+use App\Http\Controllers\Student\StudentMockTestController;
 use App\Http\Controllers\Student\StudentNotificationController;
 use App\Http\Controllers\Student\StudentPortalController;
 use App\Http\Controllers\Student\StudentSupportController;
@@ -282,6 +284,14 @@ Route::middleware(['role:super_admin,admin'])->prefix('admin')->name('admin.')->
     Route::get('/exams/course-subjects/{course}', [AdminExamController::class, 'getCourseSubjects'])->name('exams.course.subjects');
     Route::resource('exams', AdminExamController::class);
 
+    // Module 6B: Online Mock Tests
+    Route::get('/mock-tests/{mock_test}/questions', [AdminMockTestController::class, 'questions'])->name('mock-tests.questions');
+    Route::post('/mock-tests/{mock_test}/questions', [AdminMockTestController::class, 'storeQuestion'])->name('mock-tests.questions.store');
+    Route::put('/mock-tests/{mock_test}/questions/{question}', [AdminMockTestController::class, 'updateQuestion'])->name('mock-tests.questions.update');
+    Route::delete('/mock-tests/{mock_test}/questions/{question}', [AdminMockTestController::class, 'destroyQuestion'])->name('mock-tests.questions.destroy');
+    Route::get('/mock-tests/{mock_test}/attempts', [AdminMockTestController::class, 'attempts'])->name('mock-tests.attempts');
+    Route::resource('mock-tests', AdminMockTestController::class);
+
     // Module 7: Study Materials
     Route::post('/materials/{material}/toggle-status', [AdminMaterialController::class, 'toggleStatus'])->name('materials.toggle-status');
     Route::resource('materials', AdminMaterialController::class);
@@ -289,6 +299,7 @@ Route::middleware(['role:super_admin,admin'])->prefix('admin')->name('admin.')->
     // Module 8: Certificates & Marksheets
     Route::get('/certificates/{certificate}/print', [AdminCertificateController::class, 'print'])->name('certificates.print');
     Route::get('/certificates/{certificate}/marksheet', [AdminCertificateController::class, 'marksheet'])->name('certificates.marksheet');
+    Route::get('/marksheets/{marksheet}/print', [AdminCertificateController::class, 'printMarksheet'])->name('marksheets.print');
     Route::post('/certificates/{certificate}/revoke', [AdminCertificateController::class, 'revoke'])->name('certificates.revoke');
     Route::post('/certificates/{certificate}/reissue', [AdminCertificateController::class, 'reissue'])->name('certificates.reissue');
     Route::resource('certificates', AdminCertificateController::class);
@@ -563,6 +574,15 @@ Route::middleware(['role:super_admin,student'])->prefix('student')->name('studen
     Route::get('/results/{id}/marksheet', [StudentAcademicController::class, 'marksheet'])->name('marksheet');
     Route::get('/certificates', [StudentAcademicController::class, 'certificates'])->name('certificates');
     Route::get('/certificates/{id}/print', [StudentAcademicController::class, 'printCertificate'])->name('certificates.print');
+
+    // Online Mock Tests & Practice Exams
+    Route::get('/mock-tests', [StudentMockTestController::class, 'index'])->name('mock-tests.index');
+    Route::get('/mock-tests/{mock_test}', [StudentMockTestController::class, 'show'])->name('mock-tests.show');
+    Route::post('/mock-tests/{mock_test}/purchase/initiate', [StudentMockTestController::class, 'purchaseInitiate'])->name('mock-tests.purchase.initiate');
+    Route::post('/mock-tests/{mock_test}/purchase/verify', [StudentMockTestController::class, 'purchaseVerify'])->name('mock-tests.purchase.verify');
+    Route::get('/mock-tests/{mock_test}/start', [StudentMockTestController::class, 'start'])->name('mock-tests.start');
+    Route::post('/mock-tests/{mock_test}/submit', [StudentMockTestController::class, 'submit'])->name('mock-tests.submit');
+    Route::get('/mock-tests/attempts/{attempt}/result', [StudentMockTestController::class, 'result'])->name('mock-tests.result');
 
     // Support Tickets
     Route::get('/support', [StudentSupportController::class, 'index'])->name('support');

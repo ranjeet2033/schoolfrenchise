@@ -81,9 +81,12 @@
                             </div>
                         </div>
 
-                        <form action="{{ route('payment.process') }}" method="POST">
+                        <form id="onlinePaymentForm" action="{{ route('payment.process') }}" method="POST">
                             @csrf
                             <input type="hidden" name="student_roll_no" value="{{ $student->roll_no ?? request('roll_no') }}">
+                            <input type="hidden" name="order_id" id="hidden_order_id">
+                            <input type="hidden" name="gateway_payment_id" id="hidden_payment_id">
+                            <input type="hidden" name="gateway_signature" id="hidden_signature">
 
                             <div class="row g-3">
                                 <div class="col-md-6">
@@ -132,12 +135,143 @@
                                             Your transaction is processed via certified encryption. An official computerized tax receipt with transaction reference ID and verification signature will be generated immediately.
                                         </small>
                                     </div>
-                                    <button type="submit" class="btn btn-dce-accent w-100 py-3 fw-bold fs-5">
+                                    <button type="button" id="btnProceedToPay" class="btn btn-dce-accent w-100 py-3 fw-bold fs-5">
                                         <i class="fa-solid fa-lock me-2"></i> Proceed to Verified Payment
                                     </button>
                                 </div>
                             </div>
                         </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Razorpay Checkout Integration -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const payForm = document.getElementById('onlinePaymentForm');
+        const btnProceed = document.getElementById('btnProceedToPay');
+        if (!payForm || !btnProceed) return;
+
+        btnProceed.addEventListener('click', async function (e) {
+            e.preventDefault();
+
+            if (!payForm.checkValidity()) {
+                payForm.reportValidity();
+                return;
+            }
+
+            const name = payForm.querySelector('input[name="payer_name"]').value.trim();
+            const mobile = payForm.querySelector('input[name="payer_mobile"]').value.trim();
+            const email = payForm.querySelector('input[name="payer_email"]').value.trim();
+            const purpose = payForm.querySelector('select[name="purpose"]').value;
+            const amount = parseFloat(payForm.querySelector('input[name="amount"]').value);
+            const paymentMethod = payForm.querySelector('select[name="payment_method"]').value;
+            const rollNo = payForm.querySelector('input[name="student_roll_no"]').value;
+
+            if (!name) {
+                alert('Please enter Payer / Student Name.');
+                return;
+            }
+            if (!mobile || mobile.length < 10) {
+                alert('Please enter a valid 10-digit mobile number.');
+                return;
+            }
+            if (isNaN(amount) || amount < 10) {
+                alert('Payment amount must be at least ₹10.00');
+                return;
+            }
+
+            const originalHtml = btnProceed.innerHTML;
+            btnProceed.disabled = true;
+            btnProceed.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Connecting to Secure Gateway...';
+
+            try {
+                // Step 1: Initiate order on server
+                const res = await fetch("{{ route('payment.initiate') }}", {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': "{{ csrf_token() }}",
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        payer_name: name,
+                        payer_mobile: mobile,
+                        payer_email: email,
+                        purpose: purpose,
+                        amount: amount,
+                        payment_method: paymentMethod,
+                        student_roll_no: rollNo
+                    })
+                });
+
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.message || err.error || 'Unable to connect to payment gateway.');
+                }
+
+                const orderData = await res.json();
+
+                if (!orderData || !orderData.order_id) {
+                    throw new Error('Invalid order response received from payment server.');
+                }
+
+                // Step 2: If Razorpay SDK is loaded and Key is available, open Razorpay popup
+                if (typeof Razorpay !== 'undefined' && orderData.key_id && orderData.key_id.startsWith('rzp_')) {
+                    const options = {
+                        key: orderData.key_id,
+                        amount: orderData.amount_paise,
+                        currency: orderData.currency || 'INR',
+                        name: "{{ addslashes($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') }}",
+                        description: purpose,
+                        image: "{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}",
+                        order_id: orderData.order_id,
+                        prefill: {
+                            name: name,
+                            contact: mobile,
+                            email: email
+                        },
+                        theme: {
+                            color: "#0284c7"
+                        },
+                        handler: function (rzpResp) {
+                            btnProceed.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Verifying Payment & Generating Receipt...';
+                            document.getElementById('hidden_order_id').value = rzpResp.razorpay_order_id || orderData.order_id;
+                            document.getElementById('hidden_payment_id').value = rzpResp.razorpay_payment_id;
+                            document.getElementById('hidden_signature').value = rzpResp.razorpay_signature;
+                            payForm.submit();
+                        },
+                        modal: {
+                            ondismiss: function () {
+                                btnProceed.disabled = false;
+                                btnProceed.innerHTML = originalHtml;
+                            }
+                        }
+                    };
+
+                    const rzp = new Razorpay(options);
+                    rzp.on('payment.failed', function (resp) {
+                        alert('Payment Failed: ' + (resp.error ? resp.error.description : 'Transaction was cancelled or declined.'));
+                        btnProceed.disabled = false;
+                        btnProceed.innerHTML = originalHtml;
+                    });
+                    rzp.open();
+                } else {
+                    // Direct submission fallback for simulation/sandbox
+                    document.getElementById('hidden_order_id').value = orderData.order_id;
+                    payForm.submit();
+                }
+            } catch (err) {
+                alert('Error initiating payment: ' + err.message);
+                btnProceed.disabled = false;
+                btnProceed.innerHTML = originalHtml;
+            }
+        });
+    });
+    </script>
                     </div>
                 </div>
             </div>

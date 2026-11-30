@@ -4,20 +4,20 @@
 
 @section('content')
 <div class="container-fluid px-0">
-    <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between mb-4 gap-2">
         <div>
-            <h4 class="fw-bold mb-1 text-dark">
+            <h4 class="fw-bold mb-1 text-dark fs-5 fs-md-4">
                 <i class="fa-solid fa-receipt text-primary me-2"></i> Fees & Instalment Schedule
             </h4>
             <div class="text-muted small">Course fee ledger, installment dues and payment history</div>
         </div>
-        <div class="d-flex gap-2">
+        <div class="d-flex flex-wrap gap-2 align-self-start align-self-sm-auto">
             @if($totalDues > 0)
-                <a href="{{ route('student.fees.pay') }}" class="btn btn-primary rounded-2 px-3 btn-sm shadow-sm fw-semibold">
-                    <i class="fa-solid fa-credit-card me-1"></i> Pay Outstanding Dues
+                <a href="{{ route('student.fees.pay') }}" class="btn btn-primary rounded-2 px-3 py-2 btn-sm shadow-sm fw-semibold">
+                    <i class="fa-solid fa-credit-card me-1"></i> Pay Dues
                 </a>
             @endif
-            <a href="{{ route('student.fees.history') }}" class="btn btn-outline-secondary rounded-2 px-3 btn-sm fw-semibold">
+            <a href="{{ route('student.fees.history') }}" class="btn btn-outline-secondary rounded-2 px-3 py-2 btn-sm fw-semibold">
                 <i class="fa-solid fa-clock-rotate-left me-1"></i> Payment Ledger
             </a>
         </div>

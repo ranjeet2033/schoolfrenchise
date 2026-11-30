@@ -423,6 +423,16 @@
         margin: 0;
     }
 
+    @media screen and (max-width: 370px) {
+        .id-card-unit {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        .franchise-title {
+            font-size: 0.76rem !important;
+        }
+    }
+
     @media print {
         header, footer, nav, .sidebar, .navbar, .no-print {
             display: none !important;

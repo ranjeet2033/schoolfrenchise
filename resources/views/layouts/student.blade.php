@@ -2,8 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#0b1329">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>@yield('title', 'Student Portal - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))</title>
 
     <!-- Browser Favicon & Touch Icons -->
@@ -35,6 +39,11 @@
             --dce-bg-page: #f8fafc;
             --dce-card-bg: #ffffff;
             --dce-border-subtle: #e2e8f0;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
         }
 
         body {
@@ -566,13 +575,16 @@
             right: 0;
             background: #ffffff;
             border-top: 1px solid #e2e8f0;
-            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
             z-index: 1040;
-            height: 60px;
+            height: calc(62px + env(safe-area-inset-bottom, 0px));
+            padding-bottom: env(safe-area-inset-bottom, 0px);
             display: flex;
             align-items: center;
             justify-content: space-around;
-            padding: 0 0.5rem;
+            padding-left: 0.25rem;
+            padding-right: 0.25rem;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .mobile-nav-item {
@@ -582,25 +594,42 @@
             justify-content: center;
             color: #64748b;
             text-decoration: none;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 600;
             flex: 1;
-            padding: 0.35rem 0;
+            padding: 0.35rem 0.2rem;
             position: relative;
-            transition: color 0.2s ease;
+            transition: all 0.18s ease;
             border: none;
             background: transparent;
+            min-height: 48px;
+            touch-action: manipulation;
         }
 
         .mobile-nav-item i {
-            font-size: 1.15rem;
+            font-size: 1.18rem;
             margin-bottom: 2px;
+            transition: transform 0.18s ease;
+        }
+
+        .mobile-nav-item:active {
+            transform: scale(0.92);
         }
 
         .mobile-nav-item:hover,
         .mobile-nav-item.active {
             color: #0284c7;
             font-weight: 700;
+        }
+
+        .mobile-nav-item.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 24px;
+            height: 3px;
+            background-color: #0284c7;
+            border-radius: 0 0 3px 3px;
         }
 
         /* Mobile Card & Container Formatting (< 768px) */
@@ -723,7 +752,7 @@
             }
 
             .student-main-content {
-                padding-bottom: 88px !important;
+                padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
             }
         }
 
@@ -971,6 +1000,14 @@
             </div>
             <ul class="list-unstyled mb-2">
                 <li>
+                    <a href="{{ route('student.mock-tests.index') }}" class="student-drawer-link {{ request()->routeIs('student.mock-tests*') ? 'active' : '' }}">
+                        <div class="student-drawer-icon bg-warning-subtle text-warning-emphasis">
+                            <i class="fa-solid fa-stopwatch-20"></i>
+                        </div>
+                        <span>Mock Tests</span>
+                    </a>
+                </li>
+                <li>
                     <a href="{{ route('student.exams') }}" class="student-drawer-link {{ request()->routeIs('student.exams*') ? 'active' : '' }}">
                         <div class="student-drawer-icon bg-primary-subtle text-primary">
                             <i class="fa-solid fa-pen-nib"></i>
@@ -1116,6 +1153,11 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('student.mock-tests*') ? 'active' : '' }}" href="{{ route('student.mock-tests.index') }}">
+                            <i class="fa-solid fa-stopwatch-20 me-1.5"></i> Mock Tests
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('student.exams*') ? 'active' : '' }}" href="{{ route('student.exams') }}">
                             <i class="fa-solid fa-pen-nib me-1.5"></i> Exams & Hall Tickets
                         </a>
@@ -1194,20 +1236,16 @@
             <span>Course</span>
         </a>
 
-        <!-- 3. Fees -->
+        <!-- 3. Mock Tests -->
+        <a href="{{ route('student.mock-tests.index') }}" class="mobile-nav-item {{ request()->routeIs('student.mock-tests*') ? 'active' : '' }}">
+            <i class="fa-solid fa-stopwatch-20"></i>
+            <span>Mock Tests</span>
+        </a>
+
+        <!-- 4. Fees -->
         <a href="{{ route('student.fees') }}" class="mobile-nav-item {{ request()->routeIs('student.fees*') ? 'active' : '' }}">
             <i class="fa-solid fa-receipt"></i>
             <span>Fees</span>
-        </a>
-
-        <!-- 4. Notices -->
-        <a href="{{ route('student.notifications') }}" class="mobile-nav-item {{ request()->routeIs('student.notifications*') ? 'active' : '' }}">
-            <i class="fa-solid fa-bell position-relative">
-                @if($unreadCount > 0)
-                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle" style="width: 8px; height: 8px;"></span>
-                @endif
-            </i>
-            <span>Notices</span>
         </a>
 
         <!-- 5. All Menu (Opens Drawer) -->

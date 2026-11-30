@@ -3,7 +3,7 @@
 @section('title', 'Change Password - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
 
 @section('content')
-<div class="mb-4 d-flex justify-content-between align-items-center">
+<div class="mb-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
     <div>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-1 small">
@@ -12,14 +12,16 @@
                 <li class="breadcrumb-item active" aria-current="page">Change Password</li>
             </ol>
         </nav>
-        <h2 class="h4 fw-bold mb-0 text-dark">
+        <h2 class="h4 fw-bold mb-0 text-dark fs-5 fs-md-4">
             <i class="fa-solid fa-key text-primary me-2"></i>Change Account Password
         </h2>
-        <p class="text-muted small mb-0">Update your student portal login credentials to keep your profile and academic documents secure.</p>
+        <p class="text-muted small mb-0">Update your student portal login credentials to keep your profile secure.</p>
     </div>
-    <a href="{{ route('student.profile') }}" class="btn btn-outline-secondary btn-sm rounded-2 fw-semibold">
-        <i class="fa-solid fa-arrow-left me-1"></i> Back to Profile
-    </a>
+    <div class="align-self-start align-self-sm-auto">
+        <a href="{{ route('student.profile') }}" class="btn btn-outline-secondary btn-sm rounded-2 py-2 px-3 fw-semibold">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back to Profile
+        </a>
+    </div>
 </div>
 
 <div class="row justify-content-center">

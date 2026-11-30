@@ -128,6 +128,9 @@
                         </a>
                     </div>
                 </div>
+                <a class="nav-link {{ request()->routeIs('admin.mock-tests*') ? 'active' : '' }}" href="{{ route('admin.mock-tests.index') }}">
+                    <i class="fa-solid fa-clipboard-question"></i> Mock Tests
+                </a>
                 <a class="nav-link {{ request()->routeIs('admin.materials*') ? 'active' : '' }}" href="{{ Route::has('admin.materials.index') ? route('admin.materials.index') : '#' }}">
                     <i class="fa-solid fa-file-pdf"></i> Study Materials
                 </a>
