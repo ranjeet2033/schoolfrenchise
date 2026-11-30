@@ -15,7 +15,7 @@
                 </p>
             </div>
             <div class="mt-3 mt-md-0">
-                <a href="{{ route('student.mock-tests.index') }}" class="btn btn-outline-primary fw-bold rounded-2 px-4 shadow-sm" style="min-height: 42px; display: inline-flex; align-items: center; justify-content: center;">
+                <a href="{{ route('mock-tests.index') }}" class="btn btn-outline-primary fw-bold rounded-2 px-4 shadow-sm" style="min-height: 42px; display: inline-flex; align-items: center; justify-content: center;">
                     View All Mock Tests <i class="fa-solid fa-arrow-right ms-2"></i>
                 </a>
             </div>
@@ -82,7 +82,7 @@
 
                             <!-- Action Button -->
                             <div class="mt-auto">
-                                <a href="{{ route('student.mock-tests.show', $test->id) }}" class="btn btn-primary w-100 py-2.5 rounded-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2">
+                                <a href="{{ route('mock-tests.show', $test->id) }}" class="btn btn-primary w-100 py-2.5 rounded-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2">
                                     <i class="fa-solid fa-play"></i> Start Mock Test
                                 </a>
                             </div>
@@ -97,7 +97,7 @@
         @endphp
         @if($totalCount > 6)
             <div class="text-center mt-4 pt-2">
-                <a href="{{ route('student.mock-tests.index') }}" class="btn btn-outline-primary px-4 py-2.5 rounded-pill fw-bold shadow-sm">
+                <a href="{{ route('mock-tests.index') }}" class="btn btn-outline-primary px-4 py-2.5 rounded-pill fw-bold shadow-sm">
                     View All Mock Tests ({{ $totalCount }} Tests Available) <i class="fa-solid fa-arrow-right ms-2"></i>
                 </a>
             </div>

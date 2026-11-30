@@ -12,6 +12,10 @@ class MockTestPurchase extends Model
     protected $fillable = [
         'mock_test_id',
         'student_id',
+        'customer_name',
+        'customer_email',
+        'customer_mobile',
+        'access_token',
         'order_id',
         'payment_id',
         'amount_paid',

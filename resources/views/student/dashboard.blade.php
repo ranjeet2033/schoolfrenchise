@@ -411,7 +411,7 @@
                 </h5>
                 <div class="text-muted small">Real-time timer assessment tests with instant scoring and explanations</div>
             </div>
-            <a href="{{ route('student.mock-tests.index') }}" class="btn btn-sm btn-outline-primary rounded-2 px-3 py-1.5 fw-semibold">
+            <a href="{{ route('mock-tests.index') }}" class="btn btn-sm btn-outline-primary rounded-2 px-3 py-1.5 fw-semibold">
                 Explore All Tests ({{ $totalMockTestsCount ?? count($availableMockTests) }}) <i class="fa-solid fa-arrow-right ms-1"></i>
             </a>
         </div>
@@ -438,7 +438,7 @@
                                 <span class="small text-muted" style="font-size: 0.75rem;">
                                     <strong>{{ $mTest->questions_count }}</strong> Questions &bull; Pass: <strong>{{ $mTest->passing_percentage }}%</strong>
                                 </span>
-                                <a href="{{ route('student.mock-tests.show', $mTest->id) }}" class="btn btn-sm btn-primary rounded-2 px-2.5 py-1 fw-bold" style="font-size: 0.75rem;">
+                                <a href="{{ route('mock-tests.show', $mTest->id) }}" class="btn btn-sm btn-primary rounded-2 px-2.5 py-1 fw-bold" style="font-size: 0.75rem;">
                                     Start Test <i class="fa-solid fa-arrow-right ms-1"></i>
                                 </a>
                             </div>
@@ -454,7 +454,7 @@
 
             @if(isset($totalMockTestsCount) && $totalMockTestsCount > 6)
                 <div class="text-center mt-4 pt-2 border-top">
-                    <a href="{{ route('student.mock-tests.index') }}" class="btn btn-primary px-4 py-2 rounded-2 fw-bold shadow-sm">
+                    <a href="{{ route('mock-tests.index') }}" class="btn btn-primary px-4 py-2 rounded-2 fw-bold shadow-sm">
                         View All Mock Tests ({{ $totalMockTestsCount }} Available) <i class="fa-solid fa-arrow-right ms-2"></i>
                     </a>
                 </div>

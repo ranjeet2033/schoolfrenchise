@@ -206,7 +206,7 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a class="dropdown-item py-2" href="{{ route('student.mock-tests.index') }}">
+                                    <a class="dropdown-item py-2" href="{{ route('mock-tests.index') }}">
                                         <i class="fa-solid fa-stopwatch-20 text-warning me-2"></i>Online Mock Tests
                                     </a>
                                 </li>
@@ -348,7 +348,7 @@
                                     <a href="{{ route('store.index') }}" class="dce-mobile-sub-item">
                                         <i class="fa-solid fa-book-open me-2 text-primary"></i>E-Books &amp; Video Store
                                     </a>
-                                    <a href="{{ route('student.mock-tests.index') }}" class="dce-mobile-sub-item">
+                                    <a href="{{ route('mock-tests.index') }}" class="dce-mobile-sub-item">
                                         <i class="fa-solid fa-stopwatch-20 me-2 text-warning"></i>Online Mock Tests
                                     </a>
                                 </div>

@@ -12,6 +12,10 @@ class MockTestAttempt extends Model
     protected $fillable = [
         'mock_test_id',
         'student_id',
+        'customer_name',
+        'customer_email',
+        'customer_mobile',
+        'access_token',
         'attempt_number',
         'total_questions',
         'attempted_questions',

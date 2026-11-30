@@ -49,6 +49,7 @@ use App\Http\Controllers\EnquiryPublicController;
 use App\Http\Controllers\FranchisePublicController;
 use App\Http\Controllers\GeoController;
 use App\Http\Controllers\PaymentPublicController;
+use App\Http\Controllers\PublicMockTestController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Student\StudentAcademicController;
@@ -154,6 +155,16 @@ Route::post('/store/checkout/verify', [DigitalStoreController::class, 'verifyPay
 Route::get('/store/order/confirmation/{orderNumber}', [DigitalStoreController::class, 'confirmation'])->name('store.order.confirmation');
 Route::get('/store/download/pdf/{accessToken}', [DigitalStoreController::class, 'downloadPdf'])->name('store.download.pdf');
 Route::get('/store/watch/video/{accessToken}', [DigitalStoreController::class, 'watchVideo'])->name('store.video.watch');
+
+// 6.2 Public Mock Tests (Zero login required - open to all visitors & students, exactly like PDF store)
+Route::get('/mock-tests', [PublicMockTestController::class, 'index'])->name('mock-tests.index');
+Route::get('/mock-tests/{mock_test}', [PublicMockTestController::class, 'show'])->name('mock-tests.show');
+Route::post('/mock-tests/{mock_test}/guest-start', [PublicMockTestController::class, 'guestStart'])->name('mock-tests.guest-start');
+Route::post('/mock-tests/{mock_test}/checkout/initiate', [PublicMockTestController::class, 'checkoutInitiate'])->name('mock-tests.checkout.initiate');
+Route::post('/mock-tests/{mock_test}/checkout/verify', [PublicMockTestController::class, 'checkoutVerify'])->name('mock-tests.checkout.verify');
+Route::get('/mock-tests/{mock_test}/start', [PublicMockTestController::class, 'start'])->name('mock-tests.start');
+Route::post('/mock-tests/{mock_test}/submit', [PublicMockTestController::class, 'submit'])->name('mock-tests.submit');
+Route::get('/mock-tests/attempts/{attempt}/result', [PublicMockTestController::class, 'result'])->name('mock-tests.result');
 
 // Common Portal Spelling & Root Redirects
 Route::get('/centre', fn() => redirect()->route('centre.dashboard'));
@@ -575,14 +586,14 @@ Route::middleware(['role:super_admin,student'])->prefix('student')->name('studen
     Route::get('/certificates', [StudentAcademicController::class, 'certificates'])->name('certificates');
     Route::get('/certificates/{id}/print', [StudentAcademicController::class, 'printCertificate'])->name('certificates.print');
 
-    // Online Mock Tests & Practice Exams
-    Route::get('/mock-tests', [StudentMockTestController::class, 'index'])->name('mock-tests.index');
-    Route::get('/mock-tests/{mock_test}', [StudentMockTestController::class, 'show'])->name('mock-tests.show');
-    Route::post('/mock-tests/{mock_test}/purchase/initiate', [StudentMockTestController::class, 'purchaseInitiate'])->name('mock-tests.purchase.initiate');
-    Route::post('/mock-tests/{mock_test}/purchase/verify', [StudentMockTestController::class, 'purchaseVerify'])->name('mock-tests.purchase.verify');
-    Route::get('/mock-tests/{mock_test}/start', [StudentMockTestController::class, 'start'])->name('mock-tests.start');
-    Route::post('/mock-tests/{mock_test}/submit', [StudentMockTestController::class, 'submit'])->name('mock-tests.submit');
-    Route::get('/mock-tests/attempts/{attempt}/result', [StudentMockTestController::class, 'result'])->name('mock-tests.result');
+    // Online Mock Tests & Practice Exams (Unified Portal & Guest Experience)
+    Route::get('/mock-tests', [PublicMockTestController::class, 'index'])->name('mock-tests.index');
+    Route::get('/mock-tests/{mock_test}', [PublicMockTestController::class, 'show'])->name('mock-tests.show');
+    Route::post('/mock-tests/{mock_test}/purchase/initiate', [PublicMockTestController::class, 'checkoutInitiate'])->name('mock-tests.purchase.initiate');
+    Route::post('/mock-tests/{mock_test}/purchase/verify', [PublicMockTestController::class, 'checkoutVerify'])->name('mock-tests.purchase.verify');
+    Route::get('/mock-tests/{mock_test}/start', [PublicMockTestController::class, 'start'])->name('mock-tests.start');
+    Route::post('/mock-tests/{mock_test}/submit', [PublicMockTestController::class, 'submit'])->name('mock-tests.submit');
+    Route::get('/mock-tests/attempts/{attempt}/result', [PublicMockTestController::class, 'result'])->name('mock-tests.result');
 
     // Support Tickets
     Route::get('/support', [StudentSupportController::class, 'index'])->name('support');
