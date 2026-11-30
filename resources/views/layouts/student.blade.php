@@ -1211,23 +1211,43 @@
                     </li>
                     <!-- Store / E-Books Dropdown with Submenu -->
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {{ request()->routeIs('student.mock-tests*') || request()->routeIs('student.study-materials*') || request()->routeIs('store.*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle {{ request()->routeIs('student.mock-tests*') || request()->routeIs('student.study-materials*') || request()->routeIs('store.*') ? 'active' : '' }}" 
+                           href="{{ route('store.index') }}" 
+                           id="studentStoreDropdown" 
+                           role="button" 
+                           data-bs-toggle="dropdown" 
+                           data-bs-display="static" 
+                           aria-expanded="false">
                             <i class="fa-solid fa-store me-1.5 text-warning"></i> Store / E-Books
                         </a>
-                        <ul class="dropdown-menu shadow-sm border-0 mt-2">
+                        <ul class="dropdown-menu shadow border-0 mt-1" aria-labelledby="studentStoreDropdown">
                             <li>
-                                <a class="dropdown-item py-2 small" href="{{ route('store.index') }}">
-                                    <i class="fa-solid fa-book-open text-primary me-2"></i>E-Books &amp; Video Store
+                                <a class="dropdown-item py-2 d-flex align-items-center" href="{{ route('store.index') }}">
+                                    <i class="fa-solid fa-store text-warning me-2.5 fs-6"></i>
+                                    <div>
+                                        <div class="fw-bold">E-Books &amp; Video Store</div>
+                                        <div class="text-muted" style="font-size: 0.70rem;">Digital books, courses &amp; lectures</div>
+                                    </div>
                                 </a>
                             </li>
+                            <li><hr class="dropdown-divider my-1"></li>
                             <li>
-                                <a class="dropdown-item py-2 small" href="{{ route('student.mock-tests.index') }}">
-                                    <i class="fa-solid fa-stopwatch-20 text-warning me-2"></i>Online Mock Tests
+                                <a class="dropdown-item py-2 d-flex align-items-center" href="{{ route('student.mock-tests.index') }}">
+                                    <i class="fa-solid fa-stopwatch-20 text-primary me-2.5 fs-6"></i>
+                                    <div>
+                                        <div class="fw-bold">Online Mock Tests</div>
+                                        <div class="text-muted" style="font-size: 0.70rem;">Exam practice tests &amp; instant results</div>
+                                    </div>
                                 </a>
                             </li>
+                            <li><hr class="dropdown-divider my-1"></li>
                             <li>
-                                <a class="dropdown-item py-2 small" href="{{ route('student.study-materials') }}">
-                                    <i class="fa-solid fa-folder-open text-info me-2"></i>Study Materials &amp; Notes
+                                <a class="dropdown-item py-2 d-flex align-items-center" href="{{ route('student.study-materials') }}">
+                                    <i class="fa-solid fa-folder-open text-info me-2.5 fs-6"></i>
+                                    <div>
+                                        <div class="fw-bold">Study Materials &amp; Notes</div>
+                                        <div class="text-muted" style="font-size: 0.70rem;">Syllabus notes, PDFs &amp; assignments</div>
+                                    </div>
                                 </a>
                             </li>
                         </ul>
@@ -1359,6 +1379,33 @@
             }
             checkStudentTableScrollHints();
             window.addEventListener('resize', checkStudentTableScrollHints);
+
+            // Subnav Dropdown Click Handler Guard
+            document.querySelectorAll('.student-subnav .dropdown-toggle').forEach(function (toggle) {
+                toggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const menu = this.nextElementSibling;
+                    if (menu && menu.classList.contains('dropdown-menu')) {
+                        const isShown = menu.classList.contains('show');
+                        document.querySelectorAll('.student-subnav .dropdown-menu.show').forEach(function (m) {
+                            m.classList.remove('show');
+                        });
+                        if (!isShown) {
+                            menu.classList.add('show');
+                        }
+                    }
+                });
+            });
+
+            // Close subnav dropdowns on click outside
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.student-subnav .dropdown')) {
+                    document.querySelectorAll('.student-subnav .dropdown-menu.show').forEach(function (m) {
+                        m.classList.remove('show');
+                    });
+                }
+            });
 
             // Auto-dismiss alert banners after 5 seconds
             setTimeout(function () {
