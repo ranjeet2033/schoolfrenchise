@@ -20,7 +20,10 @@
                 <span>Total Marks: <strong>{{ $mockTest->total_marks }}</strong></span>
             </div>
         </div>
-        <div class="d-flex gap-2">
+        <div class="d-flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-success rounded-2 shadow-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#bulkImportModal">
+                <i class="fa-solid fa-file-import me-1"></i> Bulk Import (CSV / Excel / Text)
+            </button>
             <button type="button" class="btn btn-primary rounded-2 shadow-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#addQuestionModal">
                 <i class="fa-solid fa-plus-circle me-1"></i> Add Question
             </button>
@@ -35,6 +38,13 @@
             @endif
         </div>
     </div>
+
+    @if(isset($errors) && $errors->has('bulk_import'))
+        <div class="alert alert-danger border-0 shadow-sm rounded-3 mb-4">
+            <div class="fw-bold mb-1"><i class="fa-solid fa-triangle-exclamation me-1"></i> Bulk Import Error:</div>
+            <div class="small">{{ $errors->first('bulk_import') }}</div>
+        </div>
+    @endif
 
     <!-- Questions List -->
     <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
@@ -187,10 +197,15 @@
                 <div class="text-center py-5 text-muted">
                     <i class="fa-solid fa-circle-question fa-3x text-secondary opacity-50 mb-3 d-block"></i>
                     <h6 class="fw-bold">No questions added yet.</h6>
-                    <p class="small text-muted mb-3">Start adding questions to this mock test using the button below.</p>
-                    <button type="button" class="btn btn-primary btn-sm rounded-2 px-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#addQuestionModal">
-                        <i class="fa-solid fa-plus me-1"></i> Add First Question
-                    </button>
+                    <p class="small text-muted mb-3">Start adding questions manually or import hundreds of MCQs in one click.</p>
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        <button type="button" class="btn btn-success btn-sm rounded-2 px-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#bulkImportModal">
+                            <i class="fa-solid fa-file-import me-1"></i> Bulk Import Questions
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm rounded-2 px-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#addQuestionModal">
+                            <i class="fa-solid fa-plus me-1"></i> Add First Question
+                        </button>
+                    </div>
                 </div>
             @endforelse
         </div>
@@ -266,4 +281,221 @@
         </div>
     </div>
 </div>
+
+<!-- Modal: Bulk Import Questions (CSV / XLSX / Paste Text) -->
+<div class="modal fade" id="bulkImportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+            <form id="bulkImportForm" action="{{ route('admin.mock-tests.questions.bulk-import', $mockTest->id) }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <input type="hidden" name="import_mode" id="bulkImportMode" value="file">
+
+                <div class="modal-header border-bottom py-3 bg-light">
+                    <div>
+                        <h5 class="modal-title fw-bold text-dark mb-0">
+                            <i class="fa-solid fa-file-import text-success me-2"></i>Bulk Import Questions &amp; Answers
+                        </h5>
+                        <div class="small text-muted">Import 10 to 500+ MCQs together via Excel (.xlsx), CSV, or Copy-Paste Text</div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <!-- Import Mode Tabs -->
+                    <ul class="nav nav-pills mb-3 gap-2" id="bulkImportTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-semibold px-3 py-2 rounded-3" id="tab-file-btn" data-bs-toggle="pill" data-bs-target="#tab-file-pane" type="button" role="tab" onclick="setBulkMode('file')">
+                                <i class="fa-solid fa-file-excel me-1"></i> Upload Excel / CSV File
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold px-3 py-2 rounded-3" id="tab-text-btn" data-bs-toggle="pill" data-bs-target="#tab-text-pane" type="button" role="tab" onclick="setBulkMode('text')">
+                                <i class="fa-solid fa-paste me-1"></i> Paste Questions Text (Word / ChatGPT)
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content border rounded-3 p-3 bg-light bg-opacity-50">
+                        <!-- Tab 1: File Upload -->
+                        <div class="tab-pane fade show active" id="tab-file-pane" role="tabpanel">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-3 border-bottom">
+                                <div>
+                                    <div class="fw-bold text-dark small">Step 1: Download Sample Template &amp; Fill Questions</div>
+                                    <div class="text-muted small">Supports Hindi &amp; English (UTF-8). Columns: <code>question, option_a, option_b, option_c, option_d, correct_option, marks, explanation</code></div>
+                                </div>
+                                <a href="{{ route('admin.mock-tests.questions.sample-csv') }}" class="btn btn-sm btn-outline-success fw-semibold rounded-2">
+                                    <i class="fa-solid fa-download me-1"></i> Download Sample CSV
+                                </a>
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="form-label fw-semibold small">Step 2: Select <code>.csv</code> or <code>.xlsx</code> (Excel) File</label>
+                                <input type="file" name="import_file" id="bulkImportFile" class="form-control" accept=".csv,.xlsx,.txt">
+                                <small class="text-muted d-block mt-1">Max file size: 5MB. Valid values for <code>correct_option</code>: <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code> (or <code>1/2/3/4</code>).</small>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Copy-Paste Text -->
+                        <div class="tab-pane fade" id="tab-text-pane" role="tabpanel">
+                            <div class="row g-3">
+                                <div class="col-lg-7">
+                                    <label class="form-label fw-semibold small">Paste Questions Here (separate each question with a blank line)</label>
+                                    <textarea name="raw_text" id="bulkRawText" rows="10" class="form-control font-monospace small" placeholder="1. What does CPU stand for?&#10;A) Central Power Unit&#10;B) Central Processing Unit&#10;C) Computer Personal Unit&#10;D) Control Processing Unit&#10;Answer: B&#10;Marks: 1&#10;Explanation: CPU is the brain of the computer."></textarea>
+                                </div>
+                                <div class="col-lg-5">
+                                    <div class="p-3 bg-white border rounded-3 h-100 small">
+                                        <div class="fw-bold text-primary mb-2"><i class="fa-solid fa-lightbulb me-1"></i>Supported Text Format</div>
+                                        <pre class="bg-light p-2 rounded border mb-2 small text-dark" style="white-space: pre-wrap;">1. What does CPU stand for?
+A) Central Power Unit
+B) Central Processing Unit
+C) Computer Personal Unit
+D) Control Processing Unit
+Answer: B
+Marks: 1
+Explanation: Brain of computer.</pre>
+                                        <ul class="mb-0 ps-3 text-muted small">
+                                            <li>Prefixes like <code>1.</code>, <code>Q1:</code>, <code>A)</code>, <code>A.</code>, <code>Answer:</code>, <code>Ans:</code> work automatically.</li>
+                                            <li><code>Marks:</code> and <code>Explanation:</code> lines are optional.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Import Options -->
+                    <div class="mt-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="replaceExistingSwitch" name="replace_existing" value="1">
+                            <label class="form-check-label small fw-semibold text-dark" for="replaceExistingSwitch">
+                                Replace existing questions in this test <span class="text-muted fw-normal">(off = append to existing questions)</span>
+                            </label>
+                        </div>
+
+                        <button type="button" class="btn btn-outline-primary btn-sm fw-semibold rounded-2" onclick="previewBulkImport()">
+                            <i class="fa-solid fa-eye me-1"></i> Preview &amp; Check Rows
+                        </button>
+                    </div>
+
+                    <!-- Live Preview Output -->
+                    <div id="bulkPreviewContainer" class="mt-3 d-none">
+                        <div id="bulkPreviewStatus" class="alert py-2 px-3 small mb-2"></div>
+                        <div id="bulkPreviewTableWrap" class="table-responsive border rounded-3 d-none" style="max-height: 260px;">
+                            <table class="table table-sm table-bordered mb-0 small bg-white">
+                                <thead class="table-light sticky-top">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Question</th>
+                                        <th>Options (A / B / C / D)</th>
+                                        <th>Ans</th>
+                                        <th>Marks</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bulkPreviewTbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-top py-2.5 bg-light">
+                    <button type="button" class="btn btn-secondary btn-sm rounded-2" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success btn-sm rounded-2 fw-bold px-3">
+                        <i class="fa-solid fa-upload me-1"></i> Import Questions Now
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function setBulkMode(mode) {
+    document.getElementById('bulkImportMode').value = mode;
+    document.getElementById('bulkPreviewContainer').classList.add('d-none');
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text ?? '';
+    return div.innerHTML;
+}
+
+async function previewBulkImport() {
+    const mode = document.getElementById('bulkImportMode').value;
+    const container = document.getElementById('bulkPreviewContainer');
+    const statusBox = document.getElementById('bulkPreviewStatus');
+    const tableWrap = document.getElementById('bulkPreviewTableWrap');
+    const tbody = document.getElementById('bulkPreviewTbody');
+
+    const formData = new FormData();
+    formData.append('_token', '{{ csrf_token() }}');
+    formData.append('import_mode', mode);
+
+    if (mode === 'file') {
+        const fileInput = document.getElementById('bulkImportFile');
+        if (!fileInput.files || !fileInput.files[0]) {
+            container.classList.remove('d-none');
+            tableWrap.classList.add('d-none');
+            statusBox.className = 'alert alert-warning py-2 px-3 small mb-2';
+            statusBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation me-1"></i> Please select a .csv or .xlsx file first.';
+            return;
+        }
+        formData.append('import_file', fileInput.files[0]);
+    } else {
+        const rawText = document.getElementById('bulkRawText').value.trim();
+        if (!rawText) {
+            container.classList.remove('d-none');
+            tableWrap.classList.add('d-none');
+            statusBox.className = 'alert alert-warning py-2 px-3 small mb-2';
+            statusBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation me-1"></i> Please paste questions text first.';
+            return;
+        }
+        formData.append('raw_text', rawText);
+    }
+
+    container.classList.remove('d-none');
+    tableWrap.classList.add('d-none');
+    statusBox.className = 'alert alert-info py-2 px-3 small mb-2';
+    statusBox.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Validating rows...';
+
+    try {
+        const response = await fetch('{{ route("admin.mock-tests.questions.bulk-preview", $mockTest->id) }}', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: formData
+        });
+        const data = await response.json();
+
+        if (data.errors && data.errors.length > 0) {
+            statusBox.className = 'alert alert-danger py-2 px-3 small mb-2';
+            statusBox.innerHTML = '<strong>Validation Errors Found:</strong><ul class="mb-0 mt-1 ps-3">'
+                + data.errors.map(err => '<li>' + escapeHtml(err) + '</li>').join('')
+                + '</ul>';
+            return;
+        }
+
+        statusBox.className = 'alert alert-success py-2 px-3 small mb-2';
+        statusBox.innerHTML = `<i class="fa-solid fa-circle-check me-1"></i> Ready to import <strong>${data.total_valid}</strong> valid question(s)! Click <strong>Import Questions Now</strong> to save.`;
+
+        tbody.innerHTML = (data.preview_rows || []).map((q, idx) => `
+            <tr>
+                <td class="fw-bold">${idx + 1}</td>
+                <td>${escapeHtml(q.question)}</td>
+                <td>
+                    <div><strong>A:</strong> ${escapeHtml(q.option_a)}</div>
+                    <div><strong>B:</strong> ${escapeHtml(q.option_b)}</div>
+                    <div><strong>C:</strong> ${escapeHtml(q.option_c)}</div>
+                    <div><strong>D:</strong> ${escapeHtml(q.option_d)}</div>
+                </td>
+                <td><span class="badge bg-success">${escapeHtml(q.correct_option)}</span></td>
+                <td>${escapeHtml(String(q.marks))}</td>
+            </tr>
+        `).join('');
+        tableWrap.classList.remove('d-none');
+    } catch (e) {
+        statusBox.className = 'alert alert-danger py-2 px-3 small mb-2';
+        statusBox.textContent = 'Preview failed. Please check your file format and try again.';
+    }
+}
+</script>
 @endsection

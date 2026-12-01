@@ -298,12 +298,15 @@ Route::middleware(['role:super_admin,admin'])->prefix('admin')->name('admin.')->
 
     // Module 6B: Online Mock Tests
     Route::get('/mock-tests/orders', [AdminMockTestController::class, 'orders'])->name('mock-tests.orders');
+    Route::get('/mock-tests/questions/sample-csv', [AdminMockTestController::class, 'downloadSampleCsv'])->name('mock-tests.questions.sample-csv');
     Route::get('/mock-tests/{mock_test}/chapters', [AdminMockTestController::class, 'chapters'])->name('mock-tests.chapters');
     Route::post('/mock-tests/{mock_test}/chapters', [AdminMockTestController::class, 'storeChapter'])->name('mock-tests.chapters.store');
     Route::put('/mock-tests/{mock_test}/chapters/{chapter}', [AdminMockTestController::class, 'updateChapter'])->name('mock-tests.chapters.update');
     Route::delete('/mock-tests/{mock_test}/chapters/{chapter}', [AdminMockTestController::class, 'destroyChapter'])->name('mock-tests.chapters.destroy');
     Route::get('/mock-tests/{mock_test}/questions', [AdminMockTestController::class, 'questions'])->name('mock-tests.questions');
     Route::post('/mock-tests/{mock_test}/questions', [AdminMockTestController::class, 'storeQuestion'])->name('mock-tests.questions.store');
+    Route::post('/mock-tests/{mock_test}/questions/bulk-preview', [AdminMockTestController::class, 'previewBulkQuestions'])->name('mock-tests.questions.bulk-preview');
+    Route::post('/mock-tests/{mock_test}/questions/bulk-import', [AdminMockTestController::class, 'bulkImportQuestions'])->name('mock-tests.questions.bulk-import');
     Route::put('/mock-tests/{mock_test}/questions/{question}', [AdminMockTestController::class, 'updateQuestion'])->name('mock-tests.questions.update');
     Route::delete('/mock-tests/{mock_test}/questions/{question}', [AdminMockTestController::class, 'destroyQuestion'])->name('mock-tests.questions.destroy');
     Route::get('/mock-tests/{mock_test}/attempts', [AdminMockTestController::class, 'attempts'])->name('mock-tests.attempts');

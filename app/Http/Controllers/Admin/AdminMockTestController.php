@@ -9,6 +9,7 @@ use App\Models\MockTest;
 use App\Models\MockTestAttempt;
 use App\Models\MockTestPurchase;
 use App\Models\MockTestQuestion;
+use App\Services\MockTestQuestionImportService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -308,6 +309,90 @@ class AdminMockTestController extends Controller
         ]);
 
         return back()->with('success', 'Question added successfully.');
+    }
+
+    /**
+     * Download UTF-8 Sample CSV Template for Bulk Question Import.
+     */
+    public function downloadSampleCsv(MockTestQuestionImportService $importService)
+    {
+        $content = $importService->getSampleCsvContent();
+
+        return response($content, 200, [
+            'Content-Type'        => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="mock-test-questions-sample.csv"',
+        ]);
+    }
+
+    /**
+     * Preview parsed questions from CSV/XLSX or pasted text before importing.
+     */
+    public function previewBulkQuestions(Request $request, MockTest $mockTest, MockTestQuestionImportService $importService)
+    {
+        try {
+            $result = $this->parseBulkPayload($request, $importService);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'errors'  => [$e->getMessage()],
+            ], 422);
+        }
+
+        return response()->json([
+            'success'      => empty($result['errors']) && !empty($result['questions']),
+            'total_valid'  => count($result['questions']),
+            'preview_rows' => array_slice($result['questions'], 0, 50),
+            'errors'       => array_slice($result['errors'], 0, 20),
+        ]);
+    }
+
+    /**
+     * Import bulk questions from CSV/XLSX upload or pasted text into mock test.
+     */
+    public function bulkImportQuestions(Request $request, MockTest $mockTest, MockTestQuestionImportService $importService)
+    {
+        try {
+            $result = $this->parseBulkPayload($request, $importService);
+        } catch (\Throwable $e) {
+            return back()->withErrors(['bulk_import' => $e->getMessage()])->withInput();
+        }
+
+        if (!empty($result['errors'])) {
+            return back()
+                ->withErrors(['bulk_import' => implode(' | ', array_slice($result['errors'], 0, 10))])
+                ->withInput();
+        }
+
+        if (empty($result['questions'])) {
+            return back()->withErrors(['bulk_import' => 'No valid questions found to import.'])->withInput();
+        }
+
+        $replaceExisting = $request->boolean('replace_existing');
+        $importedCount = $importService->importIntoMockTest($mockTest, $result['questions'], $replaceExisting);
+
+        $actionLabel = $replaceExisting ? 'replaced existing questions and imported' : 'imported';
+        return back()->with('success', "Successfully {$actionLabel} {$importedCount} question(s)! Total marks updated to {$mockTest->fresh()->total_marks}.");
+    }
+
+    /**
+     * Shared parser helper for file upload or pasted text bulk import.
+     */
+    private function parseBulkPayload(Request $request, MockTestQuestionImportService $importService): array
+    {
+        $importMode = $request->input('import_mode', 'file');
+
+        if ($importMode === 'text') {
+            $request->validate([
+                'raw_text' => 'required|string|min:10',
+            ]);
+            return $importService->parsePastedText((string) $request->input('raw_text'));
+        }
+
+        $request->validate([
+            'import_file' => 'required|file|mimes:csv,txt,xlsx|max:5120',
+        ]);
+
+        return $importService->parseUploadedFile($request->file('import_file'));
     }
 
     /**
