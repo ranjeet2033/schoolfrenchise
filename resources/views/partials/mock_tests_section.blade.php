@@ -33,8 +33,8 @@
                         
                         <!-- Thumbnail Cover Image (Clickable) -->
                         @if($test->thumbnail_url)
-                            <a href="{{ route('mock-tests.show', $test->id) }}" class="d-block overflow-hidden bg-light border-bottom position-relative" style="height: 120px; max-height: 175px;">
-                                <img src="{{ $test->thumbnail_url }}" alt="{{ $test->title }}" class="w-100 h-100 object-fit-cover">
+                            <a href="{{ route('mock-tests.show', $test->id) }}" class="d-flex align-items-center justify-content-center overflow-hidden border-bottom position-relative" style="aspect-ratio: 16 / 10; background-color: #f8fafc;">
+                                <img src="{{ $test->thumbnail_url }}" alt="{{ $test->title }}" class="w-100 h-100" style="object-fit: contain;">
                                 <span class="position-absolute top-0 end-0 m-1.5 badge {{ $isFree ? 'bg-success' : 'bg-warning text-dark' }} px-2 py-1 fw-bold rounded-pill shadow-sm" style="font-size: 0.65rem;">
                                     {{ $isFree ? 'FREE' : '₹' . number_format($test->price, 0) }}
                                 </span>

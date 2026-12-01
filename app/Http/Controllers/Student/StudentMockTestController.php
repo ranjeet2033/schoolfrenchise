@@ -57,7 +57,7 @@ class StudentMockTestController extends Controller
             ->groupBy('mock_test_id');
 
         $stats = [
-            'total_available' => MockTest::where('status', true)->count(),
+            'total_available' => MockTest::whereNull('parent_id')->where('status', true)->count(),
             'my_attempts'     => MockTestAttempt::where('student_id', $student->id)->count(),
             'passed_tests'    => MockTestAttempt::where('student_id', $student->id)->where('is_passed', true)->count(),
         ];

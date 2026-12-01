@@ -35,8 +35,8 @@
                 <!-- Cover Banner Image (Clickable) -->
                 @if($mockTest->thumbnail_url)
                     <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-white">
-                        <a href="{{ $mockTest->thumbnail_url }}" target="_blank" title="View Full Cover Image">
-                            <img src="{{ $mockTest->thumbnail_url }}" alt="{{ $mockTest->title }}" class="w-100 object-fit-cover" style="max-height: 320px; object-position: center;">
+                        <a href="{{ $mockTest->thumbnail_url }}" target="_blank" title="View Full Cover Image" class="d-flex align-items-center justify-content-center" style="background-color: #f8fafc; max-height: 420px;">
+                            <img src="{{ $mockTest->thumbnail_url }}" alt="{{ $mockTest->title }}" class="img-fluid" style="max-height: 420px; width: auto; max-width: 100%; object-fit: contain;">
                         </a>
                     </div>
                 @endif

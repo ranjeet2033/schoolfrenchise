@@ -82,11 +82,12 @@ class StudentPortalController extends Controller
         // Certification
         $certificate = Certificate::where('student_id', $student->id)->where('status', 'issued')->first();
 
-        // Available Online Mock Tests (Latest 6, rest on View All)
-        $totalMockTestsCount = MockTest::where('status', true)->count();
-        $availableMockTests = MockTest::where('status', true)
-            ->with('course')
-            ->withCount('questions')
+        // Available Online Mock Tests (Latest 6 top-level tests/series, excluding child chapters)
+        $totalMockTestsCount = MockTest::whereNull('parent_id')->where('status', true)->count();
+        $availableMockTests = MockTest::whereNull('parent_id')
+            ->where('status', true)
+            ->with(['course', 'chapters.questions'])
+            ->withCount(['questions', 'chapters'])
             ->latest()
             ->take(6)
             ->get();

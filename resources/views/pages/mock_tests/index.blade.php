@@ -95,8 +95,8 @@
                     <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden d-flex flex-column transition-hover" style="border: 1px solid #e2e8f0 !important; background: #ffffff;">
                         <!-- Thumbnail Cover Image (Clickable) -->
                         @if($test->thumbnail_url)
-                            <a href="{{ route('mock-tests.show', $test->id) }}" class="d-block overflow-hidden bg-light border-bottom" style="height: 180px;">
-                                <img src="{{ $test->thumbnail_url }}" alt="{{ $test->title }}" class="w-100 h-100 object-fit-cover">
+                            <a href="{{ route('mock-tests.show', $test->id) }}" class="d-flex align-items-center justify-content-center overflow-hidden border-bottom" style="aspect-ratio: 16 / 10; background-color: #f8fafc;">
+                                <img src="{{ $test->thumbnail_url }}" alt="{{ $test->title }}" class="w-100 h-100" style="object-fit: contain;">
                             </a>
                         @endif
 

@@ -418,29 +418,48 @@
         <div class="card-body p-3 p-md-4">
             <div class="row g-3">
                 @forelse($availableMockTests->take(6) as $mTest)
+                    @php
+                        $hasChapters = ($mTest->chapters_count ?? $mTest->chapters()->count()) > 0;
+                    @endphp
                     <div class="col-12 col-md-6 col-xl-4">
-                        <div class="card h-100 border rounded-3 p-3 bg-light-subtle d-flex flex-column hover-scale">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="badge {{ $mTest->isFree() ? 'bg-success' : 'bg-warning text-dark' }} px-2.5 py-1 rounded-pill small fw-bold">
-                                    {{ $mTest->isFree() ? 'FREE' : '₹' . number_format($mTest->price, 2) }}
-                                </span>
-                                <span class="text-muted small font-monospace">
-                                    <i class="fa-regular fa-clock me-1 text-primary"></i>{{ $mTest->duration_minutes }} Mins
-                                </span>
-                            </div>
-                            <h6 class="fw-bold text-dark mb-1 line-clamp-1" title="{{ $mTest->title }}">
-                                {{ $mTest->title }}
-                            </h6>
-                            <p class="text-muted small mb-3 flex-grow-1 line-clamp-2" style="font-size: 0.78rem;">
-                                {{ $mTest->description ?: 'Comprehensive multiple choice mock assessment test.' }}
-                            </p>
-                            <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-                                <span class="small text-muted" style="font-size: 0.75rem;">
-                                    <strong>{{ $mTest->questions_count }}</strong> Questions &bull; Pass: <strong>{{ $mTest->passing_percentage }}%</strong>
-                                </span>
-                                <a href="{{ route('mock-tests.show', $mTest->id) }}" class="btn btn-sm btn-primary rounded-2 px-2.5 py-1 fw-bold" style="font-size: 0.75rem;">
-                                    Start Test <i class="fa-solid fa-arrow-right ms-1"></i>
+                        <div class="card h-100 border rounded-3 overflow-hidden bg-light-subtle d-flex flex-column hover-scale">
+                            @if($mTest->thumbnail_url)
+                                <a href="{{ route('mock-tests.show', $mTest->id) }}" class="d-flex align-items-center justify-content-center overflow-hidden border-bottom" style="aspect-ratio: 16 / 10; background-color: #f8fafc;">
+                                    <img src="{{ $mTest->thumbnail_url }}" alt="{{ $mTest->title }}" class="w-100 h-100" style="object-fit: contain;">
                                 </a>
+                            @endif
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <div class="d-flex align-items-center justify-content-between mb-2 gap-1 flex-wrap">
+                                    <div class="d-flex align-items-center gap-1 flex-wrap">
+                                        <span class="badge {{ $mTest->isFree() ? 'bg-success' : 'bg-warning text-dark' }} px-2.5 py-1 rounded-pill small fw-bold">
+                                            {{ $mTest->isFree() ? 'FREE' : '₹' . number_format($mTest->price, 2) }}
+                                        </span>
+                                        @if($hasChapters)
+                                            <span class="badge bg-primary text-white px-2 py-1 rounded-pill small fw-semibold" style="font-size: 0.68rem;">
+                                                <i class="fa-solid fa-layer-group me-1"></i>{{ $mTest->chapters_count ?? $mTest->chapters()->count() }} Ch.
+                                            </span>
+                                        @endif
+                                    </div>
+                                    <span class="text-muted small font-monospace">
+                                        <i class="fa-regular fa-clock me-1 text-primary"></i>{{ $mTest->duration_minutes }} Mins
+                                    </span>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-1 line-clamp-1" title="{{ $mTest->title }}">
+                                    <a href="{{ route('mock-tests.show', $mTest->id) }}" class="text-dark text-decoration-none">
+                                        {{ $mTest->title }}
+                                    </a>
+                                </h6>
+                                <p class="text-muted small mb-3 flex-grow-1 line-clamp-2" style="font-size: 0.78rem;">
+                                    {{ $mTest->description ?: 'Comprehensive multiple choice mock assessment test.' }}
+                                </p>
+                                <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-auto">
+                                    <span class="small text-muted" style="font-size: 0.75rem;">
+                                        <strong>{{ $mTest->totalQuestionsCount() }}</strong> Questions &bull; Pass: <strong>{{ $mTest->passing_percentage }}%</strong>
+                                    </span>
+                                    <a href="{{ route('mock-tests.show', $mTest->id) }}" class="btn btn-sm btn-primary rounded-2 px-2.5 py-1 fw-bold" style="font-size: 0.75rem;">
+                                        {{ $hasChapters ? 'Open Series' : 'Start Test' }} <i class="fa-solid fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -15,9 +15,10 @@ class FranchisePublicController extends Controller
     public function create()
     {
         $states = State::where('status', true)->orderBy('name')->get();
-        $mockTests = MockTest::where('status', true)
-            ->with('course')
-            ->withCount('questions')
+        $mockTests = MockTest::whereNull('parent_id')
+            ->where('status', true)
+            ->with(['course', 'chapters'])
+            ->withCount(['questions', 'chapters'])
             ->latest('id')
             ->take(6)
             ->get();
