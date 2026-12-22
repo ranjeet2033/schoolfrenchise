@@ -81,9 +81,11 @@
         }
 
         .centre-nav {
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 3px solid var(--centre-accent);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            box-shadow: 0 8px 26px -6px rgba(15, 23, 42, 0.08);
         }
 
         .centre-hero-carousel .carousel-item {
@@ -250,19 +252,19 @@
         /* Public-Aligned Academic Course Card Styling */
         .dce-course-grid-card {
             background: #ffffff;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            border: 1px solid rgba(226, 232, 240, 0.95);
             overflow: hidden;
             display: flex;
             flex-direction: column;
             height: 100%;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
             position: relative;
         }
         .dce-course-grid-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 36px -10px rgba(15, 23, 42, 0.13);
             border-color: var(--centre-accent, #0284c7);
         }
         .dce-course-img-wrap {
@@ -383,7 +385,7 @@
             font-size: 0.78rem;
             font-weight: 700;
             padding: 6px 14px;
-            border-radius: 6px !important;
+            border-radius: 7px !important;
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -391,11 +393,14 @@
             background: var(--centre-primary, #0284c7);
             border: 1px solid var(--centre-primary, #0284c7);
             color: #ffffff;
+            box-shadow: 0 3px 10px -2px rgba(15, 23, 42, 0.25);
             transition: all 0.2s ease;
         }
         .dce-course-btn:hover {
             background: var(--centre-dark, #0369a1);
             color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px -3px rgba(15, 23, 42, 0.35);
         }
         @media (max-width: 575.98px) {
             .centre-nav .navbar-brand {
@@ -527,6 +532,27 @@
         }
         .dce-quick-ref-card:hover .dce-quick-ref-arrow {
             transform: translateX(3px);
+        }
+        .dce-store-card,
+        .dce-mock-card {
+            border-radius: 14px !important;
+            border: 1px solid rgba(226, 232, 240, 0.95) !important;
+            box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.06) !important;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+        }
+        .dce-store-card:hover,
+        .dce-mock-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 36px -10px rgba(15, 23, 42, 0.13) !important;
+            border-color: var(--centre-accent, #0284c7) !important;
+        }
+        .dce-store-card img,
+        .dce-mock-card img {
+            transition: transform 0.35s ease;
+        }
+        .dce-store-card:hover img,
+        .dce-mock-card:hover img {
+            transform: scale(1.04);
         }
     </style>
 </head>
@@ -728,7 +754,7 @@
     <!-- Six Quick Service Cards Strip -->
     <section class="dce-quick-strip border-bottom">
         <div class="container">
-            <div class="row g-2.5 g-md-3 row-cols-2 row-cols-md-3 row-cols-lg-6">
+            <div class="row g-2 g-md-3 row-cols-2 row-cols-md-3 row-cols-lg-6">
                 <!-- 1. Registration -->
                 <div class="col">
                     <a href="{{ route('admission.apply') }}" class="dce-quick-ref-card border-red">

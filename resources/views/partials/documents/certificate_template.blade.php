@@ -362,6 +362,7 @@
     grid-template-columns: 88px 1fr 94px;
     align-items: center;
     gap: 10px;
+    padding-left: 118px;
 }
 
 .cert-logo-box {
@@ -619,9 +620,10 @@
 
 .cert-bottom-action-grid {
     display: grid;
-    grid-template-columns: 88px 100px 1fr 130px;
+    grid-template-columns: 82px 92px 1fr 124px;
     align-items: end;
     gap: 8px;
+    padding-right: 118px;
 }
 
 /* QR */
@@ -838,7 +840,15 @@
     }
     .cert-inner-frame {
         border: none !important;
-        padding: 22px 18px !important;
+        padding: 24px 16px !important;
+    }
+    .cert-header-grid,
+    .cert-bottom-action-grid {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 10px;
+        padding: 10px !important;
     }
     .cert-corner {
         width: 16px !important;

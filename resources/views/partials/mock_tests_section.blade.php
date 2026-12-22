@@ -29,7 +29,7 @@
                     $hasChapters = ($test->chapters_count ?? $test->chapters()->count()) > 0;
                 @endphp
                 <div class="col-6 col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow-sm rounded-3 rounded-md-4 overflow-hidden d-flex flex-column transition-hover" style="border: 1px solid #e2e8f0 !important; background: #ffffff;">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 rounded-md-4 overflow-hidden d-flex flex-column transition-hover dce-mock-card" style="border: 1px solid #e2e8f0 !important; background: #ffffff;">
                         
                         <!-- Thumbnail Cover Image (Clickable) -->
                         @if($test->thumbnail_url)

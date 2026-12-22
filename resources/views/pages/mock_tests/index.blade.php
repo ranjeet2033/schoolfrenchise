@@ -5,7 +5,7 @@
 
 @section('content')
 <!-- Header Banner -->
-<section class="py-4 py-md-5 text-white" style="background: linear-gradient(135deg, #070d1e 0%, #0b1530 50%, #0284c7 100%);">
+<section class="dce-page-banner py-4 py-md-5 text-white">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-8">
@@ -92,7 +92,7 @@
                     $isPurchased = in_array($test->id, $purchasedTestIds);
                 @endphp
                 <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden d-flex flex-column transition-hover" style="border: 1px solid #e2e8f0 !important; background: #ffffff;">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden d-flex flex-column transition-hover dce-mock-card" style="border: 1px solid #e2e8f0 !important; background: #ffffff;">
                         <!-- Thumbnail Cover Image (Clickable) -->
                         @if($test->thumbnail_url)
                             <a href="{{ route('mock-tests.show', $test->id) }}" class="d-flex align-items-center justify-content-center overflow-hidden border-bottom" style="aspect-ratio: 16 / 10; background-color: #f8fafc;">

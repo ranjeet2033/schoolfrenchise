@@ -424,68 +424,59 @@
                     <span>Govt. Approved:</span>
                 </div>
                 <div class="flex-grow-1 overflow-hidden position-relative">
-                    <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();">
-                        <div class="d-inline-flex align-items-center gap-2 gap-md-3 py-0.5">
-                            <!-- MSME -->
-                            <div class="govt-topbar-card" title="MSME - Ministry of Micro, Small & Medium Enterprises (Govt. of India)">
-                                <img src="{{ asset('images/goverment_certificate/msme.jpeg') }}" alt="MSME">
-                            </div>
-                            <!-- ISO 9001:2015 -->
-                            <div class="govt-topbar-card" title="ISO 9001:2015 Certified Quality Management System">
-                                <img src="{{ asset('images/goverment_certificate/iso.jpeg') }}" alt="ISO 9001:2015">
-                            </div>
-                            <!-- MCA -->
-                            <div class="govt-topbar-card" title="MCA - Ministry of Corporate Affairs (Govt. of India)">
-                                <img src="{{ asset('images/goverment_certificate/mca.jpeg') }}" alt="Ministry of Corporate Affairs">
-                            </div>
-                            <!-- Skill India -->
-                            <div class="govt-topbar-card" title="Skill India - कौशल भारत, कुशल भारत">
-                                <img src="{{ asset('images/goverment_certificate/skill_india.jpeg') }}" alt="Skill India">
-                            </div>
-                            <!-- Startup India -->
-                            <div class="govt-topbar-card" title="Startup India - DPIIT Govt. of India">
-                                <img src="{{ asset('images/goverment_certificate/startup_india.jpeg') }}" alt="Startup India">
-                            </div>
-                            <!-- Digital India -->
-                            <div class="govt-topbar-card" title="Digital India - Power to Empower">
-                                <img src="{{ asset('images/goverment_certificate/digital_india.jpeg') }}" alt="Digital India">
-                            </div>
-                            <!-- NITI Aayog -->
-                            <div class="govt-topbar-card" title="NITI Aayog - National Institution for Transforming India">
-                                <img src="{{ asset('images/goverment_certificate/niti_aayog.jpeg') }}" alt="NITI Aayog">
-                            </div>
-                            <!-- IAF -->
-                            <div class="govt-topbar-card" title="IAF - International Accreditation Forum">
-                                <img src="{{ asset('images/goverment_certificate/iaf.jpeg') }}" alt="IAF Accredited">
-                            </div>
-
-                            <!-- Continuous Loop Duplicate -->
-                            <div class="govt-topbar-card" title="MSME - Ministry of Micro, Small & Medium Enterprises (Govt. of India)">
-                                <img src="{{ asset('images/goverment_certificate/msme.jpeg') }}" alt="MSME">
-                            </div>
-                            <div class="govt-topbar-card" title="ISO 9001:2015 Certified Quality Management System">
-                                <img src="{{ asset('images/goverment_certificate/iso.jpeg') }}" alt="ISO 9001:2015">
-                            </div>
-                            <div class="govt-topbar-card" title="MCA - Ministry of Corporate Affairs (Govt. of India)">
-                                <img src="{{ asset('images/goverment_certificate/mca.jpeg') }}" alt="Ministry of Corporate Affairs">
-                            </div>
-                            <div class="govt-topbar-card" title="Skill India - कौशल भारत, कुशल भारत">
-                                <img src="{{ asset('images/goverment_certificate/skill_india.jpeg') }}" alt="Skill India">
-                            </div>
-                            <div class="govt-topbar-card" title="Startup India - DPIIT Govt. of India">
-                                <img src="{{ asset('images/goverment_certificate/startup_india.jpeg') }}" alt="Startup India">
-                            </div>
-                            <div class="govt-topbar-card" title="Digital India - Power to Empower">
-                                <img src="{{ asset('images/goverment_certificate/digital_india.jpeg') }}" alt="Digital India">
-                            </div>
-                            <div class="govt-topbar-card" title="NITI Aayog - National Institution for Transforming India">
-                                <img src="{{ asset('images/goverment_certificate/niti_aayog.jpeg') }}" alt="NITI Aayog">
-                            </div>
-                            <div class="govt-topbar-card" title="IAF - International Accreditation Forum">
-                                <img src="{{ asset('images/goverment_certificate/iaf.jpeg') }}" alt="IAF Accredited">
-                            </div>
+                    <div class="govt-topbar-track py-0.5">
+                        <!-- Set 1 -->
+                        <div class="govt-topbar-card" title="MSME - Ministry of Micro, Small & Medium Enterprises (Govt. of India)">
+                            <img src="{{ asset('images/badges/msme.png') }}" alt="MSME">
                         </div>
-                    </marquee>
+                        <div class="govt-topbar-card" title="ISO 9001:2015 Certified Quality Management System">
+                            <img src="{{ asset('images/badges/iso.png') }}" alt="ISO 9001:2015">
+                        </div>
+                        <div class="govt-topbar-card" title="MCA - Ministry of Corporate Affairs (Govt. of India)">
+                            <img src="{{ asset('images/badges/mca.png') }}" alt="Ministry of Corporate Affairs">
+                        </div>
+                        <div class="govt-topbar-card" title="Skill India - कौशल भारत, कुशल भारत">
+                            <img src="{{ asset('images/badges/skill-india.png') }}" alt="Skill India">
+                        </div>
+                        <div class="govt-topbar-card" title="Startup India - DPIIT Govt. of India">
+                            <img src="{{ asset('images/badges/startup-india.png') }}" alt="Startup India">
+                        </div>
+                        <div class="govt-topbar-card" title="Digital India - Power to Empower">
+                            <img src="{{ asset('images/badges/digital-india.png') }}" alt="Digital India">
+                        </div>
+                        <div class="govt-topbar-card" title="NITI Aayog - National Institution for Transforming India">
+                            <img src="{{ asset('images/badges/niti-aayog.png') }}" alt="NITI Aayog">
+                        </div>
+                        <div class="govt-topbar-card" title="IAF - International Accreditation Forum">
+                            <img src="{{ asset('images/badges/iaf.png') }}" alt="IAF Accredited">
+                        </div>
+
+                        <!-- Continuous Loop Duplicate -->
+                        <div class="govt-topbar-card" title="MSME - Ministry of Micro, Small & Medium Enterprises (Govt. of India)">
+                            <img src="{{ asset('images/badges/msme.png') }}" alt="MSME">
+                        </div>
+                        <div class="govt-topbar-card" title="ISO 9001:2015 Certified Quality Management System">
+                            <img src="{{ asset('images/badges/iso.png') }}" alt="ISO 9001:2015">
+                        </div>
+                        <div class="govt-topbar-card" title="MCA - Ministry of Corporate Affairs (Govt. of India)">
+                            <img src="{{ asset('images/badges/mca.png') }}" alt="Ministry of Corporate Affairs">
+                        </div>
+                        <div class="govt-topbar-card" title="Skill India - कौशल भारत, कुशल भारत">
+                            <img src="{{ asset('images/badges/skill-india.png') }}" alt="Skill India">
+                        </div>
+                        <div class="govt-topbar-card" title="Startup India - DPIIT Govt. of India">
+                            <img src="{{ asset('images/badges/startup-india.png') }}" alt="Startup India">
+                        </div>
+                        <div class="govt-topbar-card" title="Digital India - Power to Empower">
+                            <img src="{{ asset('images/badges/digital-india.png') }}" alt="Digital India">
+                        </div>
+                        <div class="govt-topbar-card" title="NITI Aayog - National Institution for Transforming India">
+                            <img src="{{ asset('images/badges/niti-aayog.png') }}" alt="NITI Aayog">
+                        </div>
+                        <div class="govt-topbar-card" title="IAF - International Accreditation Forum">
+                            <img src="{{ asset('images/badges/iaf.png') }}" alt="IAF Accredited">
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

@@ -155,96 +155,32 @@
                 </div>
             </div>
 
-            <div class="gov-accred-marquee-container rounded-4 p-2 p-md-3 shadow-xs">
+            @php
+                $govScrollBadges = [
+                    ['file' => 'msme.png', 'alt' => 'MSME - Govt. of India Registered', 'title' => 'MSME - Ministry of Micro, Small & Medium Enterprises, Govt. of India', 'label' => 'MSME'],
+                    ['file' => 'iso.png', 'alt' => 'ISO 9001:2015 Certified', 'title' => 'ISO 9001:2015 Certified - Quality Management System', 'label' => 'ISO 9001:2015'],
+                    ['file' => 'mca.png', 'alt' => 'Ministry of Corporate Affairs', 'title' => 'MCA - Ministry of Corporate Affairs, Govt. of India', 'label' => 'MCA India'],
+                    ['file' => 'skill-india.png', 'alt' => 'Skill India - NSDC', 'title' => 'Skill India - कौशल भारत, कुशल भारत (Govt. of India)', 'label' => 'Skill India'],
+                    ['file' => 'startup-india.png', 'alt' => 'Startup India - DPIIT', 'title' => 'Startup India - DPIIT, Ministry of Commerce & Industry', 'label' => '#startupindia'],
+                    ['file' => 'digital-india.png', 'alt' => 'Digital India', 'title' => 'Digital India - Power to Empower, Govt. of India', 'label' => 'Digital India'],
+                    ['file' => 'niti-aayog.png', 'alt' => 'NITI Aayog', 'title' => 'NITI Aayog - National Institution for Transforming India', 'label' => 'NITI Aayog'],
+                    ['file' => 'iaf.png', 'alt' => 'IAF Accreditation', 'title' => 'IAF - International Accreditation Forum', 'label' => 'IAF'],
+                ];
+            @endphp
+
+            <div class="gov-accred-marquee-container rounded-3 py-2 px-2 shadow-xs">
                 <!-- Smooth Left & Right Gradient Masks -->
                 <div class="gov-accred-fade gov-accred-fade-left"></div>
                 <div class="gov-accred-fade gov-accred-fade-right"></div>
 
-                <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();">
-                    <div class="d-inline-flex align-items-center gap-2 gap-md-3 py-1">
-                        <!-- Set 1 -->
-                        <!-- MSME -->
-                        <div class="gov-accred-card" title="MSME - Ministry of Micro, Small & Medium Enterprises, Govt. of India">
-                            <img src="{{ asset('images/goverment_certificate/msme.jpeg') }}" alt="MSME - Govt. of India Registered">
+                <div class="gov-accred-track py-1">
+                    @foreach (array_merge($govScrollBadges, $govScrollBadges) as $badge)
+                        <div class="gov-accred-card" title="{{ $badge['title'] }}">
+                            <img src="{{ asset('images/badges/' . $badge['file']) }}" alt="{{ $badge['alt'] }}">
+                            <span class="gov-accred-mini-lbl">{{ $badge['label'] }}</span>
                         </div>
-
-                        <!-- ISO 9001:2015 -->
-                        <div class="gov-accred-card" title="ISO 9001:2015 Certified - Quality Management System">
-                            <img src="{{ asset('images/goverment_certificate/iso.jpeg') }}" alt="ISO 9001:2015 Certified">
-                        </div>
-
-                        <!-- MCA -->
-                        <div class="gov-accred-card" title="MCA - Ministry of Corporate Affairs, Govt. of India">
-                            <img src="{{ asset('images/goverment_certificate/mca.jpeg') }}" alt="Ministry of Corporate Affairs">
-                        </div>
-
-                        <!-- Skill India -->
-                        <div class="gov-accred-card" title="Skill India - कौशल भारत, कुशल भारत (Govt. of India)">
-                            <img src="{{ asset('images/goverment_certificate/skill_india.jpeg') }}" alt="Skill India - NSDC">
-                        </div>
-
-                        <!-- Startup India -->
-                        <div class="gov-accred-card" title="Startup India - DPIIT, Ministry of Commerce & Industry">
-                            <img src="{{ asset('images/goverment_certificate/startup_india.jpeg') }}" alt="Startup India - DPIIT">
-                        </div>
-
-                        <!-- Digital India -->
-                        <div class="gov-accred-card" title="Digital India - Power to Empower, Govt. of India">
-                            <img src="{{ asset('images/goverment_certificate/digital_india.jpeg') }}" alt="Digital India">
-                        </div>
-
-                        <!-- NITI Aayog -->
-                        <div class="gov-accred-card" title="NITI Aayog - National Institution for Transforming India">
-                            <img src="{{ asset('images/goverment_certificate/niti_aayog.jpeg') }}" alt="NITI Aayog">
-                        </div>
-
-                        <!-- IAF -->
-                        <div class="gov-accred-card" title="IAF - International Accreditation Forum">
-                            <img src="{{ asset('images/goverment_certificate/iaf.jpeg') }}" alt="IAF Accreditation">
-                        </div>
-
-                        <!-- Set 2 (Continuous smooth loop across any screen resolution) -->
-                        <!-- MSME -->
-                        <div class="gov-accred-card" title="MSME - Ministry of Micro, Small & Medium Enterprises, Govt. of India">
-                            <img src="{{ asset('images/goverment_certificate/msme.jpeg') }}" alt="MSME - Govt. of India Registered">
-                        </div>
-
-                        <!-- ISO 9001:2015 -->
-                        <div class="gov-accred-card" title="ISO 9001:2015 Certified - Quality Management System">
-                            <img src="{{ asset('images/goverment_certificate/iso.jpeg') }}" alt="ISO 9001:2015 Certified">
-                        </div>
-
-                        <!-- MCA -->
-                        <div class="gov-accred-card" title="MCA - Ministry of Corporate Affairs, Govt. of India">
-                            <img src="{{ asset('images/goverment_certificate/mca.jpeg') }}" alt="Ministry of Corporate Affairs">
-                        </div>
-
-                        <!-- Skill India -->
-                        <div class="gov-accred-card" title="Skill India - कौशल भारत, कुशल भारत (Govt. of India)">
-                            <img src="{{ asset('images/goverment_certificate/skill_india.jpeg') }}" alt="Skill India - NSDC">
-                        </div>
-
-                        <!-- Startup India -->
-                        <div class="gov-accred-card" title="Startup India - DPIIT, Ministry of Commerce & Industry">
-                            <img src="{{ asset('images/goverment_certificate/startup_india.jpeg') }}" alt="Startup India - DPIIT">
-                        </div>
-
-                        <!-- Digital India -->
-                        <div class="gov-accred-card" title="Digital India - Power to Empower, Govt. of India">
-                            <img src="{{ asset('images/goverment_certificate/digital_india.jpeg') }}" alt="Digital India">
-                        </div>
-
-                        <!-- NITI Aayog -->
-                        <div class="gov-accred-card" title="NITI Aayog - National Institution for Transforming India">
-                            <img src="{{ asset('images/goverment_certificate/niti_aayog.jpeg') }}" alt="NITI Aayog">
-                        </div>
-
-                        <!-- IAF -->
-                        <div class="gov-accred-card" title="IAF - International Accreditation Forum">
-                            <img src="{{ asset('images/goverment_certificate/iaf.jpeg') }}" alt="IAF Accreditation">
-                        </div>
-                    </div>
-                </marquee>
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>

@@ -250,6 +250,7 @@
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 6px;
+    padding-left: 116px;
 }
 
 .ccert-logo-box {
@@ -454,9 +455,10 @@
 
 .ccert-bottom-action-grid {
     display: grid;
-    grid-template-columns: 78px 86px 1fr 122px 122px;
+    grid-template-columns: 76px 82px 1fr 116px 116px;
     align-items: end;
     gap: 8px;
+    padding-right: 116px;
 }
 
 .ccert-qr-cell { text-align: center; }
@@ -550,7 +552,15 @@
         padding: 3px !important;
     }
     .ccert-inner-frame {
-        padding: 22px 18px !important;
+        padding: 22px 16px !important;
+    }
+    .ccert-header-layout,
+    .ccert-bottom-action-grid {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 10px;
+        padding: 10px !important;
     }
     .ccert-header-layout {
         flex-direction: column !important;

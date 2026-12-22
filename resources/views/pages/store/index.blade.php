@@ -5,7 +5,7 @@
 
 @section('content')
 <!-- Header Banner -->
-<section class="py-5 text-white" style="background: linear-gradient(135deg, #0d2238 0%, #1a3a5c 100%);">
+<section class="dce-page-banner py-4 py-md-5 text-white">
     <div class="container py-3">
         <div class="row align-items-center">
             <div class="col-lg-8">
@@ -23,7 +23,7 @@
 </section>
 
 <!-- Filter Strip -->
-<div class="bg-white border-bottom shadow-sm sticky-top" style="top: 70px; z-index: 1020;">
+<div class="border-bottom shadow-sm sticky-top" style="top: 66px; z-index: 1020; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
     <div class="container py-3">
         <div class="row align-items-center g-3">
             <div class="col-md-6 col-lg-7">
@@ -70,7 +70,7 @@
             <div class="row g-4">
                 @foreach($products as $prod)
                     <div class="col-md-6 col-lg-4 col-xl-3">
-                        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden d-flex flex-column transition-hover" style="transition: transform 0.2s, box-shadow 0.2s;">
+                        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden d-flex flex-column transition-hover dce-store-card">
                             <!-- Thumbnail & Badges (Clickable to details page) -->
                             <div class="position-relative" style="height: 190px; background-color: #0d2238; overflow: hidden;">
                                 <a href="{{ route('store.show', ['type' => $prod->type, 'slug' => $prod->slug]) }}" class="d-block w-100 h-100 text-decoration-none position-relative" title="View details of {{ $prod->title }}">
