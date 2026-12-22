@@ -299,13 +299,13 @@
         }
 
         .sig-img {
-            max-height: 20px;
-            max-width: 78px;
+            max-height: 22px;
+            max-width: 82px;
             object-fit: contain;
             margin: 0 auto -2px auto;
             display: block;
             mix-blend-mode: multiply;
-            filter: contrast(1.15);
+            filter: contrast(1.45) brightness(1.18);
         }
 
         .sig-line {
@@ -688,9 +688,9 @@
                 <div class="sig-block">
                     <div class="sig-script">
                         @if(!empty($centre->director_signature_url))
-                            <img src="{{ $centre->director_signature_url }}" alt="Sign" class="sig-img">
+                            <img src="{{ $centre->director_signature_url }}" alt="Authorized Signatory" class="sig-img">
                         @else
-                            Authorized
+                            <img src="{{ asset('images/deepak-kumar-signature.png') }}" alt="Deepak Authorised Signature" style="max-height: 22px; max-width: 82px; object-fit: contain; display: block; margin: 0 auto -2px auto;">
                         @endif
                     </div>
                     <div class="sig-line"></div>
@@ -759,10 +759,10 @@
 
             <!-- H.O. Signature Area -->
             <div class="back-ho-sig">
-                <div class="sig-script" style="height: 24px; display: flex; align-items: center; justify-content: center;">
-                    <img src="{{ asset('images/deepak-kumar-signature.png') }}" alt="H.O. Signature" style="max-height: 24px; max-width: 90px; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.15);">
+                <div class="sig-script" style="height: 26px; display: flex; align-items: center; justify-content: center;">
+                    <img src="{{ asset('images/deepak-kumar-signature.png') }}" alt="H.O. Signature (Deepak)" style="max-height: 26px; max-width: 98px; object-fit: contain;">
                 </div>
-                <div class="sig-line" style="width: 90px;"></div>
+                <div class="sig-line" style="width: 96px;"></div>
                 <div class="sig-caption">H.O. Signature</div>
             </div>
 

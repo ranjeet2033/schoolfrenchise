@@ -813,6 +813,7 @@
                 overflow: visible !important;
             }
             .student-main-content,
+            .student-main-content > .container,
             .student-main-content > .container-fluid {
                 margin: 0 !important;
                 padding: 0 !important;

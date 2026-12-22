@@ -7,7 +7,9 @@
     $franchiseLogo = $cnt?->centre_logo_url ?? ($instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png'));
     $techEraLogo = $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png');
     $masterSeal = asset('images/tech-era-seal.png');
+    $masterSignature = asset('images/deepak-kumar-signature.png');
     $examControllerSign = asset('images/exam-controller-signature.png');
+    $subjectsCount = is_countable($subjects ?? ($exam?->course?->subjects ?? [])) ? count($subjects ?? ($exam?->course?->subjects ?? [])) : 0;
 
     $parentFoundation = 'TECH ERA COMPUTER (OPC) PVT. LTD.';
     $cinNumber = 'U85499BR2026OPC090202';
@@ -30,7 +32,7 @@
     $photoUrl = $student?->photo_url ?: (!empty($student?->photo_path) ? asset('storage/' . $student->photo_path) : null);
 @endphp
 
-<div class="adm-card-sheet {{ !empty($isBatch) ? 'adm-card-batch-item' : '' }}">
+<div class="adm-card-sheet {{ !empty($isBatch) ? 'adm-card-batch-item' : '' }} {{ ($subjectsCount ?? 0) > 6 ? 'adm-card-dense' : '' }}">
     <div class="adm-card-gold-frame">
         <div class="adm-card-inner-frame">
             <!-- CORNER ORNAMENTS -->
@@ -223,7 +225,7 @@
                         <div class="adm-card-sign-cell">
                             <div class="adm-card-sign-img-box">
                                 @if(!empty($student->signature_url))
-                                    <img src="{{ $student->signature_url }}" alt="Candidate Signature" class="adm-card-sign-img">
+                                    <img src="{{ $student->signature_url }}" alt="Candidate Signature" class="adm-card-sign-img adm-card-sig-blend">
                                 @endif
                             </div>
                             <div class="adm-card-sign-rule"></div>
@@ -238,18 +240,27 @@
 
                         <div class="adm-card-sign-cell">
                             <div class="adm-card-sign-img-box">
-                                <img src="{{ $examControllerSign }}" alt="Exam Controller Sign" class="adm-card-sign-img">
+                                <img src="{{ $cnt?->director_signature_url ?: $examControllerSign }}" alt="Exam Controller Sign" class="adm-card-sign-img adm-card-sig-blend">
                             </div>
                             <div class="adm-card-sign-rule"></div>
                             <div class="adm-card-sign-lbl">Exam Controller</div>
+                            <div class="adm-card-sign-sub">{{ Str::limit(strtoupper($franchiseName), 22) }}</div>
+                        </div>
+
+                        <div class="adm-card-sign-cell">
+                            <div class="adm-card-sign-img-box">
+                                <img src="{{ $masterSignature }}" alt="Authorised Signature Deepak" class="adm-card-sign-img">
+                            </div>
+                            <div class="adm-card-sign-rule"></div>
+                            <div class="adm-card-sign-lbl">Authorised Signature</div>
                             <div class="adm-card-sign-sub">{{ $instName }}</div>
                         </div>
                     </div>
 
                     <div class="adm-card-accred-wrap">
                         @include('partials.documents.accreditation_badges', [
-                            'height' => '21px',
-                            'gap' => '9px',
+                            'height' => '24px',
+                            'gap' => '10px',
                         ])
                         <div class="adm-card-contact-line">
                             <span>Regional Office: {{ $regOffice }}</span>
@@ -270,7 +281,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 .adm-card-sheet {
-    width: 204mm;
+    width: 210mm;
+    min-height: 292mm;
     max-width: 100%;
     margin: 0 auto 22px auto;
     background: #ffffff;
@@ -278,6 +290,8 @@
     box-shadow: 0 10px 30px rgba(15, 36, 71, 0.14);
     font-family: 'Plus Jakarta Sans', sans-serif;
     color: #0f172a;
+    display: flex;
+    flex-direction: column;
     box-sizing: border-box;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
@@ -285,53 +299,66 @@
 
 .adm-card-gold-frame {
     border: 4px solid #b48528;
-    padding: 2.5px;
+    padding: 3px;
     background: linear-gradient(135deg, #fffcf5 0%, #ffffff 50%, #fffdf7 100%);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     box-sizing: border-box;
 }
 
 .adm-card-inner-frame {
     border: 1.8px solid #0f2447;
-    padding: 10px 14px 8px 14px;
+    padding: 12px 16px 10px 16px;
     position: relative;
     overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     box-sizing: border-box;
 }
 
 .adm-card-corner {
     position: absolute;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-color: #b48528;
     border-style: solid;
     z-index: 3;
     pointer-events: none;
 }
-.adm-card-tl { top: 4px; left: 4px; border-width: 2.5px 0 0 2.5px; }
-.adm-card-tr { top: 4px; right: 4px; border-width: 2.5px 2.5px 0 0; }
-.adm-card-bl { bottom: 4px; left: 4px; border-width: 0 0 2.5px 2.5px; }
-.adm-card-br { bottom: 4px; right: 4px; border-width: 0 2.5px 2.5px 0; }
+.adm-card-tl { top: 4px; left: 4px; border-width: 3px 0 0 3px; }
+.adm-card-tr { top: 4px; right: 4px; border-width: 3px 3px 0 0; }
+.adm-card-bl { bottom: 4px; left: 4px; border-width: 0 0 3px 3px; }
+.adm-card-br { bottom: 4px; right: 4px; border-width: 0 3px 3px 0; }
 
-.adm-card-content { position: relative; z-index: 2; }
+.adm-card-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
 
 .adm-card-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 6px;
 }
 
 .adm-card-logo-box {
-    width: 82px;
+    width: 92px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 .adm-card-logo {
-    max-width: 80px;
-    max-height: 64px;
+    max-width: 90px;
+    max-height: 76px;
     object-fit: contain;
 }
 
@@ -345,7 +372,7 @@
 }
 .adm-card-inst {
     font-family: 'Cinzel', serif;
-    font-size: 1.28rem;
+    font-size: 1.52rem;
     font-weight: 900;
     color: #0f2447;
     margin: 0;
@@ -354,34 +381,34 @@
 }
 .adm-card-script {
     font-family: 'Great Vibes', cursive;
-    font-size: 1.15rem;
+    font-size: 1.32rem;
     color: #b48528;
     font-weight: 600;
 }
 .adm-card-legal {
-    font-size: 0.66rem;
+    font-size: 0.72rem;
     color: #334155;
     line-height: 1.3;
     margin-top: 2px;
 }
-.adm-card-cin { font-size: 0.68rem; color: #0f172a; }
+.adm-card-cin { font-size: 0.74rem; color: #0f172a; }
 .adm-card-auth-pill {
     display: inline-block;
     margin-top: 3px;
-    padding: 2px 12px;
+    padding: 2.5px 14px;
     background: linear-gradient(90deg, #0f2447 0%, #1e3a8a 50%, #0f2447 100%);
     color: #ffffff;
-    font-size: 0.6rem;
+    font-size: 0.65rem;
     font-weight: 800;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.9px;
     border-radius: 3px;
     border: 1px solid #d4af37;
     text-transform: uppercase;
 }
 
 .adm-card-photo-box {
-    width: 78px;
-    height: 92px;
+    width: 92px;
+    height: 110px;
     border: 1.5px solid #0f2447;
     background: #ffffff;
     padding: 2px;
@@ -402,10 +429,10 @@
     background: #0f2447;
     color: #fef3c7;
     font-family: 'Cinzel', serif;
-    font-size: 0.88rem;
+    font-size: 1.02rem;
     font-weight: 800;
-    letter-spacing: 1.4px;
-    padding: 3.5px 22px;
+    letter-spacing: 1.6px;
+    padding: 4.5px 28px;
     border-radius: 4px;
     border: 1.5px solid #b48528;
     text-transform: uppercase;
@@ -414,90 +441,98 @@
 .adm-card-meta-bar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+    gap: 8px;
     margin-bottom: 8px;
 }
 .adm-card-meta-item {
     background: #fdfbf4;
     border: 1px solid #d4af37;
     border-radius: 4px;
-    padding: 4px 6px;
+    padding: 5px 7px;
     text-align: center;
 }
 .adm-card-meta-item .lbl {
     display: block;
-    font-size: 0.56rem;
+    font-size: 0.62rem;
     font-weight: 800;
     text-transform: uppercase;
     color: #92400e;
 }
 .adm-card-meta-item .val {
     display: block;
-    font-size: 0.74rem;
+    font-size: 0.82rem;
     font-weight: 800;
     color: #0f172a;
 }
 
 .adm-card-sec-hdr {
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     font-weight: 800;
     color: #0f2447;
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    border-left: 3.5px solid #b48528;
-    padding-left: 7px;
+    border-left: 4px solid #b48528;
+    padding-left: 8px;
     margin-bottom: 5px;
 }
 
 .adm-card-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.74rem;
+    font-size: 0.82rem;
     margin-bottom: 6px;
 }
 .adm-card-table th, .adm-card-table td {
     border: 1px solid #cbd5e1;
-    padding: 4px 7px;
+    padding: 5px 8px;
 }
 .adm-card-table th {
     background: #f8fafc;
     color: #475569;
     font-weight: 700;
-    width: 18%;
+    width: 19%;
     white-space: nowrap;
 }
 .adm-card-table td {
     color: #0f172a;
-    width: 32%;
+    width: 31%;
 }
 
 .adm-card-sched-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.72rem;
+    font-size: 0.80rem;
     text-align: center;
 }
 .adm-card-sched-table thead th {
     background: #0f2447;
     color: #ffffff;
     font-weight: 700;
-    padding: 4.5px 6px;
+    padding: 5px 7px;
     border: 1px solid #0f2447;
 }
 .adm-card-sched-table tbody td {
     border: 1px solid #cbd5e1;
-    padding: 4px 6px;
+    padding: 4.5px 7px;
+}
+
+.adm-card-dense .adm-card-sched-table {
+    font-size: 0.73rem;
+}
+.adm-card-dense .adm-card-sched-table thead th,
+.adm-card-dense .adm-card-sched-table tbody td {
+    padding: 3.5px 6px;
 }
 
 .adm-card-instructions {
-    margin-top: 7px;
+    margin-top: 6px;
     background: #fffdf7;
     border: 1px solid #e5d5a8;
     border-radius: 4px;
     padding: 6px 10px;
 }
 .adm-card-inst-title {
-    font-size: 0.64rem;
+    font-size: 0.70rem;
     font-weight: 800;
     color: #92400e;
     margin-bottom: 2px;
@@ -505,58 +540,63 @@
 }
 .adm-card-instructions ol {
     margin: 0;
-    padding-left: 16px;
-    font-size: 0.66rem;
-    line-height: 1.4;
+    padding-left: 18px;
+    font-size: 0.72rem;
+    line-height: 1.42;
     color: #334155;
+}
+.adm-card-dense .adm-card-instructions ol {
+    font-size: 0.67rem;
+    line-height: 1.32;
 }
 
 .adm-card-footer {
-    margin-top: 8px;
+    margin-top: 6px;
     border-top: 1px dashed #cbd5e1;
     padding-top: 6px;
 }
 .adm-card-sign-grid {
     display: grid;
-    grid-template-columns: 74px 1fr 82px 1fr;
+    grid-template-columns: 74px 1fr 74px 1fr 1fr;
     align-items: end;
     gap: 10px;
     text-align: center;
 }
 .adm-card-qr-box {
     display: inline-block;
-    padding: 2px;
+    padding: 2.5px;
     background: #ffffff;
     border: 1px solid #cbd5e1;
     border-radius: 3px;
     line-height: 0;
 }
-.adm-card-qr-box svg { width: 52px; height: 52px; }
-.adm-card-qr-lbl { font-size: 0.52rem; font-weight: 800; color: #0f2447; margin-top: 2px; text-transform: uppercase; }
+.adm-card-qr-box svg { width: 64px; height: 64px; }
+.adm-card-qr-lbl { font-size: 0.56rem; font-weight: 800; color: #0f2447; margin-top: 2px; text-transform: uppercase; }
 
 .adm-card-seal-cell { text-align: center; }
-.adm-card-seal-img { width: 54px; height: 54px; object-fit: contain; display: block; margin: 0 auto 2px auto; }
+.adm-card-seal-img { width: 64px; height: 64px; object-fit: contain; display: block; margin: 0 auto 2px auto; mix-blend-mode: multiply; }
 
 .adm-card-sign-img-box {
-    height: 36px;
+    height: 40px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
     margin-bottom: 2px;
 }
-.adm-card-sign-img { max-height: 34px; max-width: 115px; object-fit: contain; }
-.adm-card-sign-rule { border-top: 1.2px solid #0f2447; margin: 0 10px; }
-.adm-card-sign-lbl { font-size: 0.64rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
-.adm-card-sign-sub { font-size: 0.54rem; font-weight: 600; color: #64748b; }
+.adm-card-sign-img { max-height: 38px; max-width: 112px; object-fit: contain; mix-blend-mode: multiply; }
+.adm-card-sig-blend { filter: contrast(1.45) brightness(1.2); }
+.adm-card-sign-rule { border-top: 1.3px solid #0f2447; margin: 0 6px; }
+.adm-card-sign-lbl { font-size: 0.68rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
+.adm-card-sign-sub { font-size: 0.56rem; font-weight: 600; color: #64748b; }
 
 .adm-card-accred-wrap {
-    margin-top: 6px;
+    margin-top: 5px;
     padding-top: 5px;
     border-top: 1px dashed #e2e8f0;
     text-align: center;
 }
 .adm-card-contact-line {
-    font-size: 0.58rem;
+    font-size: 0.62rem;
     font-weight: 700;
     color: #334155;
     margin-top: 3px;
@@ -575,7 +615,7 @@
 @media print {
     @page {
         size: A4 portrait;
-        margin: 5mm;
+        margin: 4mm;
     }
     .student-header,
     .student-subnav,
@@ -589,7 +629,7 @@
     footer {
         display: none !important;
     }
-    html, body, .student-main-content, .main-content, .container-fluid, .print-card-container {
+    html, body, .student-main-content, .student-main-content > .container, .main-content, .container, .container-fluid, .print-card-container {
         background: #ffffff !important;
         padding: 0 !important;
         margin: 0 !important;
@@ -600,10 +640,20 @@
     .adm-card-sheet {
         box-shadow: none !important;
         margin: 0 auto !important;
-        padding: 2mm !important;
-        width: 100% !important;
-        max-width: 198mm !important;
+        padding: 0 !important;
+        width: 202mm !important;
+        max-width: 100% !important;
+        height: 288mm !important;
+        min-height: 288mm !important;
+        max-height: 289mm !important;
+        overflow: hidden !important;
         page-break-inside: avoid !important;
+    }
+    .adm-card-gold-frame {
+        height: 100% !important;
+        min-height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
     }
     .adm-card-batch-item {
         page-break-after: always !important;
@@ -612,6 +662,14 @@
         page-break-after: auto !important;
     }
     .adm-card-inner-frame {
+        flex: 1 !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        padding: 10px 14px 8px 14px !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    .adm-card-dense .adm-card-inner-frame {
         padding: 8px 12px 7px 12px !important;
     }
 }

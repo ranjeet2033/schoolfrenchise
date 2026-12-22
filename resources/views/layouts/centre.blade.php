@@ -895,8 +895,13 @@
             .centre-header, .centre-sidebar, .centre-mobile-bottom-bar, .no-print, .centre-sidebar-backdrop {
                 display: none !important;
             }
-            .centre-content-wrapper {
+            .centre-content-wrapper,
+            .centre-content-wrapper > .container,
+            .centre-content-wrapper > .container-fluid {
                 padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
             }
             body {
                 background: #ffffff !important;

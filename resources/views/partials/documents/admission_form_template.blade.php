@@ -281,15 +281,15 @@
                         <!-- Signatures: Student, Centre, and Head Office -->
                         <div class="adm-sig-item">
                             @if(!empty($stu?->signature_url))
-                                <div style="height: 38px; display: flex; align-items: flex-end; justify-content: center;">
-                                    <img src="{{ $stu->signature_url }}" alt="Candidate Signature" style="max-height: 35px; max-width: 110px; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.15);">
+                                <div class="adm-sig-box">
+                                    <img src="{{ $stu->signature_url }}" alt="Candidate Signature" class="adm-sig-img" style="filter: contrast(1.45) brightness(1.2);">
                                 </div>
                             @elseif(!empty($stu?->signature_path) && file_exists(public_path('uploads/' . $stu->signature_path)))
-                                <div style="height: 38px; display: flex; align-items: flex-end; justify-content: center;">
-                                    <img src="{{ asset('uploads/' . $stu->signature_path) }}" alt="Candidate Signature" style="max-height: 35px; max-width: 110px; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.15);">
+                                <div class="adm-sig-box">
+                                    <img src="{{ asset('uploads/' . $stu->signature_path) }}" alt="Candidate Signature" class="adm-sig-img" style="filter: contrast(1.45) brightness(1.2);">
                                 </div>
                             @else
-                                <div style="height: 38px;"></div>
+                                <div class="adm-sig-box"></div>
                             @endif
                             <div class="adm-sig-line"></div>
                             <div class="adm-sig-lbl">Candidate Signature</div>
@@ -317,10 +317,10 @@
                     </div>
 
                     <!-- 8 Government & International Accreditation Badges -->
-                    <div class="adm-accred-strip" style="margin: 2px 0;">
+                    <div class="adm-accred-strip" style="margin: 4px 0;">
                         @include('partials.documents.accreditation_badges', [
-                            'height' => '21px',
-                            'gap' => '10px',
+                            'height' => '25px',
+                            'gap' => '11px',
                         ])
                     </div>
 
@@ -347,13 +347,15 @@
 /* ADMISSION FORM A4 PORTRAIT SHEET (210mm x 297mm) */
 .adm-outer-sheet {
     width: 210mm;
-    min-height: auto;
+    min-height: 292mm;
     margin: 0 auto;
     padding: 4mm;
     background: #ffffff;
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
     box-sizing: border-box;
     position: relative;
+    display: flex;
+    flex-direction: column;
     font-family: 'Plus Jakarta Sans', sans-serif;
     color: #0f172a;
     -webkit-print-color-adjust: exact !important;
@@ -362,25 +364,29 @@
 
 .adm-gold-frame {
     width: 100%;
-    border: 3.5px solid #a16207;
-    padding: 2.5px;
+    flex: 1;
+    border: 4px solid #a16207;
+    padding: 3px;
     box-sizing: border-box;
     position: relative;
     background: #ffffff;
+    display: flex;
+    flex-direction: column;
 }
 
 .adm-inner-frame {
     width: 100%;
-    border: 1.5px solid #b45309;
-    padding: 8px 14px 6px 14px;
+    flex: 1;
+    border: 2px solid #b45309;
+    padding: 12px 18px 10px 18px;
     box-sizing: border-box;
     position: relative;
     background: radial-gradient(circle at center, #ffffff 65%, #fdfbf7 100%);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    gap: 4px;
+    justify-content: space-between;
+    gap: 6px;
 }
 
 /* CORNER GEOMETRIC ORNAMENTS */
@@ -429,22 +435,23 @@
 .adm-main-content {
     position: relative;
     z-index: 1;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    gap: 4px;
+    justify-content: space-between;
+    gap: 6px;
 }
 
 /* 1. HEADER */
 .adm-header-grid {
     display: grid;
-    grid-template-columns: 80px 1fr 80px;
+    grid-template-columns: 92px 1fr 92px;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 }
 .adm-franchise-logo {
-    max-height: 62px;
-    max-width: 80px;
+    max-height: 74px;
+    max-width: 90px;
     object-fit: contain;
 }
 .adm-brand-box {
@@ -456,11 +463,11 @@
     align-items: baseline;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
 }
 .adm-title-franchise {
     font-family: 'Cinzel', 'Playfair Display', serif;
-    font-size: 1.28rem;
+    font-size: 1.52rem;
     font-weight: 900;
     color: #b91c1c;
     letter-spacing: 0.4px;
@@ -470,19 +477,19 @@
 }
 .adm-tagline-script {
     font-family: 'Great Vibes', cursive;
-    font-size: 1.15rem;
+    font-size: 1.32rem;
     color: #1d4ed8;
     line-height: 1;
     white-space: nowrap;
 }
 .adm-legal-text {
-    font-size: 0.53rem;
+    font-size: 0.65rem;
     color: #334155;
-    line-height: 1.2;
-    margin-top: 1px;
+    line-height: 1.25;
+    margin-top: 2px;
 }
 .adm-cin-line {
-    font-size: 0.54rem;
+    font-size: 0.67rem;
     color: #0f172a;
     margin-top: 1px;
 }
@@ -493,28 +500,28 @@
     color: #f8fafc;
     font-family: 'Montserrat', sans-serif;
     font-weight: 800;
-    font-size: 0.58rem;
+    font-size: 0.64rem;
     letter-spacing: 1.1px;
-    padding: 2px 12px;
+    padding: 2.5px 14px;
     border-radius: 4px;
-    margin-top: 2px;
+    margin-top: 3px;
     text-transform: uppercase;
 }
 
 /* 2. TITLE BANNER */
 .adm-title-banner-wrap {
     text-align: center;
-    margin: 4px 0 6px 0;
+    margin: 4px 0;
 }
 .adm-title-badge {
     display: inline-block;
     background: linear-gradient(135deg, #0b1f3a 0%, #173868 100%);
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.88rem;
+    font-size: 1.02rem;
     font-weight: 800;
-    letter-spacing: 1.5px;
-    padding: 3px 24px;
+    letter-spacing: 1.6px;
+    padding: 4.5px 28px;
     border-radius: 6px;
     border: 1.5px solid #eab308;
     text-transform: uppercase;
@@ -524,20 +531,20 @@
 /* 3. TOP META & PHOTO */
 .adm-top-meta-grid {
     display: grid;
-    grid-template-columns: 1fr 90px;
-    gap: 12px;
+    grid-template-columns: 1fr 104px;
+    gap: 14px;
     align-items: center;
     margin-bottom: 6px;
 }
 .adm-meta-pill-box {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4px 12px;
+    gap: 6px 14px;
     background: #f8fafc;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
-    padding: 6px 10px;
-    font-size: 0.68rem;
+    padding: 8px 12px;
+    font-size: 0.78rem;
 }
 .adm-meta-item {
     display: flex;
@@ -556,8 +563,8 @@
 }
 .adm-photo-frame {
     display: inline-block;
-    width: 82px;
-    height: 100px;
+    width: 94px;
+    height: 114px;
     border: 1.5px solid #334155;
     padding: 2px;
     background: #ffffff;
@@ -590,24 +597,24 @@
     margin-bottom: 6px;
 }
 .adm-section-title {
-    font-size: 0.72rem;
+    font-size: 0.80rem;
     font-weight: 800;
     color: #1e3a8a;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     border-bottom: 1.5px solid #1e3a8a;
-    padding-bottom: 2px;
-    margin-bottom: 3px;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
 }
 .adm-data-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.66rem;
+    font-size: 0.77rem;
     background: #ffffff;
 }
 .adm-data-table td {
     border: 1px solid #cbd5e1;
-    padding: 3px 6px;
+    padding: 5px 8px;
     vertical-align: middle;
 }
 .adm-td-lbl {
@@ -625,7 +632,7 @@
 .adm-fee-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.66rem;
+    font-size: 0.77rem;
     text-align: center;
     background: #ffffff;
 }
@@ -633,34 +640,34 @@
     background: #1e3a8a;
     color: #ffffff;
     border: 1px solid #1e3a8a;
-    padding: 3.5px 6px;
+    padding: 5px 8px;
     font-weight: 700;
 }
 .adm-fee-table td {
     border: 1px solid #cbd5e1;
-    padding: 3.5px 6px;
+    padding: 5px 8px;
 }
 
 /* 7. DECLARATION */
 .adm-declaration-box {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-left: 3px solid #0284c7;
+    border-left: 3.5px solid #0284c7;
     border-radius: 4px;
-    padding: 4px 8px;
+    padding: 6px 10px;
     margin-top: 4px;
     margin-bottom: 4px;
 }
 .adm-dec-heading {
-    font-size: 0.62rem;
+    font-size: 0.70rem;
     font-weight: 800;
     color: #0f172a;
     text-transform: uppercase;
-    margin-bottom: 1px;
+    margin-bottom: 2px;
 }
 .adm-dec-text {
-    font-size: 0.56rem;
-    line-height: 1.25;
+    font-size: 0.66rem;
+    line-height: 1.35;
     color: #475569;
     margin: 0;
 }
@@ -689,43 +696,43 @@
     line-height: 0;
 }
 .adm-qr-box svg {
-    width: 58px;
-    height: 58px;
+    width: 70px;
+    height: 70px;
 }
 .adm-qr-caption {
-    font-size: 0.52rem;
+    font-size: 0.58rem;
     font-weight: 700;
     color: #0f172a;
-    margin-top: 1px;
+    margin-top: 2px;
 }
 
 .adm-sig-item {
     text-align: center;
 }
 .adm-seal-wrap {
-    height: 38px;
+    height: 54px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 .adm-verified-seal-img {
-    max-height: 36px;
-    max-width: 50px;
+    max-height: 52px;
+    max-width: 60px;
     object-fit: contain;
     mix-blend-mode: multiply;
 }
 .adm-sig-box {
-    height: 38px;
+    height: 44px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
 }
 .adm-sig-img {
-    max-height: 34px;
-    max-width: 100px;
+    max-height: 40px;
+    max-width: 118px;
     object-fit: contain;
     mix-blend-mode: multiply;
-    filter: contrast(1.15);
+    filter: contrast(1.25) brightness(1.08);
 }
 .adm-sig-line {
     border-top: 1.5px solid #334155;
@@ -734,12 +741,12 @@
     margin-bottom: 2px;
 }
 .adm-sig-lbl {
-    font-size: 0.62rem;
+    font-size: 0.70rem;
     font-weight: 800;
     color: #0f172a;
 }
 .adm-sig-sub {
-    font-size: 0.52rem;
+    font-size: 0.58rem;
     color: #64748b;
     font-weight: 600;
 }
@@ -750,8 +757,8 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    flex-wrap: nowrap;
-    margin-bottom: 2px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
 }
 .adm-accred-badge {
     display: inline-flex;
@@ -763,16 +770,17 @@
 }
 .adm-corporate-address {
     text-align: center;
-    font-size: 0.52rem;
+    font-size: 0.60rem;
     color: #334155;
-    margin-top: 1px;
+    margin-top: 2px;
+    font-weight: 600;
 }
 .adm-contact-strip {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    font-size: 0.5rem;
+    gap: 12px;
+    font-size: 0.58rem;
     color: #475569;
     font-weight: 600;
 }
@@ -1017,7 +1025,7 @@
     footer {
         display: none !important;
     }
-    html, body, .student-main-content, .main-content, .container-fluid, .admission-doc-scroll-wrapper, .overflow-x-auto {
+    html, body, .student-main-content, .student-main-content > .container, .main-content, .container, .container-fluid, .admission-doc-scroll-wrapper, .overflow-x-auto {
         margin: 0 !important;
         padding: 0 !important;
         width: 100% !important;
@@ -1028,21 +1036,29 @@
     .adm-outer-sheet {
         box-shadow: none !important;
         margin: 0 auto !important;
-        padding: 2mm !important;
-        width: 100% !important;
-        max-width: 200mm !important;
-        min-height: 0 !important;
-        height: auto !important;
+        padding: 0 !important;
+        width: 202mm !important;
+        max-width: 100% !important;
+        min-height: 288mm !important;
+        height: 288mm !important;
         page-break-inside: avoid !important;
         page-break-after: avoid !important;
         page-break-before: avoid !important;
     }
-    .adm-gold-frame, .adm-inner-frame {
-        min-height: 0 !important;
-        height: auto !important;
+    .adm-gold-frame {
+        height: 100% !important;
+        min-height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
     }
     .adm-inner-frame {
-        padding: 7px 12px 6px 12px !important;
+        flex: 1 !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        padding: 10px 14px 8px 14px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
     }
 }
 </style>

@@ -301,24 +301,24 @@
                             <div class="ms-sign-label">Official Seal (Mohar)</div>
                         </div>
 
-                        <!-- Center-Right: Exam Controller Signature -->
+                        <!-- Center-Right: Exam Controller (Centre Director Signature) -->
                         <div class="ms-signature-cell">
                             <div class="ms-sig-box">
-                                <img src="{{ $examControllerSignature }}" alt="Exam Controller Signature" class="ms-sig-img">
+                                <img src="{{ $cnt?->director_signature_url ?: $examControllerSignature }}" alt="Exam Controller Signature" class="ms-sig-img ms-sig-blend">
                             </div>
                             <div class="ms-sign-rule"></div>
                             <div class="ms-sign-label">Exam Controller</div>
-                            <div class="ms-sign-org">TECH ERA COMPUTER</div>
+                            <div class="ms-sign-org">{{ Str::limit(strtoupper($franchiseName), 28) }}</div>
                         </div>
 
-                        <!-- Right: Authorized Director Signature -->
+                        <!-- Right: Authorised Signature (Deepak) -->
                         <div class="ms-signature-cell">
                             <div class="ms-sig-box">
-                                <img src="{{ $cnt?->director_signature_url ?? $masterSignature }}" alt="Authorised Signature" class="ms-sig-img">
+                                <img src="{{ $masterSignature }}" alt="Deepak Authorised Signature" class="ms-sig-img">
                             </div>
                             <div class="ms-sign-rule"></div>
                             <div class="ms-sign-label">Authorised Signature</div>
-                            <div class="ms-sign-org">{{ Str::limit(strtoupper($franchiseName), 28) }}</div>
+                            <div class="ms-sign-org">TECH ERA COMPUTER</div>
                         </div>
 
                     </div>
@@ -329,10 +329,10 @@
                     </div>
 
                     <!-- 8 Government & International Accreditation Badges -->
-                    <div class="ms-accred-strip" style="margin: 2px 0;">
+                    <div class="ms-accred-strip" style="margin: 4px 0;">
                         @include('partials.documents.accreditation_badges', [
-                            'height' => '23px',
-                            'gap' => '10px',
+                            'height' => '26px',
+                            'gap' => '11px',
                         ])
                     </div>
 
@@ -359,13 +359,15 @@
 /* MARKSHEET A4 PORTRAIT SHEET (210mm x 297mm) */
 .ms-outer-sheet {
     width: 210mm;
-    min-height: auto;
+    min-height: 292mm;
     margin: 0 auto;
-    padding: 5mm;
+    padding: 4mm;
     background: #ffffff;
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
     box-sizing: border-box;
     position: relative;
+    display: flex;
+    flex-direction: column;
     font-family: 'Plus Jakarta Sans', sans-serif;
     color: #0f172a;
     -webkit-print-color-adjust: exact !important;
@@ -374,25 +376,29 @@
 
 .ms-gold-frame {
     width: 100%;
-    border: 3.5px solid #a16207;
-    padding: 2.5px;
+    flex: 1;
+    border: 4px solid #a16207;
+    padding: 3px;
     box-sizing: border-box;
     position: relative;
     background: #ffffff;
+    display: flex;
+    flex-direction: column;
 }
 
 .ms-inner-frame {
     width: 100%;
-    border: 1.5px solid #b45309;
-    padding: 10px 14px 8px 14px;
+    flex: 1;
+    border: 2px solid #b45309;
+    padding: 14px 18px 12px 18px;
     box-sizing: border-box;
     position: relative;
     background: radial-gradient(circle at center, #ffffff 65%, #fdfbf7 100%);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    gap: 5px;
+    justify-content: space-between;
+    gap: 6px;
 }
 
 /* CORNER GEOMETRIC ORNAMENTS */
@@ -441,22 +447,23 @@
 .ms-main-content {
     position: relative;
     z-index: 1;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    gap: 5px;
+    justify-content: space-between;
+    gap: 6px;
 }
 
 /* 1. HEADER */
 .ms-header-grid {
     display: grid;
-    grid-template-columns: 82px 1fr 82px;
+    grid-template-columns: 94px 1fr 94px;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 }
 .ms-franchise-logo {
-    max-height: 64px;
-    max-width: 82px;
+    max-height: 78px;
+    max-width: 92px;
     object-fit: contain;
 }
 .ms-brand-box {
@@ -468,11 +475,11 @@
     align-items: baseline;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
 }
 .ms-title-franchise {
     font-family: 'Cinzel', 'Playfair Display', serif;
-    font-size: 1.32rem;
+    font-size: 1.58rem;
     font-weight: 900;
     color: #b91c1c;
     letter-spacing: 0.4px;
@@ -482,19 +489,19 @@
 }
 .ms-tagline-script {
     font-family: 'Great Vibes', cursive;
-    font-size: 1.15rem;
+    font-size: 1.38rem;
     color: #1d4ed8;
     line-height: 1;
     white-space: nowrap;
 }
 .ms-legal-text {
-    font-size: 0.54rem;
+    font-size: 0.66rem;
     color: #334155;
-    line-height: 1.2;
-    margin-top: 1px;
+    line-height: 1.25;
+    margin-top: 2px;
 }
 .ms-cin-line {
-    font-size: 0.55rem;
+    font-size: 0.68rem;
     color: #0f172a;
     margin-top: 1px;
 }
@@ -505,11 +512,11 @@
     color: #f8fafc;
     font-family: 'Montserrat', sans-serif;
     font-weight: 800;
-    font-size: 0.58rem;
+    font-size: 0.66rem;
     letter-spacing: 1.1px;
-    padding: 2px 12px;
+    padding: 3px 16px;
     border-radius: 4px;
-    margin-top: 2px;
+    margin-top: 3px;
     text-transform: uppercase;
 }
 
@@ -523,10 +530,10 @@
     background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.95rem;
+    font-size: 1.12rem;
     font-weight: 800;
-    letter-spacing: 2px;
-    padding: 3px 30px;
+    letter-spacing: 2.2px;
+    padding: 5px 38px;
     border-radius: 6px;
     text-transform: uppercase;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
@@ -535,21 +542,21 @@
 /* 3. METADATA & PHOTO */
 .ms-particulars-grid {
     display: grid;
-    grid-template-columns: 1fr 90px;
-    gap: 12px;
+    grid-template-columns: 1fr 106px;
+    gap: 14px;
     align-items: start;
     margin-bottom: 4px;
 }
 .ms-meta-row {
-    font-size: 0.68rem;
-    line-height: 1.35;
-    margin-bottom: 1.5px;
+    font-size: 0.80rem;
+    line-height: 1.48;
+    margin-bottom: 2.5px;
 }
 .ms-lbl {
     font-weight: 700;
     color: #0f172a;
     display: inline-block;
-    width: 140px;
+    width: 168px;
 }
 .ms-sub-lbl {
     font-weight: 700;
@@ -568,8 +575,8 @@
 }
 .ms-photo-frame {
     display: inline-block;
-    width: 82px;
-    height: 102px;
+    width: 98px;
+    height: 122px;
     border: 1.5px solid #334155;
     padding: 2px;
     background: #ffffff;
@@ -598,22 +605,22 @@
 .ms-marks-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.68rem;
+    font-size: 0.78rem;
     background: #ffffff;
 }
 .ms-marks-table th, .ms-marks-table td {
     border: 1px solid #1e3a8a;
-    padding: 3.5px 6px;
-    height: 24px;
+    padding: 5px 8px;
+    height: 30px;
 }
 .ms-marks-table thead {
     background: #1e3a8a;
     color: #ffffff;
 }
-.ms-th-sl { width: 50px; text-align: center; }
+.ms-th-sl { width: 54px; text-align: center; }
 .ms-th-sub { text-align: left; }
-.ms-th-max { width: 85px; text-align: center; }
-.ms-th-obt { width: 85px; text-align: center; }
+.ms-th-max { width: 95px; text-align: center; }
+.ms-th-obt { width: 95px; text-align: center; }
 .ms-tr-total {
     background: #f1f5f9;
 }
@@ -625,10 +632,10 @@
     border-top: none;
     background: #ffffff;
     text-align: center;
-    padding: 4px 0;
+    padding: 6px 0;
 }
 .ms-summary-item {
-    font-size: 0.8rem;
+    font-size: 0.92rem;
 }
 .ms-summary-lbl {
     font-weight: 700;
@@ -662,19 +669,19 @@
     line-height: 0;
 }
 .ms-qr-box svg {
-    width: 64px;
-    height: 64px;
+    width: 74px;
+    height: 74px;
 }
 .ms-qr-caption {
-    font-size: 0.55rem;
+    font-size: 0.62rem;
     font-weight: 700;
     color: #0f172a;
-    margin-top: 1px;
+    margin-top: 2px;
 }
 .ms-issue-date-box {
-    font-size: 0.58rem;
+    font-size: 0.64rem;
     color: #0f172a;
-    line-height: 1.15;
+    line-height: 1.2;
     margin-top: 2px;
 }
 
@@ -684,8 +691,8 @@
 .ms-seal-wrap {
     position: relative;
     display: inline-block;
-    width: 60px;
-    height: 60px;
+    width: 70px;
+    height: 70px;
 }
 .ms-verified-seal-img {
     width: 100%;
@@ -700,18 +707,18 @@
     transform: translate(-50%, -50%) rotate(-12deg);
     font-family: 'Great Vibes', cursive;
     color: #1e3a8a;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     font-weight: 700;
     pointer-events: none;
 }
 .ms-sign-label {
-    font-size: 0.65rem;
+    font-size: 0.72rem;
     font-weight: 800;
     color: #0f172a;
-    margin-top: 1px;
+    margin-top: 2px;
 }
 .ms-sign-org {
-    font-size: 0.52rem;
+    font-size: 0.58rem;
     font-weight: 700;
     color: #64748b;
 }
@@ -720,17 +727,20 @@
     text-align: center;
 }
 .ms-sig-box {
-    height: 38px;
+    height: 46px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
 }
 .ms-sig-img {
-    max-height: 36px;
-    max-width: 110px;
+    max-height: 44px;
+    max-width: 128px;
     object-fit: contain;
     mix-blend-mode: multiply;
-    filter: contrast(1.15);
+    filter: contrast(1.25) brightness(1.08);
+}
+.ms-sig-blend {
+    filter: contrast(1.45) brightness(1.2);
 }
 .ms-sign-rule {
     border-top: 1.5px solid #334155;
@@ -742,13 +752,13 @@
 .ms-grading-strip {
     background: #b91c1c;
     color: #ffffff;
-    font-size: 0.56rem;
+    font-size: 0.64rem;
     font-weight: 700;
     text-align: center;
-    padding: 2.5px 6px;
+    padding: 3px 8px;
     border-radius: 3px;
-    letter-spacing: 0.2px;
-    margin-bottom: 3px;
+    letter-spacing: 0.25px;
+    margin-bottom: 4px;
 }
 
 .ms-accred-strip {
@@ -756,8 +766,8 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    flex-wrap: nowrap;
-    margin-bottom: 2px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
 }
 .ms-accred-badge {
     display: inline-flex;
@@ -769,16 +779,17 @@
 }
 .ms-corporate-address {
     text-align: center;
-    font-size: 0.52rem;
+    font-size: 0.60rem;
     color: #334155;
-    margin-top: 1px;
+    margin-top: 2px;
+    font-weight: 600;
 }
 .ms-contact-strip {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    font-size: 0.5rem;
+    gap: 12px;
+    font-size: 0.58rem;
     color: #475569;
     font-weight: 600;
 }
@@ -932,21 +943,29 @@
     .ms-outer-sheet {
         box-shadow: none !important;
         margin: 0 auto !important;
-        padding: 2mm !important;
-        width: 100% !important;
-        max-width: 200mm !important;
-        height: auto !important;
-        min-height: 0 !important;
+        padding: 0 !important;
+        width: 202mm !important;
+        max-width: 100% !important;
+        height: 288mm !important;
+        min-height: 288mm !important;
         page-break-inside: avoid !important;
         page-break-after: avoid !important;
         page-break-before: avoid !important;
     }
-    .ms-gold-frame, .ms-inner-frame {
-        height: auto !important;
-        min-height: 0 !important;
+    .ms-gold-frame {
+        height: 100% !important;
+        min-height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
     }
     .ms-inner-frame {
-        padding: 8px 12px 6px 12px !important;
+        flex: 1 !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        padding: 12px 16px 10px 16px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
     }
 }
 </style>

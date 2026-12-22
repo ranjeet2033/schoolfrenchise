@@ -218,12 +218,23 @@
                             </ul>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('gallery') ? 'active' : '' }}" href="{{ route('gallery') }}">Gallery</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('blog.*') ? 'active' : '' }}" href="{{ route('blog.index') }}">Blog</a>
+                        <!-- Gallery Dropdown (with Blog submenu) -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle {{ request()->routeIs('gallery') || request()->routeIs('blog.*') ? 'active' : '' }}" href="{{ route('gallery') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Gallery
+                            </a>
+                            <ul class="dropdown-menu shadow-sm border-0 mt-2">
+                                <li>
+                                    <a class="dropdown-item py-2" href="{{ route('gallery') }}">
+                                        <i class="fa-solid fa-images text-primary me-2"></i>Campus Gallery
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item py-2" href="{{ route('blog.index') }}">
+                                        <i class="fa-solid fa-newspaper text-info me-2"></i>Blog &amp; News
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
 
                         <li class="nav-item">
@@ -360,16 +371,22 @@
                             </div>
                         </li>
 
-                        <li>
-                            <a href="{{ route('gallery') }}" class="dce-mobile-nav-item {{ request()->routeIs('gallery') ? 'active' : '' }}">
-                                <i class="fa-solid fa-images me-3 text-purple"></i> Campus Gallery
+                        <!-- Gallery Accordion (with Blog submenu) -->
+                        <li class="dce-mobile-accordion-group">
+                            <a class="dce-mobile-nav-item d-flex justify-content-between align-items-center {{ request()->routeIs('gallery') || request()->routeIs('blog.*') ? 'active' : '' }}" data-bs-toggle="collapse" href="#mobileGalleryCollapse" role="button" aria-expanded="{{ request()->routeIs('gallery') || request()->routeIs('blog.*') ? 'true' : 'false' }}">
+                                <span><i class="fa-solid fa-images me-3 text-purple"></i> Gallery</span>
+                                <i class="fa-solid fa-chevron-down small text-muted"></i>
                             </a>
-                        </li>
-
-                        <li>
-                            <a href="{{ route('blog.index') }}" class="dce-mobile-nav-item {{ request()->routeIs('blog.*') ? 'active' : '' }}">
-                                <i class="fa-solid fa-newspaper me-3 text-info"></i> Blog &amp; News
-                            </a>
+                            <div class="collapse {{ request()->routeIs('gallery') || request()->routeIs('blog.*') ? 'show' : '' }}" id="mobileGalleryCollapse">
+                                <div class="ps-4 bg-light py-1 border-start border-3 border-info ms-3">
+                                    <a href="{{ route('gallery') }}" class="dce-mobile-sub-item">
+                                        <i class="fa-solid fa-images me-2 text-primary"></i>Campus Gallery
+                                    </a>
+                                    <a href="{{ route('blog.index') }}" class="dce-mobile-sub-item">
+                                        <i class="fa-solid fa-newspaper me-2 text-info"></i>Blog &amp; News
+                                    </a>
+                                </div>
+                            </div>
                         </li>
 
                         <li>
