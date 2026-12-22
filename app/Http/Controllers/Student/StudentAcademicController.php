@@ -155,6 +155,7 @@ class StudentAcademicController extends Controller
     public function admitCard(Request $request, $exam_id)
     {
         $student = $this->getStudent($request);
+        $student->load(['centre.state', 'centre.district']);
         $admission = $this->getActiveAdmission($student);
 
         $exam = Exam::with('course')->findOrFail($exam_id);
@@ -166,7 +167,7 @@ class StudentAcademicController extends Controller
 
         $admitCard = AdmitCard::where('student_id', $student->id)
             ->where('exam_id', $exam_id)
-            ->with(['centre', 'student.user'])
+            ->with(['centre.state', 'centre.district', 'student.user'])
             ->first();
 
         return view('student.academic.admit_card', compact('student', 'admission', 'exam', 'admitCard'));

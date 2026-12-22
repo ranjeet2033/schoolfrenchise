@@ -24,9 +24,12 @@
     $franchiseName = $cnt?->centre_name ?? 'TECH ERA COMPUTER INSTITUTE';
     $franchiseAddress = $cnt?->address ?? (($cnt?->city ?? 'Sasbahana, Sheikhpura') . ', ' . ($cnt?->state?->name ?? 'Bihar'));
     $franchiseLogo = $cnt?->centre_logo_url ?? asset('images/tech-era-logo.png');
+    $techEraLogo = $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png');
     $masterSeal = asset('images/tech-era-seal.png');
     $masterSignature = asset('images/deepak-kumar-signature.png');
-    $parentFoundation = $instituteSettings['parent_foundation'] ?? 'AROGYA JEEVAN SOCIAL HEALTHCARE FOUNDATION';
+    $examControllerSignature = asset('images/exam-controller-signature.png');
+    $parentFoundation = 'TECH ERA COMPUTER (OPC) PVT. LTD.';
+    $cinNumber = 'U85499BR2026OPC090202';
     $regOffice = $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105';
     $helplinePhone = $instituteSettings['contact_phone'] ?? '9162384660';
     $officialEmail = $instituteSettings['official_email'] ?? 'info@techeracomputer.in';
@@ -103,7 +106,7 @@
 
             <!-- WATERMARK EMBLEM -->
             <div class="ms-watermark-bg">
-                <img src="{{ $masterSeal }}" alt="Seal Watermark" class="ms-watermark-img">
+                <img src="{{ $techEraLogo }}" alt="Tech Era Watermark" class="ms-watermark-img">
             </div>
 
             <div class="ms-main-content">
@@ -120,17 +123,15 @@
 
                     <!-- Center: Franchise Name & Accreditations -->
                     <div class="ms-brand-box">
-                        <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap">
+                        <div class="ms-brand-title-row">
                             <h1 class="ms-title-franchise">{{ $franchiseName }}</h1>
-                            <span class="ms-tagline-script">Learn focus &amp; Grow</span>
+                            <span class="ms-tagline-script">Learn &amp; Grow</span>
                         </div>
 
                         <div class="ms-legal-text">
                             <div class="fw-bold">Run under: {{ $parentFoundation }}</div>
-                            <div>Reg. by- Ministry of Corporate Affairs (Govt. of India) sub-section (2) of section 7 and sub-section (1) of section 8 of the Companies Act, 2013 (18 of 2013) and rule 18 of the Companies (Incorporation) Rules, 2014]</div>
                             <div class="ms-cin-line">
-                                <strong>CIN-U85300BR2022NPL055886</strong> &nbsp;&bull;&nbsp; 
-                                Regd. NITI Aayog Unique ID: <strong>BR/2022/0304927</strong> &nbsp;&bull;&nbsp; 
+                                <strong>CIN :- {{ $cinNumber }}</strong> &nbsp;&bull;&nbsp; 
                                 <span class="text-danger fw-bold">(AN ISO 9001:2015 Certified)</span>
                             </div>
                         </div>
@@ -142,7 +143,7 @@
                         </div>
                     </div>
 
-                    <!-- Right: Empty spacer for alignment balance -->
+                    <!-- Right: Symmetry Spacer -->
                     <div class="ms-header-spacer"></div>
                 </div>
 
@@ -287,28 +288,37 @@
                             </div>
                             <div class="ms-qr-caption">Scan to Verify</div>
                             <div class="ms-issue-date-box">
-                                Issue Date<br>
-                                <strong>{{ $issueDate }}</strong>
+                                Issue Date: <strong>{{ $issueDate }}</strong>
                             </div>
                         </div>
 
-                        <!-- Center: Official Verified By Stamp & Flourish -->
+                        <!-- Center-Left: Official Mohar / Seal -->
                         <div class="ms-verified-cell">
                             <div class="ms-seal-wrap">
                                 <img src="{{ $masterSeal }}" alt="Tech Era Official Seal" class="ms-verified-seal-img">
                                 <div class="ms-verified-handwrite">Verified</div>
                             </div>
-                            <div class="ms-sign-label">Verified By :</div>
+                            <div class="ms-sign-label">Official Seal (Mohar)</div>
+                        </div>
+
+                        <!-- Center-Right: Exam Controller Signature -->
+                        <div class="ms-signature-cell">
+                            <div class="ms-sig-box">
+                                <img src="{{ $examControllerSignature }}" alt="Exam Controller Signature" class="ms-sig-img">
+                            </div>
+                            <div class="ms-sign-rule"></div>
+                            <div class="ms-sign-label">Exam Controller</div>
+                            <div class="ms-sign-org">TECH ERA COMPUTER</div>
                         </div>
 
                         <!-- Right: Authorized Director Signature -->
                         <div class="ms-signature-cell">
                             <div class="ms-sig-box">
-                                <img src="{{ $masterSignature }}" alt="Deepak Kumar Signature" class="ms-sig-img">
+                                <img src="{{ $cnt?->director_signature_url ?? $masterSignature }}" alt="Authorised Signature" class="ms-sig-img">
                             </div>
                             <div class="ms-sign-rule"></div>
                             <div class="ms-sign-label">Authorised Signature</div>
-                            <div class="ms-sign-org">TECH ERA COMPUTER</div>
+                            <div class="ms-sign-org">{{ Str::limit(strtoupper($franchiseName), 28) }}</div>
                         </div>
 
                     </div>
@@ -318,41 +328,12 @@
                         Assessment Grading-A-Excellent (75% Above), B-Good (75%&gt;50%) C-Satisfactory (50%&gt;30&), D%&gt;below)
                     </div>
 
-                    <!-- 5 Government / International Accreditation Badges -->
-                    <div class="ms-accred-strip">
-                        <div class="ms-accred-badge accred-mca" title="Ministry of Corporate Affairs">
-                            <div class="accred-icon"><i class="fa-solid fa-landmark"></i></div>
-                            <div class="accred-txt">
-                                <span class="accred-org">MINISTRY OF</span>
-                                <span class="accred-sub">CORPORATE AFFAIRS</span>
-                                <span class="accred-gov">GOVERNMENT OF INDIA</span>
-                            </div>
-                        </div>
-
-                        <div class="ms-accred-badge accred-iso" title="ISO 9001:2015 Certified">
-                            <div class="iso-seal">
-                                <span class="iso-top">CERTIFIED</span>
-                                <span class="iso-mid">ISO</span>
-                                <span class="iso-spec">9001:2015</span>
-                                <span class="iso-bot">COMPANY</span>
-                            </div>
-                        </div>
-
-                        <div class="ms-accred-badge accred-msme" title="MSME Govt of India">
-                            <div class="msme-logo-wrap">
-                                <i class="fa-solid fa-gears fs-5"></i>
-                                <span class="msme-title">MSME</span>
-                            </div>
-                        </div>
-
-                        <div class="ms-accred-badge accred-niti" title="NITI Aayog Registered">
-                            <div class="niti-emblem"><i class="fa-solid fa-building-columns"></i></div>
-                            <div class="niti-txt">NITI Aayog</div>
-                        </div>
-
-                        <div class="ms-accred-badge accred-startup" title="#startupindia">
-                            <span class="startup-hash">#</span><span class="startup-bold">startup</span><span class="startup-flag">india</span>
-                        </div>
+                    <!-- 8 Government & International Accreditation Badges -->
+                    <div class="ms-accred-strip" style="margin: 2px 0;">
+                        @include('partials.documents.accreditation_badges', [
+                            'height' => '23px',
+                            'gap' => '10px',
+                        ])
                     </div>
 
                     <div class="ms-corporate-address">
@@ -378,9 +359,9 @@
 /* MARKSHEET A4 PORTRAIT SHEET (210mm x 297mm) */
 .ms-outer-sheet {
     width: 210mm;
-    height: 297mm;
+    min-height: auto;
     margin: 0 auto;
-    padding: 6mm;
+    padding: 5mm;
     background: #ffffff;
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
     box-sizing: border-box;
@@ -393,7 +374,6 @@
 
 .ms-gold-frame {
     width: 100%;
-    height: 100%;
     border: 3.5px solid #a16207;
     padding: 2.5px;
     box-sizing: border-box;
@@ -403,16 +383,16 @@
 
 .ms-inner-frame {
     width: 100%;
-    height: 100%;
     border: 1.5px solid #b45309;
-    padding: 10px 16px 8px 16px;
+    padding: 10px 14px 8px 14px;
     box-sizing: border-box;
     position: relative;
     background: radial-gradient(circle at center, #ffffff 65%, #fdfbf7 100%);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 5px;
 }
 
 /* CORNER GEOMETRIC ORNAMENTS */
@@ -454,48 +434,58 @@
 .ms-watermark-img {
     width: 100%;
     height: auto;
+    mix-blend-mode: multiply;
     filter: grayscale(20%);
 }
 
 .ms-main-content {
     position: relative;
     z-index: 1;
-    height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 5px;
 }
 
 /* 1. HEADER */
 .ms-header-grid {
     display: grid;
-    grid-template-columns: 80px 1fr 10px;
+    grid-template-columns: 82px 1fr 82px;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 .ms-franchise-logo {
-    max-height: 68px;
-    max-width: 80px;
+    max-height: 64px;
+    max-width: 82px;
     object-fit: contain;
 }
 .ms-brand-box {
     text-align: center;
+    min-width: 0;
+}
+.ms-brand-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 .ms-title-franchise {
     font-family: 'Cinzel', 'Playfair Display', serif;
-    font-size: 1.45rem;
+    font-size: 1.32rem;
     font-weight: 900;
     color: #b91c1c;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     margin: 0;
     text-transform: uppercase;
     line-height: 1.1;
 }
 .ms-tagline-script {
     font-family: 'Great Vibes', cursive;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     color: #1d4ed8;
     line-height: 1;
+    white-space: nowrap;
 }
 .ms-legal-text {
     font-size: 0.54rem;
@@ -655,9 +645,9 @@
 }
 .ms-bottom-action-grid {
     display: grid;
-    grid-template-columns: 90px 1fr 130px;
+    grid-template-columns: 88px 1fr 1fr 1fr;
     align-items: end;
-    gap: 8px;
+    gap: 10px;
     margin-bottom: 4px;
 }
 .ms-qr-cell {
@@ -701,6 +691,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+    mix-blend-mode: multiply;
 }
 .ms-verified-handwrite {
     position: absolute;
@@ -738,6 +729,8 @@
     max-height: 36px;
     max-width: 110px;
     object-fit: contain;
+    mix-blend-mode: multiply;
+    filter: contrast(1.15);
 }
 .ms-sign-rule {
     border-top: 1.5px solid #334155;
@@ -889,9 +882,9 @@
     .ms-summary-item {
         font-size: 0.68rem !important;
     }
-    .ms-sign-grid {
-        grid-template-columns: 55px 1fr 1fr !important;
-        gap: 4px !important;
+    .ms-bottom-action-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
         margin-bottom: 2px !important;
     }
     .ms-qr-box svg {
@@ -926,21 +919,34 @@
 @media print {
     @page {
         size: A4 portrait;
-        margin: 0;
+        margin: 4mm;
     }
-    body {
+    html, body, .student-main-content, .container-fluid, .overflow-x-auto {
         margin: 0 !important;
         padding: 0 !important;
-        background: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+        overflow: visible !important;
     }
     .ms-outer-sheet {
         box-shadow: none !important;
-        margin: 0 !important;
-        width: 210mm !important;
-        height: 297mm !important;
+        margin: 0 auto !important;
+        padding: 2mm !important;
+        width: 100% !important;
+        max-width: 200mm !important;
+        height: auto !important;
+        min-height: 0 !important;
         page-break-inside: avoid !important;
         page-break-after: avoid !important;
         page-break-before: avoid !important;
+    }
+    .ms-gold-frame, .ms-inner-frame {
+        height: auto !important;
+        min-height: 0 !important;
+    }
+    .ms-inner-frame {
+        padding: 8px 12px 6px 12px !important;
     }
 }
 </style>

@@ -182,14 +182,25 @@
                 </div>
 
                 <!-- Signatures & Authority -->
-                <div class="row text-center mt-5 pt-3">
+                <div class="row text-center mt-4 pt-3 align-items-end">
                     <div class="col-4">
+                        <div style="height: 42px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 4px;">
+                            <img src="{{ asset('images/exam-controller-signature.png') }}" alt="Controller of Examination" style="max-height: 38px; max-width: 120px; object-fit: contain; mix-blend-mode: multiply;">
+                        </div>
                         <div class="border-top pt-2 small text-muted">Controller of Examination</div>
                     </div>
                     <div class="col-4">
+                        <div style="height: 42px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 4px;">
+                            @if(!empty($result->student?->centre?->director_signature_url))
+                                <img src="{{ $result->student->centre->director_signature_url }}" alt="Centre Director" style="max-height: 38px; max-width: 120px; object-fit: contain; mix-blend-mode: multiply;">
+                            @endif
+                        </div>
                         <div class="border-top pt-2 small text-muted">Centre Director / In-Charge</div>
                     </div>
                     <div class="col-4">
+                        <div style="height: 42px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 4px;">
+                            <img src="{{ asset('images/deepak-kumar-signature.png') }}" alt="Authorized Signatory" style="max-height: 38px; max-width: 120px; object-fit: contain; mix-blend-mode: multiply;">
+                        </div>
                         <div class="border-top pt-2 small text-muted">Chairman / Executive Director</div>
                     </div>
                 </div>

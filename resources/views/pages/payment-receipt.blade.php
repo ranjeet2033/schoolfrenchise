@@ -35,7 +35,9 @@
                         </div>
 
                         <!-- Receipt Body Details -->
-                        <div class="p-4 p-md-5 bg-white">
+                        <div class="p-4 p-md-5 bg-white position-relative overflow-hidden">
+                            @include('partials.documents.watermark', ['width' => '220px', 'opacity' => '0.045'])
+                            <div style="position: relative; z-index: 1;">
                             <div class="row g-4 mb-4 pb-4 border-bottom">
                                 <div class="col-sm-6">
                                     <span class="text-muted d-block small">Receipt Number:</span>
@@ -105,6 +107,7 @@
                                         <i class="fa-solid fa-print me-1"></i> Print Official Receipt
                                     </button>
                                 </div>
+                            </div>
                             </div>
                         </div>
                     </div>

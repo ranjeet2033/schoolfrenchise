@@ -297,7 +297,7 @@
         </div>
     </section>
 
-    <!-- 5. Academic Programs (12 Featured Job-Oriented Courses with Dynamic Images) -->
+    <!-- 5. Academic Programs (4 Featured Job-Oriented Courses with Dynamic Images) -->
     <section class="py-5 bg-white">
         <div class="container">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
@@ -306,7 +306,7 @@
                         <i class="fa-solid fa-graduation-cap me-1"></i> Academic Programs
                     </span>
                     <h2 class="dce-section-title mb-1">Featured Computer Courses</h2>
-                    <p class="dce-section-subtitle text-muted mb-0">Explore 12 certified vocational, software, and accounting courses designed for government exams and career excellence.</p>
+                    <p class="dce-section-subtitle text-muted mb-0">Explore certified vocational, software, and accounting courses designed for government exams and career excellence.</p>
                 </div>
                 <div class="mt-3 mt-md-0">
                     <a href="{{ route('courses.index') }}" class="btn btn-outline-primary fw-bold rounded-2 px-4 shadow-sm">
@@ -419,7 +419,7 @@
                                 <span class="position-absolute top-0 start-0 m-2 badge {{ $prod->type === 'video' ? ($prod->isPublicVideo() ? 'bg-success' : 'bg-danger') : 'bg-primary' }} text-white px-2 py-1 shadow-sm font-monospace pointer-events-none" style="font-size: 0.65rem;">
                                     <i class="fa-solid {{ $prod->type === 'video' ? ($prod->isPublicVideo() ? 'fa-globe' : 'fa-lock') : 'fa-file-pdf' }} me-1"></i>
                                     @if($prod->type === 'video')
-                                        {{ $prod->isPublicVideo() ? 'Free Lecture' : 'Private Video' }}
+                                        {{ $prod->isPublicVideo() ? 'Free Lecture' : 'Video Course' }}
                                     @else
                                         PDF E-Book
                                     @endif
@@ -1243,10 +1243,10 @@
                     </span>
                     <h2 class="display-6 fw-extrabold text-dark mb-3">Welcome to TECH ERA COMPUTER</h2>
                     <p class="text-muted lead fs-6">
-                        <strong>TECH ERA COMPUTER</strong> is an advanced technical education institute situated in <strong>Sasbahana, Sheikhpura, Bihar - 801105</strong>.
+                        <strong>TECH ERA COMPUTER</strong> is an advanced technical and vocational computer education institute committed to excellence across India.
                     </p>
                     <p class="text-secondary" style="line-height: 1.7;">
-                        Our mission is to empower youth and students across Sheikhpura and neighboring areas with high-demand digital skills, software literacy, accounting competence, and certified vocational training. From basic computer concepts to advanced programming, accounting with GST, and rapid bilingual typing, we guide each student toward real-world self-reliance and career success.
+                        Our mission is to empower youth and students everywhere with high-demand digital skills, software literacy, accounting competence, and certified vocational training. From basic computer concepts to advanced programming, accounting with GST, and rapid bilingual typing, we guide each student toward real-world self-reliance and career success.
                     </p>
                     <div class="d-flex flex-wrap gap-2.5 mt-4">
                         <a href="{{ route('about') }}" class="btn btn-dce-primary rounded-2 px-4 shadow-sm">
@@ -1272,15 +1272,7 @@
                         </div>
 
                         <div class="vstack gap-3 text-secondary small">
-                            <div class="d-flex align-items-start gap-3">
-                                <div class="bg-primary-subtle text-primary p-2 rounded-circle" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">
-                                    <i class="fa-solid fa-location-dot"></i>
-                                </div>
-                                <div>
-                                    <strong class="text-dark d-block">Campus Address:</strong>
-                                    {{ $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105' }}
-                                </div>
-                            </div>
+                            {{-- Campus Address hidden as requested --}}
 
                             <div class="d-flex align-items-start gap-3">
                                 <div class="bg-success-subtle text-success p-2 rounded-circle" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">

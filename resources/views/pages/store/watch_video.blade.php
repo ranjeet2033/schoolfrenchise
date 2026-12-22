@@ -52,7 +52,7 @@
                         <h4 class="fw-bold mb-1" id="currentPlayingTitle">{{ $product->title }}</h4>
                         <div class="text-white-50 small">
                             <i class="fa-regular fa-clock text-info me-1"></i> {{ $product->duration ?? 'Complete Course' }} &bull;
-                            <i class="fa-solid fa-user-graduate text-success ms-2 me-1"></i> Licensed to: <strong>{{ $access->customer_gmail ?? $access->customer_email }}</strong>
+                            <i class="fa-solid fa-user-graduate text-success ms-2 me-1"></i> Licensed to: <strong>{{ $access->customer_email ?? $access->customer_gmail }}</strong>
                         </div>
                     </div>
                     @if($product->effective_demo_url)
@@ -125,15 +125,15 @@
                                     ? "https://www.youtube.com/embed/{$ytParsed}?rel=0&autoplay=1"
                                     : str_replace(['/view?usp=sharing', '/view'], '/preview', $vUrl);
                             @endphp
-                            <button type="button" class="list-group-item list-group-item-action bg-dark text-white border-secondary border-opacity-25 p-3 playlist-item" onclick="switchVideo('{{ $embedUrl }}', '{{ addslashes($vLink['title']) }}', this)">
-                                <div class="d-flex align-items-center gap-3">
-                                    <span class="badge bg-secondary rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
-                                        <i class="fa-solid {{ ($vLink['platform'] ?? 'youtube') === 'drive' ? 'fa-film' : 'fa-play' }}"></i>
-                                    </span>
-                                    <div class="flex-grow-1 text-truncate">
-                                        <strong class="d-block text-white text-truncate" style="font-size: 0.9rem;">{{ $idx + 2 }}. {{ $vLink['title'] }}</strong>
-                                        <small class="text-white-50 text-capitalize">{{ $vLink['platform'] ?? 'Video Module' }}</small>
-                                    </div>
+                                    <button type="button" class="list-group-item list-group-item-action bg-dark text-white border-secondary border-opacity-25 p-3 playlist-item" onclick="switchVideo('{{ $embedUrl }}', '{{ addslashes($vLink['title']) }}', this)">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <span class="badge bg-secondary rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                                                <i class="fa-solid fa-play"></i>
+                                            </span>
+                                            <div class="flex-grow-1 text-truncate">
+                                                <strong class="d-block text-white text-truncate" style="font-size: 0.9rem;">{{ $idx + 2 }}. {{ $vLink['title'] }}</strong>
+                                                <small class="text-white-50">HD Video Module</small>
+                                            </div>
                                     <i class="fa-solid fa-chevron-right text-white-50 small"></i>
                                 </div>
                             </button>

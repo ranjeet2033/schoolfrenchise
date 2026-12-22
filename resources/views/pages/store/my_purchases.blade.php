@@ -18,7 +18,7 @@
                         <form action="{{ route('store.purchases') }}" method="GET">
                             <div class="input-group input-group-lg">
                                 <span class="input-group-text bg-light"><i class="fa-solid fa-envelope text-muted"></i></span>
-                                <input type="text" name="email" value="{{ $query }}" class="form-control" required placeholder="Enter Email, YouTube Gmail, or Mobile number">
+                                <input type="text" name="email" value="{{ $query }}" class="form-control" required placeholder="Enter Email or Mobile number">
                                 <button type="submit" class="btn btn-primary px-4 fw-bold">
                                     <i class="fa-solid fa-magnifying-glass me-1"></i> Retrieve
                                 </button>
@@ -77,13 +77,9 @@
                                                 @endif
                                             @else
                                                 <a href="{{ route('store.video.watch', $acc->access_token) }}" class="btn btn-sm btn-danger rounded-pill px-3 fw-bold shadow-sm">
-                                                    <i class="fa-solid fa-circle-play me-1"></i> See Video
+                                                    <i class="fa-solid fa-circle-play me-1"></i> Watch Video
                                                 </a>
-                                                @if($acc->youtube_invite_status === 'invited')
-                                                    <span class="badge bg-success-subtle text-success p-1" style="font-size: 0.72rem;"><i class="fa-solid fa-check me-1"></i> YouTube Access Active</span>
-                                                @else
-                                                    <span class="badge bg-warning-subtle text-dark p-1" style="font-size: 0.72rem;"><i class="fa-solid fa-clock me-1"></i> Invite Queued ({{ $acc->customer_gmail }})</span>
-                                                @endif
+                                                <span class="badge bg-success-subtle text-success p-1" style="font-size: 0.72rem;"><i class="fa-solid fa-check me-1"></i> Instant Access Active</span>
                                             @endif
                                         </div>
                                     </div>

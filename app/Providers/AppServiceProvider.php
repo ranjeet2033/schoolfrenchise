@@ -53,6 +53,8 @@ class AppServiceProvider extends ServiceProvider
                 $defaults = [
                     'institute_name'      => 'TECH ERA COMPUTER',
                     'site_name'           => 'TECH ERA COMPUTER',
+                    'parent_foundation'   => 'TECH ERA COMPUTER (OPC) PVT. LTD.',
+                    'corporate_cin'       => 'U85499BR2026OPC090202',
                     'institute_tagline'   => 'Building Digital Skills for the Future',
                     'site_tagline'        => 'Building Digital Skills for the Future',
                     'contact_phone'       => '9162384660',

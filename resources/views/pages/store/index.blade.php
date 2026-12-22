@@ -88,7 +88,7 @@
                                 <span class="position-absolute top-0 start-0 m-2 badge {{ $prod->type === 'video' ? ($prod->isPublicVideo() ? 'bg-success' : 'bg-danger') : 'bg-primary' }} text-white px-2 py-1 shadow-sm font-monospace pointer-events-none">
                                     <i class="fa-solid {{ $prod->type === 'video' ? ($prod->isPublicVideo() ? 'fa-globe' : 'fa-lock') : 'fa-file-lines' }} me-1"></i>
                                     @if($prod->type === 'video')
-                                        {{ $prod->isPublicVideo() ? 'Free Lecture' : 'Private Video' }}
+                                        {{ $prod->isPublicVideo() ? 'Free Lecture' : 'Video Course' }}
                                     @else
                                         PDF E-Book
                                     @endif
@@ -121,9 +121,9 @@
                                     @else
                                         <span><i class="fa-solid fa-clock text-info me-1"></i> {{ $prod->duration ?? 'HD Lecture' }}</span>
                                         @if($prod->isPublicVideo())
-                                            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25"><i class="fa-solid fa-unlock me-1"></i> Free Public</span>
+                                            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25"><i class="fa-solid fa-unlock me-1"></i> Free Open</span>
                                         @else
-                                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25"><i class="fa-solid fa-lock me-1"></i> Private Invite</span>
+                                            <span class="badge bg-info bg-opacity-10 text-primary border border-info border-opacity-25"><i class="fa-solid fa-bolt me-1"></i> Instant Access</span>
                                         @endif
                                     @endif
                                 </div>
@@ -186,10 +186,10 @@
             </div>
             <div class="col-md-4">
                 <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger bg-opacity-10 text-danger mb-3" style="width: 60px; height: 60px;">
-                    <i class="fa-brands fa-youtube fa-2x"></i>
+                    <i class="fa-solid fa-circle-play fa-2x"></i>
                 </div>
-                <h5 class="fw-bold">Private YouTube Video Access</h5>
-                <p class="text-muted small mb-0">Video training is delivered privately to your Gmail ID. Only invited accounts can watch, ensuring zero unauthorized distribution.</p>
+                <h5 class="fw-bold">Instant HD Video Access</h5>
+                <p class="text-muted small mb-0">Unlock full HD video lectures immediately after checkout and stream anytime directly inside your portal.</p>
             </div>
             <div class="col-md-4">
                 <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-10 text-success mb-3" style="width: 60px; height: 60px;">

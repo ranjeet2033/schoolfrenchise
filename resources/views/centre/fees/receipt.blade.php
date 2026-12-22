@@ -105,7 +105,9 @@
         </button>
     </div>
 
-    <div class="receipt-card">
+    <div class="receipt-card" style="overflow: hidden;">
+        @include('partials.documents.watermark', ['width' => '230px', 'opacity' => '0.045'])
+        <div style="position: relative; z-index: 1;">
         <!-- Header -->
         <div class="receipt-header">
             <div class="d-flex align-items-center justify-content-center gap-3 mb-2">
@@ -210,6 +212,7 @@
                     <div class="small text-muted">{{ $paymentReceipt->centre?->centre_name }}</div>
                 </div>
             </div>
+        </div>
         </div>
     </div>
 

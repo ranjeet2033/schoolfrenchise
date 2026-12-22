@@ -84,28 +84,10 @@ class DigitalStoreController extends Controller
             'customer_name'   => 'required|string|max:191',
             'customer_email'  => 'required|email|max:191',
             'customer_mobile' => 'required|string|size:10',
-            'customer_gmail'  => 'nullable|email|max:191',
         ]);
 
         $product = DigitalProduct::active()->findOrFail($validated['product_id']);
-
-        // For video products, Gmail ID is strictly required for YouTube Private invitation
-        if ($product->type === 'video') {
-            if (empty($validated['customer_gmail'])) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Please provide a valid Gmail ID linked to your YouTube account to receive private video access.',
-                ], 422);
-            }
-
-            // Check if product reached YouTube 50 invites quota
-            if ($product->current_invites >= $product->max_invites) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'This video course has reached maximum invitation capacity (50 seats). Please contact support for upcoming batches.',
-                ], 422);
-            }
-        }
+        $singleEmail = strtolower(trim($validated['customer_email']));
 
         $amount = $product->effective_price;
         $orderNumber = DigitalOrder::generateOrderNumber();
@@ -142,9 +124,9 @@ class DigitalStoreController extends Controller
             'order_number'       => $orderNumber,
             'user_id'            => auth()->id(),
             'customer_name'      => $validated['customer_name'],
-            'customer_email'     => strtolower(trim($validated['customer_email'])),
+            'customer_email'     => $singleEmail,
             'customer_mobile'    => trim($validated['customer_mobile']),
-            'customer_gmail'     => !empty($validated['customer_gmail']) ? strtolower(trim($validated['customer_gmail'])) : null,
+            'customer_gmail'     => $singleEmail,
             'subtotal'           => $product->price,
             'discount'           => max(0, $product->price - $amount),
             'total_amount'       => $amount,
@@ -217,27 +199,23 @@ class DigitalStoreController extends Controller
             'paid_at'             => now(),
         ]);
 
-        // Grant access records for each purchased item
+        // Grant immediate access records for each purchased item
         foreach ($order->items as $item) {
             $product = $item->product;
 
             $accessToken = DigitalProductAccess::generateAccessToken();
-            $inviteStatus = ($product && $product->type === 'video') ? 'pending_invite' : 'not_applicable';
+            $isVideo = ($product && $product->type === 'video');
 
             DigitalProductAccess::create([
                 'digital_order_id'      => $order->id,
                 'digital_product_id'    => $item->digital_product_id,
                 'customer_email'        => $order->customer_email,
-                'customer_gmail'        => $order->customer_gmail,
+                'customer_gmail'        => $order->customer_email,
                 'access_token'          => $accessToken,
-                'youtube_invite_status' => $inviteStatus,
+                'youtube_invite_status' => $isVideo ? 'invited' : 'not_applicable',
+                'youtube_invited_at'    => $isVideo ? now() : null,
                 'status'                => 'active',
             ]);
-
-            // Increment invites counter if video product
-            if ($product && $product->type === 'video') {
-                $product->increment('current_invites');
-            }
         }
 
         return response()->json([
@@ -346,10 +324,12 @@ class DigitalStoreController extends Controller
 
         if (!empty($query)) {
             $orders = DigitalOrder::with(['items.product', 'accesses.product'])
-                ->where('customer_email', $query)
-                ->orWhere('customer_mobile', $query)
-                ->orWhere('customer_gmail', $query)
                 ->where('payment_status', 'paid')
+                ->where(function ($q) use ($query) {
+                    $q->where('customer_email', $query)
+                      ->orWhere('customer_mobile', $query)
+                      ->orWhere('customer_gmail', $query);
+                })
                 ->latest()
                 ->get();
 

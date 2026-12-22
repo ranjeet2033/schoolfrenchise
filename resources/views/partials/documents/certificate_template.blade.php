@@ -26,9 +26,11 @@
     $franchiseName = $cnt?->centre_name ?? 'TECH ERA COMPUTER INSTITUTE';
     $franchiseAddress = $cnt?->address ?? (($cnt?->city ?? 'Sasbahana, Sheikhpura') . ', ' . ($cnt?->state?->name ?? 'Bihar'));
     $franchiseLogo = $cnt?->centre_logo_url ?? asset('images/tech-era-logo.png');
+    $techEraLogo = $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png');
     $masterSeal = asset('images/tech-era-seal.png');
     $masterSignature = asset('images/deepak-kumar-signature.png');
-    $parentFoundation = $instituteSettings['parent_foundation'] ?? 'AROGYA JEEVAN SOCIAL HEALTHCARE FOUNDATION';
+    $parentFoundation = 'TECH ERA COMPUTER (OPC) PVT. LTD.';
+    $cinNumber = 'U85499BR2026OPC090202';
     $regOffice = $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105';
     $helplinePhone = $instituteSettings['contact_phone'] ?? '9162384660';
     $officialEmail = $instituteSettings['official_email'] ?? 'info@techeracomputer.in';
@@ -36,8 +38,9 @@
 @endphp
 
 <div class="cert-outer-sheet">
-    <!-- MASTER ORNATE FRAME -->
+    <!-- MASTER DECORATIVE CERTIFICATE BACKGROUND -->
     <div class="cert-gold-frame">
+        <img src="{{ asset('images/certificate-bg-design.png') }}" alt="" class="cert-bg-design-img">
         <div class="cert-inner-frame">
             
             <!-- CORNER ORNAMENTS -->
@@ -48,7 +51,7 @@
 
             <!-- FAINT WATERMARK LOGO -->
             <div class="cert-watermark-bg">
-                <img src="{{ $masterSeal }}" alt="Seal Watermark" class="cert-watermark-img">
+                <img src="{{ $techEraLogo }}" alt="Tech Era Watermark" class="cert-watermark-img">
             </div>
 
             <div class="cert-main-content">
@@ -65,17 +68,15 @@
 
                     <!-- Center: Franchise Name & Accreditations -->
                     <div class="cert-brand-box">
-                        <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap">
+                        <div class="cert-brand-title-row">
                             <h1 class="cert-title-franchise">{{ $franchiseName }}</h1>
-                            <span class="cert-tagline-script">Learn focus &amp; Grow</span>
+                            <span class="cert-tagline-script">Learn &amp; Grow</span>
                         </div>
 
                         <div class="cert-legal-text">
                             <div class="fw-bold">Run under: {{ $parentFoundation }}</div>
-                            <div>Reg. by- Ministry of Corporate Affairs (Govt. of India) sub-section (2) of section 7 and sub-section (1) of section 8 of the Companies Act, 2013 (18 of 2013) and rule 18 of the Companies (Incorporation) Rules, 2014]</div>
                             <div class="cert-cin-line">
-                                <strong>CIN-U85300BR2022NPL055886</strong> &nbsp;&bull;&nbsp; 
-                                Regd. NITI Aayog Unique ID: <strong>BR/2022/0304927</strong> &nbsp;&bull;&nbsp; 
+                                <strong>CIN :- {{ $cinNumber }}</strong> &nbsp;&bull;&nbsp; 
                                 <span class="text-danger fw-bold">(AN ISO 9001:2015 Certified)</span>
                             </div>
                         </div>
@@ -217,48 +218,13 @@
                             <div class="cert-sign-label">Verified By :</div>
                         </div>
 
-                        <!-- Center: 5 Government / International Accreditation Badges -->
+                        <!-- Center: 8 Government & International Accreditation Badges -->
                         <div class="cert-accreditation-cell">
-                            <div class="cert-accred-strip">
-                                <!-- MCA Govt of India -->
-                                <div class="accred-badge accred-mca" title="Ministry of Corporate Affairs">
-                                    <div class="accred-icon"><i class="fa-solid fa-landmark"></i></div>
-                                    <div class="accred-txt">
-                                        <span class="accred-org">MINISTRY OF</span>
-                                        <span class="accred-sub">CORPORATE AFFAIRS</span>
-                                        <span class="accred-gov">GOVERNMENT OF INDIA</span>
-                                    </div>
-                                </div>
-
-                                <!-- ISO 9001:2015 -->
-                                <div class="accred-badge accred-iso" title="ISO 9001:2015 Certified">
-                                    <div class="iso-seal">
-                                        <span class="iso-top">CERTIFIED</span>
-                                        <span class="iso-mid">ISO</span>
-                                        <span class="iso-spec">9001:2015</span>
-                                        <span class="iso-bot">COMPANY</span>
-                                    </div>
-                                </div>
-
-                                <!-- MSME -->
-                                <div class="accred-badge accred-msme" title="MSME Govt of India">
-                                    <div class="msme-logo-wrap">
-                                        <i class="fa-solid fa-gears fs-5"></i>
-                                        <span class="msme-title">MSME</span>
-                                    </div>
-                                </div>
-
-                                <!-- NITI Aayog -->
-                                <div class="accred-badge accred-niti" title="NITI Aayog Registered">
-                                    <div class="niti-emblem"><i class="fa-solid fa-building-columns"></i></div>
-                                    <div class="niti-txt">NITI Aayog</div>
-                                </div>
-
-                                <!-- #startupindia -->
-                                <div class="accred-badge accred-startup" title="#startupindia">
-                                    <span class="startup-hash">#</span><span class="startup-bold">startup</span><span class="startup-flag">india</span>
-                                </div>
-                            </div>
+                            @include('partials.documents.accreditation_badges', [
+                                'height' => '25px',
+                                'gap' => '10px',
+                                'class' => 'mb-1',
+                            ])
 
                             <div class="cert-corporate-address">
                                 Regional Office : {{ $regOffice }}
@@ -295,9 +261,9 @@
 /* CERTIFICATE A4 LANDSCAPE FRAME (297mm x 210mm) */
 .cert-outer-sheet {
     width: 297mm;
-    height: 210mm;
+    min-height: auto;
     margin: 0 auto;
-    padding: 6mm;
+    padding: 5mm;
     background: #ffffff;
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
     box-sizing: border-box;
@@ -310,36 +276,42 @@
 
 .cert-gold-frame {
     width: 100%;
-    height: 100%;
-    border: 3.5px solid #a16207;
-    padding: 2.5px;
+    border: none;
+    padding: 0;
     box-sizing: border-box;
     position: relative;
     background: #ffffff;
+    overflow: hidden;
+}
+
+.cert-bg-design-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 0;
+    pointer-events: none;
 }
 
 .cert-inner-frame {
     width: 100%;
-    height: 100%;
-    border: 1.5px solid #b45309;
-    padding: 10px 18px 8px 18px;
+    border: none;
+    padding: 34px 52px 24px 52px;
     box-sizing: border-box;
     position: relative;
-    background: radial-gradient(circle at center, #ffffff 60%, #fdfbf7 100%);
+    z-index: 1;
+    background: transparent;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 5px;
 }
 
-/* CORNER GEOMETRIC ORNAMENTS */
+/* CORNER GEOMETRIC ORNAMENTS (Replaced by background metallic frame) */
 .cert-corner {
-    position: absolute;
-    width: 26px;
-    height: 26px;
-    border: 3.5px solid #78350f;
-    z-index: 3;
-    pointer-events: none;
+    display: none;
 }
 .cert-corner::after {
     content: '';
@@ -371,53 +343,63 @@
 .cert-watermark-img {
     width: 100%;
     height: auto;
+    mix-blend-mode: multiply;
     filter: grayscale(20%);
 }
 
 .cert-main-content {
     position: relative;
     z-index: 1;
-    height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 6px;
 }
 
 /* 1. HEADER */
 .cert-header-grid {
     display: grid;
-    grid-template-columns: 85px 1fr 100px;
+    grid-template-columns: 88px 1fr 94px;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .cert-logo-box {
     text-align: left;
 }
 .cert-franchise-logo {
-    max-height: 72px;
+    max-height: 70px;
     max-width: 85px;
     object-fit: contain;
 }
 
 .cert-brand-box {
     text-align: center;
+    min-width: 0;
+}
+.cert-brand-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 .cert-title-franchise {
     font-family: 'Cinzel', 'Playfair Display', serif;
-    font-size: 1.55rem;
+    font-size: 1.45rem;
     font-weight: 900;
     color: #b91c1c;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     margin: 0;
     text-transform: uppercase;
     line-height: 1.1;
 }
 .cert-tagline-script {
     font-family: 'Great Vibes', cursive;
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     color: #1d4ed8;
     line-height: 1;
+    white-space: nowrap;
 }
 .cert-legal-text {
     font-size: 0.58rem;
@@ -679,6 +661,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+    mix-blend-mode: multiply;
 }
 .cert-verified-handwrite {
     position: absolute;
@@ -827,6 +810,8 @@
     max-height: 38px;
     max-width: 115px;
     object-fit: contain;
+    mix-blend-mode: multiply;
+    filter: contrast(1.15);
 }
 .cert-sign-rule {
     border-top: 1.5px solid #334155;
@@ -848,12 +833,12 @@
         overflow-x: hidden !important;
     }
     .cert-gold-frame {
-        border-width: 2px !important;
-        padding: 1.5px !important;
+        border: none !important;
+        padding: 0 !important;
     }
     .cert-inner-frame {
-        border-width: 1px !important;
-        padding: 8px 6px !important;
+        border: none !important;
+        padding: 22px 18px !important;
     }
     .cert-corner {
         width: 16px !important;
@@ -907,21 +892,34 @@
 @media print {
     @page {
         size: A4 landscape;
-        margin: 0;
+        margin: 4mm;
     }
-    body {
+    html, body, .student-main-content, .container-fluid, .overflow-x-auto {
         margin: 0 !important;
         padding: 0 !important;
-        background: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+        overflow: visible !important;
     }
     .cert-outer-sheet {
         box-shadow: none !important;
-        margin: 0 !important;
-        width: 297mm !important;
-        height: 210mm !important;
+        margin: 0 auto !important;
+        padding: 2mm !important;
+        width: 100% !important;
+        max-width: 288mm !important;
+        height: auto !important;
+        min-height: 0 !important;
         page-break-inside: avoid !important;
         page-break-after: avoid !important;
         page-break-before: avoid !important;
+    }
+    .cert-gold-frame, .cert-inner-frame {
+        height: auto !important;
+        min-height: 0 !important;
+    }
+    .cert-inner-frame {
+        padding: 26px 46px 20px 46px !important;
     }
 }
 </style>

@@ -466,6 +466,68 @@
                 margin-bottom: 0.25rem !important;
             }
         }
+
+        /* Six Quick Service Action Cards Strip */
+        .dce-quick-strip {
+            background: #f8fafc;
+            position: relative;
+            z-index: 15;
+            padding: 1.15rem 0;
+        }
+        .dce-quick-ref-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 10px 12px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            border: 1px solid #e2e8f0;
+            border-left-width: 4.5px !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 100%;
+        }
+        .dce-quick-ref-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
+        }
+        .dce-quick-ref-card.border-red { border-left-color: #dc2626 !important; }
+        .dce-quick-ref-card.border-amber { border-left-color: #f59e0b !important; }
+        .dce-quick-ref-card.border-green { border-left-color: #10b981 !important; }
+        .dce-quick-ref-card.border-purple { border-left-color: #8b5cf6 !important; }
+        .dce-quick-ref-card.border-orange { border-left-color: #ea580c !important; }
+        .dce-quick-ref-card.border-blue { border-left-color: #0284c7 !important; }
+        .dce-quick-ref-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+        }
+        .dce-quick-ref-title {
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 0.86rem;
+            line-height: 1.2;
+            margin-bottom: 2px;
+        }
+        .dce-quick-ref-sub {
+            font-size: 0.68rem;
+            color: #64748b;
+            line-height: 1.2;
+        }
+        .dce-quick-ref-arrow {
+            margin-left: auto;
+            font-size: 0.68rem;
+            transition: transform 0.2s ease;
+        }
+        .dce-quick-ref-card:hover .dce-quick-ref-arrow {
+            transform: translateX(3px);
+        }
     </style>
 </head>
 <body>
@@ -663,6 +725,92 @@
         </section>
     @endif
 
+    <!-- Six Quick Service Cards Strip -->
+    <section class="dce-quick-strip border-bottom">
+        <div class="container">
+            <div class="row g-2.5 g-md-3 row-cols-2 row-cols-md-3 row-cols-lg-6">
+                <!-- 1. Registration -->
+                <div class="col">
+                    <a href="{{ route('admission.apply') }}" class="dce-quick-ref-card border-red">
+                        <div class="dce-quick-ref-icon bg-danger-subtle text-danger">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <div class="dce-quick-ref-content">
+                            <div class="dce-quick-ref-title">Registration</div>
+                            <div class="dce-quick-ref-sub">Apply online</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right dce-quick-ref-arrow text-danger"></i>
+                    </a>
+                </div>
+                <!-- 2. Admit Card -->
+                <div class="col">
+                    <a href="{{ route('student.login') }}" class="dce-quick-ref-card border-amber">
+                        <div class="dce-quick-ref-icon bg-warning-subtle text-warning-emphasis">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <div class="dce-quick-ref-content">
+                            <div class="dce-quick-ref-title">Admit Card</div>
+                            <div class="dce-quick-ref-sub">Download now</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right dce-quick-ref-arrow text-warning"></i>
+                    </a>
+                </div>
+                <!-- 3. Student Verify -->
+                <div class="col">
+                    <a href="{{ route('verify.admission') }}" class="dce-quick-ref-card border-green">
+                        <div class="dce-quick-ref-icon bg-success-subtle text-success">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="dce-quick-ref-content">
+                            <div class="dce-quick-ref-title">Student Verify</div>
+                            <div class="dce-quick-ref-sub">Check record</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right dce-quick-ref-arrow text-success"></i>
+                    </a>
+                </div>
+                <!-- 4. Marksheet -->
+                <div class="col">
+                    <a href="{{ route('verify.certificate') }}" class="dce-quick-ref-card border-purple">
+                        <div class="dce-quick-ref-icon" style="background: rgba(139, 92, 246, 0.12); color: #7c3aed;">
+                            <i class="fa-solid fa-file-invoice"></i>
+                        </div>
+                        <div class="dce-quick-ref-content">
+                            <div class="dce-quick-ref-title">Marksheet</div>
+                            <div class="dce-quick-ref-sub">Verify online</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right dce-quick-ref-arrow" style="color: #7c3aed;"></i>
+                    </a>
+                </div>
+                <!-- 5. Certificate -->
+                <div class="col">
+                    <a href="{{ route('verify.certificate') }}" class="dce-quick-ref-card border-orange">
+                        <div class="dce-quick-ref-icon" style="background: rgba(234, 88, 12, 0.12); color: #ea580c;">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div class="dce-quick-ref-content">
+                            <div class="dce-quick-ref-title">Certificate</div>
+                            <div class="dce-quick-ref-sub">Verify online</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right dce-quick-ref-arrow text-warning"></i>
+                    </a>
+                </div>
+                <!-- 6. Online Payment -->
+                <div class="col">
+                    <a href="{{ route('payment.index') }}" class="dce-quick-ref-card border-blue">
+                        <div class="dce-quick-ref-icon bg-primary-subtle text-primary">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+                        <div class="dce-quick-ref-content">
+                            <div class="dce-quick-ref-title">Online Payment</div>
+                            <div class="dce-quick-ref-sub">Pay securely</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right dce-quick-ref-arrow text-primary"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- About Centre Section -->
     <section id="about" class="py-4 bg-white">
         <div class="container">
@@ -763,7 +911,7 @@
                     @php
                         $courseImg = $course->thumbnail_url;
                     @endphp
-                    <div class="col-6 col-md-4 col-lg-3 {{ $loop->index >= 12 ? 'dce-extra-course d-none' : '' }}">
+                    <div class="col-6 col-md-4 col-lg-3 {{ $loop->index >= 4 ? 'dce-extra-course d-none' : '' }}">
                         <div class="dce-course-grid-card">
                             <!-- Course Thumbnail Image with Floating Badges -->
                             <div class="dce-course-img-wrap">
@@ -817,7 +965,7 @@
                 @endforelse
             </div>
 
-            @if($courses->count() > 12)
+            @if($courses->count() > 4)
                 <div class="text-center mt-4 pt-2">
                     <button type="button" id="btnToggleAllCourses" class="btn btn-outline-primary fw-bold rounded-pill px-4 py-2 shadow-sm" style="border-color: var(--centre-primary); color: var(--centre-primary);" onclick="toggleAllCourses()">
                         <i class="fa-solid fa-list-check me-1"></i> <span id="textToggleAllCourses">View All Courses ({{ $courses->count() }})</span>
@@ -863,7 +1011,7 @@
                                     <span class="position-absolute top-0 start-0 m-2 badge {{ $prod->type === 'video' ? ($prod->isPublicVideo() ? 'bg-success' : 'bg-danger') : 'bg-primary' }} text-white px-2 py-1 shadow-sm font-monospace" style="font-size: 0.65rem;">
                                         <i class="fa-solid {{ $prod->type === 'video' ? ($prod->isPublicVideo() ? 'fa-globe' : 'fa-lock') : 'fa-file-pdf' }} me-1"></i>
                                         @if($prod->type === 'video')
-                                            {{ $prod->isPublicVideo() ? 'Free Lecture' : 'Private Video' }}
+                                            {{ $prod->isPublicVideo() ? 'Free Lecture' : 'Video Course' }}
                                         @else
                                             PDF E-Book
                                         @endif
@@ -898,7 +1046,7 @@
                                             @if($prod->isPublicVideo())
                                                 <span class="text-success fw-bold"><i class="fa-solid fa-unlock me-1"></i> Open Free</span>
                                             @else
-                                                <span class="text-danger fw-bold"><i class="fa-solid fa-lock me-1"></i> Invite Only</span>
+                                                <span class="text-primary fw-bold"><i class="fa-solid fa-bolt me-1"></i> Instant Access</span>
                                             @endif
                                         @endif
                                     </div>

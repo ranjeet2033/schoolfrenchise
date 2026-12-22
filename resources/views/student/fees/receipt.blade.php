@@ -22,7 +22,9 @@
     </div>
 
     <!-- Official Printable Receipt Container -->
-    <div class="card border border-light-subtle shadow-sm rounded-3 bg-white p-3 p-md-5 mx-auto receipt-card" style="max-width: 800px;">
+    <div class="card border border-light-subtle shadow-sm rounded-3 bg-white p-3 p-md-5 mx-auto receipt-card position-relative overflow-hidden" style="max-width: 800px;">
+        @include('partials.documents.watermark', ['width' => '230px', 'opacity' => '0.045'])
+        <div style="position: relative; z-index: 1;">
         <!-- Header -->
         <div class="border-bottom pb-4 mb-4 text-center">
             <div class="d-flex align-items-center justify-content-center gap-3 mb-2">
@@ -129,6 +131,7 @@
                     <div class="text-muted" style="font-size: 0.72rem;">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</div>
                 </div>
             </div>
+        </div>
         </div>
     </div>
 </div>

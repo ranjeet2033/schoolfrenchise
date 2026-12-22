@@ -20,9 +20,11 @@
     $franchiseName = $cnt?->centre_name ?? 'TECH ERA COMPUTER INSTITUTE';
     $franchiseAddress = $cnt?->address ?? (($cnt?->city ?? 'Sasbahana, Sheikhpura') . ', ' . ($cnt?->state?->name ?? 'Bihar'));
     $franchiseLogo = $cnt?->centre_logo_url ?? asset('images/tech-era-logo.png');
+    $techEraLogo = $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png');
     $masterSeal = asset('images/tech-era-seal.png');
     $masterSignature = asset('images/deepak-kumar-signature.png');
-    $parentFoundation = $instituteSettings['parent_foundation'] ?? 'AROGYA JEEVAN SOCIAL HEALTHCARE FOUNDATION';
+    $parentFoundation = 'TECH ERA COMPUTER (OPC) PVT. LTD.';
+    $cinNumber = 'U85499BR2026OPC090202';
     $regOffice = $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105';
     $helplinePhone = $instituteSettings['contact_phone'] ?? '9162384660';
     $officialEmail = $instituteSettings['official_email'] ?? 'info@techeracomputer.in';
@@ -50,7 +52,7 @@
 
             <!-- WATERMARK EMBLEM -->
             <div class="adm-watermark-bg">
-                <img src="{{ $masterSeal }}" alt="Seal Watermark" class="adm-watermark-img">
+                <img src="{{ $techEraLogo }}" alt="Tech Era Watermark" class="adm-watermark-img">
             </div>
 
             <div class="adm-main-content">
@@ -67,17 +69,15 @@
 
                     <!-- Center: Franchise Name & Legal Info -->
                     <div class="adm-brand-box">
-                        <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap">
+                        <div class="adm-brand-title-row">
                             <h1 class="adm-title-franchise">{{ $franchiseName }}</h1>
-                            <span class="adm-tagline-script">Learn focus &amp; Grow</span>
+                            <span class="adm-tagline-script">Learn &amp; Grow</span>
                         </div>
 
                         <div class="adm-legal-text">
                             <div class="fw-bold">Run under: {{ $parentFoundation }}</div>
-                            <div>Reg. by- Ministry of Corporate Affairs (Govt. of India) sub-section (2) of section 7 and sub-section (1) of section 8 of the Companies Act, 2013 (18 of 2013) and rule 18 of the Companies (Incorporation) Rules, 2014]</div>
                             <div class="adm-cin-line">
-                                <strong>CIN-U85300BR2022NPL055886</strong> &nbsp;&bull;&nbsp; 
-                                Regd. NITI Aayog Unique ID: <strong>BR/2022/0304927</strong> &nbsp;&bull;&nbsp; 
+                                <strong>CIN :- {{ $cinNumber }}</strong> &nbsp;&bull;&nbsp; 
                                 <span class="text-danger fw-bold">(AN ISO 9001:2015 Certified)</span>
                             </div>
                         </div>
@@ -282,11 +282,11 @@
                         <div class="adm-sig-item">
                             @if(!empty($stu?->signature_url))
                                 <div style="height: 38px; display: flex; align-items: flex-end; justify-content: center;">
-                                    <img src="{{ $stu->signature_url }}" alt="Candidate Signature" style="max-height: 35px; max-width: 110px; object-fit: contain;">
+                                    <img src="{{ $stu->signature_url }}" alt="Candidate Signature" style="max-height: 35px; max-width: 110px; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.15);">
                                 </div>
                             @elseif(!empty($stu?->signature_path) && file_exists(public_path('uploads/' . $stu->signature_path)))
                                 <div style="height: 38px; display: flex; align-items: flex-end; justify-content: center;">
-                                    <img src="{{ asset('uploads/' . $stu->signature_path) }}" alt="Candidate Signature" style="max-height: 35px; max-width: 110px; object-fit: contain;">
+                                    <img src="{{ asset('uploads/' . $stu->signature_path) }}" alt="Candidate Signature" style="max-height: 35px; max-width: 110px; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.15);">
                                 </div>
                             @else
                                 <div style="height: 38px;"></div>
@@ -316,41 +316,12 @@
 
                     </div>
 
-                    <!-- 5 Government / International Accreditation Badges -->
-                    <div class="adm-accred-strip">
-                        <div class="adm-accred-badge accred-mca" title="Ministry of Corporate Affairs">
-                            <div class="accred-icon"><i class="fa-solid fa-landmark"></i></div>
-                            <div class="accred-txt">
-                                <span class="accred-org">MINISTRY OF</span>
-                                <span class="accred-sub">CORPORATE AFFAIRS</span>
-                                <span class="accred-gov">GOVERNMENT OF INDIA</span>
-                            </div>
-                        </div>
-
-                        <div class="adm-accred-badge accred-iso" title="ISO 9001:2015 Certified">
-                            <div class="iso-seal">
-                                <span class="iso-top">CERTIFIED</span>
-                                <span class="iso-mid">ISO</span>
-                                <span class="iso-spec">9001:2015</span>
-                                <span class="iso-bot">COMPANY</span>
-                            </div>
-                        </div>
-
-                        <div class="adm-accred-badge accred-msme" title="MSME Govt of India">
-                            <div class="msme-logo-wrap">
-                                <i class="fa-solid fa-gears fs-5"></i>
-                                <span class="msme-title">MSME</span>
-                            </div>
-                        </div>
-
-                        <div class="adm-accred-badge accred-niti" title="NITI Aayog Registered">
-                            <div class="niti-emblem"><i class="fa-solid fa-building-columns"></i></div>
-                            <div class="niti-txt">NITI Aayog</div>
-                        </div>
-
-                        <div class="adm-accred-badge accred-startup" title="#startupindia">
-                            <span class="startup-hash">#</span><span class="startup-bold">startup</span><span class="startup-flag">india</span>
-                        </div>
+                    <!-- 8 Government & International Accreditation Badges -->
+                    <div class="adm-accred-strip" style="margin: 2px 0;">
+                        @include('partials.documents.accreditation_badges', [
+                            'height' => '21px',
+                            'gap' => '10px',
+                        ])
                     </div>
 
                     <div class="adm-corporate-address">
@@ -376,9 +347,9 @@
 /* ADMISSION FORM A4 PORTRAIT SHEET (210mm x 297mm) */
 .adm-outer-sheet {
     width: 210mm;
-    min-height: 297mm;
+    min-height: auto;
     margin: 0 auto;
-    padding: 5mm;
+    padding: 4mm;
     background: #ffffff;
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
     box-sizing: border-box;
@@ -391,7 +362,6 @@
 
 .adm-gold-frame {
     width: 100%;
-    min-height: 100%;
     border: 3.5px solid #a16207;
     padding: 2.5px;
     box-sizing: border-box;
@@ -401,16 +371,16 @@
 
 .adm-inner-frame {
     width: 100%;
-    min-height: 100%;
     border: 1.5px solid #b45309;
-    padding: 10px 16px 8px 16px;
+    padding: 8px 14px 6px 14px;
     box-sizing: border-box;
     position: relative;
     background: radial-gradient(circle at center, #ffffff 65%, #fdfbf7 100%);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 4px;
 }
 
 /* CORNER GEOMETRIC ORNAMENTS */
@@ -452,6 +422,7 @@
 .adm-watermark-img {
     width: 100%;
     height: auto;
+    mix-blend-mode: multiply;
     filter: grayscale(20%);
 }
 
@@ -460,39 +431,49 @@
     z-index: 1;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 4px;
 }
 
 /* 1. HEADER */
 .adm-header-grid {
     display: grid;
-    grid-template-columns: 80px 1fr 10px;
+    grid-template-columns: 80px 1fr 80px;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 .adm-franchise-logo {
-    max-height: 65px;
+    max-height: 62px;
     max-width: 80px;
     object-fit: contain;
 }
 .adm-brand-box {
     text-align: center;
+    min-width: 0;
+}
+.adm-brand-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 .adm-title-franchise {
     font-family: 'Cinzel', 'Playfair Display', serif;
-    font-size: 1.4rem;
+    font-size: 1.28rem;
     font-weight: 900;
     color: #b91c1c;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     margin: 0;
     text-transform: uppercase;
     line-height: 1.1;
 }
 .adm-tagline-script {
     font-family: 'Great Vibes', cursive;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     color: #1d4ed8;
     line-height: 1;
+    white-space: nowrap;
 }
 .adm-legal-text {
     font-size: 0.53rem;
@@ -731,6 +712,7 @@
     max-height: 36px;
     max-width: 50px;
     object-fit: contain;
+    mix-blend-mode: multiply;
 }
 .adm-sig-box {
     height: 38px;
@@ -742,6 +724,8 @@
     max-height: 34px;
     max-width: 100px;
     object-fit: contain;
+    mix-blend-mode: multiply;
+    filter: contrast(1.15);
 }
 .adm-sig-line {
     border-top: 1.5px solid #334155;
@@ -1019,21 +1003,46 @@
 @media print {
     @page {
         size: A4 portrait;
-        margin: 0;
+        margin: 4mm;
     }
-    body {
+    .student-header,
+    .student-subnav,
+    .mobile-bottom-nav,
+    .sidebar,
+    .no-print,
+    .no-print-bar,
+    header,
+    nav,
+    aside,
+    footer {
+        display: none !important;
+    }
+    html, body, .student-main-content, .main-content, .container-fluid, .admission-doc-scroll-wrapper, .overflow-x-auto {
         margin: 0 !important;
         padding: 0 !important;
-        background: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+        overflow: visible !important;
     }
     .adm-outer-sheet {
         box-shadow: none !important;
-        margin: 0 !important;
-        width: 210mm !important;
-        min-height: 297mm !important;
+        margin: 0 auto !important;
+        padding: 2mm !important;
+        width: 100% !important;
+        max-width: 200mm !important;
+        min-height: 0 !important;
+        height: auto !important;
         page-break-inside: avoid !important;
         page-break-after: avoid !important;
         page-break-before: avoid !important;
+    }
+    .adm-gold-frame, .adm-inner-frame {
+        min-height: 0 !important;
+        height: auto !important;
+    }
+    .adm-inner-frame {
+        padding: 7px 12px 6px 12px !important;
     }
 }
 </style>

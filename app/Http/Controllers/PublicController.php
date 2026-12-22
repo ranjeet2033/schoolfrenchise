@@ -17,9 +17,9 @@ class PublicController extends Controller
 {
     public function home()
     {
-        $featuredCourses = Course::where('status', true)->where('is_popular', true)->take(12)->get();
-        if ($featuredCourses->count() < 12) {
-            $featuredCourses = Course::where('status', true)->take(12)->get();
+        $featuredCourses = Course::where('status', true)->where('is_popular', true)->take(4)->get();
+        if ($featuredCourses->count() < 4) {
+            $featuredCourses = Course::where('status', true)->take(4)->get();
         }
 
         $allCourses = Course::where('status', true)->get();

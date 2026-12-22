@@ -49,13 +49,20 @@
         }
 
         @media print {
-            body {
+            html, body {
                 background: none !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                width: 100% !important;
+                overflow: visible !important;
             }
             .no-print-bar {
                 display: none !important;
+            }
+            .overflow-x-auto {
+                overflow: visible !important;
+                padding: 0 !important;
+                margin: 0 !important;
             }
         }
     </style>

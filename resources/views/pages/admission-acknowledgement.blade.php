@@ -267,9 +267,10 @@
 
         <!-- Official Printable Acknowledgement Slip Card -->
         <div class="ack-container">
-            <div class="top-watermark-ribbon"></div>
+            @include('partials.documents.watermark', ['width' => '250px', 'opacity' => '0.045'])
+            <div class="top-watermark-ribbon" style="position: relative; z-index: 1;"></div>
             
-            <div class="ack-inner">
+            <div class="ack-inner" style="position: relative; z-index: 1;">
                 <!-- Header Letterhead -->
                 <div class="letterhead-header text-center">
                     <div class="d-flex align-items-center justify-content-center gap-3 mb-2">

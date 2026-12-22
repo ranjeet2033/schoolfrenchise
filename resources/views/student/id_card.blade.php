@@ -269,6 +269,8 @@
         object-fit: contain;
         margin: 0 auto -2px auto;
         display: block;
+        mix-blend-mode: multiply;
+        filter: contrast(1.15);
     }
 
     .sig-line {
@@ -419,8 +421,8 @@
     }
 
     @page {
-        size: 54mm 85.6mm portrait;
-        margin: 0;
+        size: A4 portrait;
+        margin: 8mm;
     }
 
     @media screen and (max-width: 370px) {
@@ -434,33 +436,41 @@
     }
 
     @media print {
-        header, footer, nav, .sidebar, .navbar, .no-print {
+        header, footer, nav, .sidebar, .navbar, .no-print, .student-header, .student-subnav, .mobile-bottom-nav {
             display: none !important;
         }
 
-        body {
+        html, body, .student-main-content, .container-fluid {
+            width: 100% !important;
+            max-width: 100% !important;
             margin: 0 !important;
             padding: 0 !important;
             background: #ffffff !important;
+            overflow: visible !important;
         }
 
         .id-print-canvas {
-            display: block !important;
-            gap: 0 !important;
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            justify-content: center !important;
+            align-items: flex-start !important;
+            gap: 16px !important;
+            width: 100% !important;
             margin: 0 !important;
-            padding: 0 !important;
+            padding: 6mm 0 0 0 !important;
         }
 
         .id-card-unit {
-            width: 54mm !important;
-            height: 85.6mm !important;
-            max-width: 54mm !important;
-            max-height: 85.6mm !important;
-            border: none !important;
-            border-radius: 0 !important;
+            width: 334px !important;
+            height: 528px !important;
+            max-width: 334px !important;
+            max-height: 528px !important;
+            border: 1px solid #94a3b8 !important;
+            border-radius: 14px !important;
             box-shadow: none !important;
-            page-break-after: always !important;
             page-break-inside: avoid !important;
+            flex-shrink: 0 !important;
             margin: 0 !important;
         }
     }
@@ -525,6 +535,7 @@
                 @php
                     $franchiseLogo = $centre->centre_logo_url ?? ($instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png'));
                 @endphp
+                @include('partials.documents.watermark', ['width' => '160px', 'opacity' => '0.045'])
                 <img src="{{ $franchiseLogo }}" alt="{{ $centre->centre_name }}" class="front-header-logo" onerror="this.onerror=null;this.src='{{ asset('images/tech-era-logo.png') }}';">
                 <div class="front-header-info">
                     <h1 class="franchise-title">{{ $centre->centre_name ?? 'AMAN COMPUTER SKILLS ACADEMY' }}</h1>
@@ -675,6 +686,7 @@
 
         <!-- ================= BACK SIDE ================= -->
         <div class="id-card-unit">
+            @include('partials.documents.watermark', ['width' => '160px', 'opacity' => '0.04'])
             <!-- Slot Punch Cutout -->
             <div class="slot-punch"></div>
 
@@ -727,7 +739,7 @@
             <!-- H.O. Signature Area -->
             <div class="back-ho-sig">
                 <div class="sig-script" style="height: 24px; display: flex; align-items: center; justify-content: center;">
-                    <img src="{{ asset('images/deepak-kumar-signature.png') }}" alt="H.O. Signature" style="max-height: 24px; max-width: 90px; object-fit: contain;">
+                    <img src="{{ asset('images/deepak-kumar-signature.png') }}" alt="H.O. Signature" style="max-height: 24px; max-width: 90px; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.15);">
                 </div>
                 <div class="sig-line" style="width: 90px;"></div>
                 <div class="sig-caption">H.O. Signature</div>

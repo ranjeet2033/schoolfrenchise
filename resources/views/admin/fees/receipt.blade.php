@@ -68,8 +68,9 @@
     </button>
 </div>
 
-<div class="receipt-card">
-    <div class="watermark"><i class="fa-solid fa-receipt"></i></div>
+<div class="receipt-card" style="overflow: hidden;">
+    @include('partials.documents.watermark', ['width' => '230px', 'opacity' => '0.045'])
+    <div style="position: relative; z-index: 1;">
 
     <!-- Header -->
     <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
@@ -187,6 +188,7 @@
             <div class="border-top pt-2 small text-dark fw-bold">Authorized Cashier / Accountant</div>
             <div class="text-muted" style="font-size: 0.72rem;">Issued by: {{ $receipt->issuer->name ?? 'Accounts Officer' }}</div>
         </div>
+    </div>
     </div>
 </div>
 

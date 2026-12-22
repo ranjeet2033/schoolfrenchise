@@ -39,7 +39,7 @@
                             <span class="position-absolute top-0 start-0 m-3 badge {{ $product->type === 'video' ? ($product->isPublicVideo() ? 'bg-success' : 'bg-danger') : 'bg-primary' }} text-white px-3 py-2 shadow-sm font-monospace text-uppercase">
                                 <i class="fa-solid {{ $product->type === 'video' ? ($product->isPublicVideo() ? 'fa-globe' : 'fa-lock') : 'fa-file-lines' }} me-1"></i>
                                 @if($product->type === 'video')
-                                    {{ $product->isPublicVideo() ? 'Free Public Lecture' : 'Private Video Lecture' }}
+                                    {{ $product->isPublicVideo() ? 'Free Video Lecture' : 'HD Video Course' }}
                                 @else
                                     PDF Digital Book
                                 @endif
@@ -72,14 +72,14 @@
 
                             @if($product->isPublicVideo())
                                 <div class="alert alert-success py-2 px-3 small border-0 mb-3 rounded-3">
-                                    <i class="fa-brands fa-youtube text-danger me-1"></i> <strong>Free Public Video:</strong> Ye video lecture sabhi ke liye open hai. Niche click karke bina payment/login ke directly dekhein.
+                                    <i class="fa-solid fa-circle-play text-success me-1"></i> <strong>Free Video Lecture:</strong> Ye video lecture sabhi ke liye open hai. Niche click karke bina payment/login ke directly dekhein.
                                 </div>
                                 <a href="#freeVideoPlayer" class="btn btn-success btn-lg w-100 py-3 rounded-pill fw-bold shadow-lg">
                                     <i class="fa-solid fa-circle-play me-2"></i> Watch Free Video Now
                                 </a>
                             @elseif($product->type === 'video')
                                 <div class="alert alert-info py-2 px-3 small border-0 mb-3 rounded-3">
-                                    <i class="fa-brands fa-youtube text-danger me-1"></i> <strong>YouTube &amp; Drive Course:</strong> Access all video modules immediately after purchase through the "See Video" hub.
+                                    <i class="fa-solid fa-circle-play text-primary me-1"></i> <strong>Instant Video Access:</strong> Access all HD video modules immediately after purchase through our online learning player.
                                 </div>
                                 <button type="button" class="btn btn-primary btn-lg w-100 py-3 rounded-pill fw-bold shadow-lg" data-bs-toggle="modal" data-bs-target="#checkoutModal">
                                     <i class="fa-solid fa-cart-shopping me-2"></i> Buy Now — ₹{{ number_format($product->effective_price, 2) }}
@@ -139,8 +139,8 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="p-3 bg-light rounded-3 border">
-                                <span class="text-muted small d-block"><i class="fa-brands fa-youtube text-danger me-1"></i> Platform:</span>
-                                <strong class="fs-6">{{ $product->isPublicVideo() ? 'YouTube (Free Public)' : 'YouTube (Private Invited)' }}</strong>
+                                <span class="text-muted small d-block"><i class="fa-solid fa-circle-play text-danger me-1"></i> Access Mode:</span>
+                                <strong class="fs-6">{{ $product->isPublicVideo() ? 'Free Open Access' : 'Instant HD Video Portal' }}</strong>
                             </div>
                         </div>
                     @endif
@@ -150,7 +150,7 @@
                     <!-- Course Introduction Video Section -->
                     <div class="card border-0 rounded-4 shadow-sm p-4 mb-4 bg-light border-start border-4 border-info">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h5 class="fw-bold text-dark mb-0"><i class="fa-brands fa-youtube text-danger me-2"></i> Course Introduction Video</h5>
+                            <h5 class="fw-bold text-dark mb-0"><i class="fa-solid fa-circle-play text-danger me-2"></i> Course Introduction Video</h5>
                             <span class="badge bg-info text-dark font-monospace"><i class="fa-solid fa-play me-1"></i> Free Overview</span>
                         </div>
                         <p class="small text-muted mb-3">Watch this quick course overview to learn about chapters, topics covered, and practical lab projects.</p>
@@ -164,7 +164,7 @@
                     <!-- Free Embedded YouTube Player -->
                     <div id="freeVideoPlayer" class="mb-4">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h5 class="fw-bold mb-0 text-dark"><i class="fa-brands fa-youtube text-danger me-2"></i> Free Public Video Lecture</h5>
+                            <h5 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-circle-play text-danger me-2"></i> Free Video Lecture</h5>
                             <span class="badge bg-success font-monospace px-3 py-1.5"><i class="fa-solid fa-unlock me-1"></i> Open Access</span>
                         </div>
                         <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-lg border border-2 border-primary border-opacity-25 bg-black">
@@ -198,15 +198,15 @@
                                 <span class="badge bg-danger rounded-circle p-2"><i class="fa-solid fa-play"></i></span>
                                 <div>
                                     <strong class="d-block text-dark">1. {{ $product->title }} (Main Lecture)</strong>
-                                    <small class="text-muted">{{ $product->duration ?? 'Core Video' }} &bull; YouTube/Drive HD</small>
+                                    <small class="text-muted">{{ $product->duration ?? 'Core Video' }} &bull; Full HD Lecture</small>
                                 </div>
                             </div>
                             @foreach($product->normalized_video_links as $vIdx => $vItem)
                                 <div class="list-group-item d-flex align-items-center gap-3 p-3">
-                                    <span class="badge bg-secondary rounded-circle p-2"><i class="fa-solid {{ ($vItem['platform'] ?? 'youtube') === 'drive' ? 'fa-film' : 'fa-play' }}"></i></span>
+                                    <span class="badge bg-secondary rounded-circle p-2"><i class="fa-solid {{ ($vItem['platform'] ?? 'video') === 'drive' ? 'fa-film' : 'fa-play' }}"></i></span>
                                     <div>
                                         <strong class="d-block text-dark">{{ $vIdx + 2 }}. {{ $vItem['title'] }}</strong>
-                                        <small class="text-muted text-capitalize">{{ $vItem['platform'] ?? 'Video Module' }} &bull; Available after purchase via "See Video"</small>
+                                        <small class="text-muted">HD Video Module &bull; Available immediately after purchase</small>
                                     </div>
                                 </div>
                             @endforeach
@@ -249,11 +249,10 @@
                         <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-circle-question text-primary me-2"></i> How Access Works After Purchase:</h5>
                         @if($product->type === 'video')
                             <ol class="mb-0 ps-3 small text-muted lh-lg">
-                                <li><strong>Provide your Gmail ID:</strong> Enter the exact Google/Gmail address you use to log in to YouTube.</li>
+                                <li><strong>Enter Your Details:</strong> Provide your Name, Email Address, and Mobile Number at checkout.</li>
                                 <li><strong>Instant Payment:</strong> Complete payment securely using UPI, Google Pay, PhonePe, Debit/Credit Card, or Net Banking.</li>
-                                <li><strong>Invitation Delivery:</strong> Within 1-2 hours, an official YouTube Private Video invitation will be sent to your Gmail inbox.</li>
-                                <li><strong>Watch Safely:</strong> Click the invite link in your Gmail while logged in to your YouTube account to watch the video in full 1080p HD.</li>
-                                <li><strong>Access Protection:</strong> Only your invited Gmail ID can view the video. Even if the link is shared, unauthorized accounts will be blocked by YouTube.</li>
+                                <li><strong>Immediate Streaming Access:</strong> Right after payment, click <strong>"Watch Now"</strong> to play all HD course lectures directly inside our portal.</li>
+                                <li><strong>Watch Anytime:</strong> Re-access your purchased video courses anytime via <a href="{{ route('store.purchases') }}">My Purchases</a> using your email or mobile number.</li>
                             </ol>
                         @else
                             <ol class="mb-0 ps-3 small text-muted lh-lg">
@@ -337,19 +336,6 @@
                             <input type="tel" name="customer_mobile" id="custMobile" maxlength="10" pattern="[0-9]{10}" class="form-control" required placeholder="e.g. 9876543210">
                         </div>
                     </div>
-
-                    @if($product->type === 'video')
-                        <!-- Gmail Address Required for YouTube Private Invitation -->
-                        <div class="mb-3 p-3 bg-warning bg-opacity-10 border border-warning rounded-3">
-                            <label class="form-label small fw-bold text-dark">
-                                <i class="fa-brands fa-youtube text-danger me-1"></i> Your YouTube Gmail ID <span class="text-danger">*</span>
-                            </label>
-                            <input type="email" name="customer_gmail" id="custGmail" class="form-control" required placeholder="yourname@gmail.com">
-                            <div class="form-text small text-muted">
-                                <strong>Important:</strong> Enter the exact Gmail address you use to sign in to YouTube. Your private invitation will be sent to this email only.
-                            </div>
-                        </div>
-                    @endif
 
                     <div id="checkoutAlert" class="alert alert-danger d-none py-2 px-3 small"></div>
 

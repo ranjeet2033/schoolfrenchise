@@ -136,6 +136,7 @@ class CentreExamController extends Controller
     public function hallTickets(Exam $exam)
     {
         $centre = $this->getAuthCentre();
+        $centre->load(['state', 'district']);
         $exam->load('course.subjects');
 
         // Fetch students from this centre enrolled in the exam's course
@@ -160,6 +161,7 @@ class CentreExamController extends Controller
             abort(403, 'Unauthorized access to student hall ticket.');
         }
 
+        $centre->load(['state', 'district']);
         $exam->load('course.subjects');
         $student->load(['admissions' => function ($q) use ($exam) {
             $q->where('course_id', $exam->course_id);

@@ -34,14 +34,11 @@
                             <div class="p-3 mb-3 border rounded-3 bg-light d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                                 <div>
                                     <span class="badge {{ $prod->type === 'video' ? 'bg-danger' : 'bg-primary' }} text-uppercase mb-1">
-                                        {{ $prod->type === 'video' ? 'YouTube Private Video' : 'PDF E-Book' }}
+                                        {{ $prod->type === 'video' ? 'HD Video Course' : 'PDF E-Book' }}
                                     </span>
                                     <h5 class="fw-bold mb-1 text-dark">{{ $prod->title }}</h5>
                                     <div class="small text-muted">
                                         Delivered to: <strong>{{ $order->customer_email }}</strong>
-                                        @if($prod->type === 'video' && $access->customer_gmail)
-                                            | YouTube Gmail: <strong class="text-danger">{{ $access->customer_gmail }}</strong>
-                                        @endif
                                     </div>
                                 </div>
 
@@ -70,28 +67,20 @@
                                     @else
                                         <!-- Watch Video / Access Lectures -->
                                         <a href="{{ route('store.video.watch', $access->access_token) }}" class="btn btn-danger btn-lg px-4 rounded-pill fw-bold shadow-sm">
-                                            <i class="fa-solid fa-circle-play me-2"></i> See Video / Watch Now
+                                            <i class="fa-solid fa-circle-play me-2"></i> Watch Video Now
                                         </a>
-
-                                        <!-- YouTube Invitation Status -->
-                                        @if($access->youtube_invite_status === 'invited')
-                                            <div class="badge bg-success px-3 py-1.5 fs-6">
-                                                <i class="fa-solid fa-envelope-circle-check me-1"></i> YouTube Invite Sent!
-                                            </div>
-                                        @else
-                                            <div class="badge bg-warning text-dark px-3 py-1.5 fs-6">
-                                                <i class="fa-solid fa-hourglass-half me-1"></i> YouTube Invite Queued
-                                            </div>
-                                        @endif
+                                        <div class="badge bg-success px-3 py-1.5 small">
+                                            <i class="fa-solid fa-bolt me-1"></i> Instant Access Unlocked
+                                        </div>
                                     @endif
                                 </div>
                             </div>
 
                             @if($prod->type === 'video')
-                                <div class="alert alert-info py-3 px-4 border-0 rounded-3 small mb-3">
-                                    <h6 class="fw-bold text-dark mb-1"><i class="fa-brands fa-youtube text-danger me-1"></i> YouTube Invitation Instructions:</h6>
+                                <div class="alert alert-success py-3 px-4 border-0 rounded-3 small mb-3">
+                                    <h6 class="fw-bold text-dark mb-1"><i class="fa-solid fa-circle-play text-success me-1"></i> Video Course Unlocked:</h6>
                                     <p class="mb-0">
-                                        Your Gmail address (<strong>{{ $access->customer_gmail }}</strong>) has been queued for YouTube Private Video access. You will receive an official Google invitation email. Simply click <strong>"Accept Invitation"</strong> and view the video on YouTube with high speed and zero ads.
+                                        Your video course access is ready immediately! Click <strong>"Watch Video Now"</strong> above to start watching, or revisit anytime via <a href="{{ route('store.purchases') }}">My Purchases</a> using your email or mobile number.
                                     </p>
                                 </div>
                             @endif
