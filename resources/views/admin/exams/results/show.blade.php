@@ -199,7 +199,7 @@
                     </div>
                     <div class="col-4">
                         <div style="height: 42px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 4px;">
-                            <img src="{{ asset('images/deepak-kumar-signature.png') }}" alt="Authorized Signatory" style="max-height: 38px; max-width: 120px; object-fit: contain; mix-blend-mode: multiply;">
+                            <img src="{{ asset('images/deepak-kumar-signature.png') . '?v=' . @filemtime(public_path('images/deepak-kumar-signature.png')) }}" alt="Authorized Signatory" style="max-height: 38px; max-width: 120px; object-fit: contain;">
                         </div>
                         <div class="border-top pt-2 small text-muted">Chairman / Executive Director</div>
                     </div>

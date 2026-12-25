@@ -85,7 +85,7 @@ class AppServiceProvider extends ServiceProvider
 
                 $logoPath = $merged['institute_logo'] ?? 'images/tech-era-logo.png';
                 if (file_exists(public_path($logoPath))) {
-                    $merged['logo_url'] = asset($logoPath);
+                    $merged['logo_url'] = asset($logoPath) . '?v=' . @filemtime(public_path($logoPath));
                 } elseif (file_exists(public_path('storage/' . $logoPath))) {
                     $merged['logo_url'] = asset('storage/' . $logoPath);
                 } elseif (file_exists(storage_path('app/public/' . $logoPath))) {
@@ -94,10 +94,12 @@ class AppServiceProvider extends ServiceProvider
                     $merged['logo_url'] = asset('images/tech-era-logo.png');
                 }
 
+                // Always prefer genuine Tech Era logo favicons; ignore broken legacy placeholder upload
                 $favPath = $merged['institute_favicon'] ?? null;
-                if (!empty($favPath)) {
+                $legacyRoosterFavicon = 'uploads/settings/uW5GwbbJ4CkZpFnMk5VbWW9dv7urkajE9Un9VRhI.png';
+                if (!empty($favPath) && $favPath !== $legacyRoosterFavicon) {
                     if (file_exists(public_path($favPath))) {
-                        $merged['favicon_url'] = asset($favPath);
+                        $merged['favicon_url'] = asset($favPath) . '?v=' . @filemtime(public_path($favPath));
                     } elseif (file_exists(public_path('storage/' . $favPath))) {
                         $merged['favicon_url'] = asset('storage/' . $favPath);
                     } elseif (file_exists(storage_path('app/public/' . $favPath))) {
@@ -106,8 +108,21 @@ class AppServiceProvider extends ServiceProvider
                 }
 
                 if (empty($merged['favicon_url'])) {
-                    $merged['favicon_url'] = file_exists(public_path('favicon.ico')) ? asset('favicon.ico') : ($merged['logo_url'] ?? asset('images/tech-era-logo.png'));
+                    if (file_exists(public_path('images/favicon-96x96.png'))) {
+                        $merged['favicon_url'] = asset('images/favicon-96x96.png') . '?v=' . @filemtime(public_path('images/favicon-96x96.png'));
+                    } else {
+                        $merged['favicon_url'] = $merged['logo_url'];
+                    }
                 }
+
+                $merged['favicon_ico_url'] = asset('favicon.ico') . (file_exists(public_path('favicon.ico')) ? '?v=' . @filemtime(public_path('favicon.ico')) : '');
+                $merged['favicon_48_url'] = file_exists(public_path('images/favicon-48x48.png'))
+                    ? asset('images/favicon-48x48.png') . '?v=' . @filemtime(public_path('images/favicon-48x48.png'))
+                    : $merged['favicon_url'];
+                $merged['favicon_96_url'] = $merged['favicon_url'];
+                $merged['apple_touch_icon_url'] = file_exists(public_path('apple-touch-icon.png'))
+                    ? asset('apple-touch-icon.png') . '?v=' . @filemtime(public_path('apple-touch-icon.png'))
+                    : $merged['favicon_url'];
 
                 $cachedSettings = $merged;
             }

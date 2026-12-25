@@ -10,9 +10,9 @@
 
     $techEraLogo = $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png');
     $centreLogo = $centre->centre_logo_url ?? null;
-    $masterSeal = asset('images/tech-era-seal.png');
-    $masterSignature = asset('images/deepak-kumar-signature.png');
-    $examControllerSignature = asset('images/exam-controller-signature.png');
+    $masterSeal = asset('images/tech-era-seal.png') . '?v=' . @filemtime(public_path('images/tech-era-seal.png'));
+    $masterSignature = asset('images/deepak-kumar-signature.png') . '?v=' . @filemtime(public_path('images/deepak-kumar-signature.png'));
+    $examControllerSignature = asset('images/exam-controller-signature.png') . '?v=' . @filemtime(public_path('images/exam-controller-signature.png'));
 
     $verifyUrl = route('franchise.search', ['centre_code' => $centre->centre_code]);
     $qrSvg = \App\Services\QrCodeService::generateSvg($verifyUrl, 120);

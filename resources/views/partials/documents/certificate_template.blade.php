@@ -27,8 +27,8 @@
     $franchiseAddress = $cnt?->address ?? (($cnt?->city ?? 'Sasbahana, Sheikhpura') . ', ' . ($cnt?->state?->name ?? 'Bihar'));
     $franchiseLogo = $cnt?->centre_logo_url ?? asset('images/tech-era-logo.png');
     $techEraLogo = $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png');
-    $masterSeal = asset('images/tech-era-seal.png');
-    $masterSignature = asset('images/deepak-kumar-signature.png');
+    $masterSeal = asset('images/tech-era-seal.png') . '?v=' . @filemtime(public_path('images/tech-era-seal.png'));
+    $masterSignature = asset('images/deepak-kumar-signature.png') . '?v=' . @filemtime(public_path('images/deepak-kumar-signature.png'));
     $parentFoundation = 'TECH ERA COMPUTER (OPC) PVT. LTD.';
     $cinNumber = 'U85499BR2026OPC090202';
     $regOffice = $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105';
@@ -810,8 +810,6 @@
     max-height: 48px;
     max-width: 138px;
     object-fit: contain;
-    mix-blend-mode: multiply;
-    filter: contrast(1.25) brightness(1.08);
 }
 .cert-sign-rule {
     border-top: 1.5px solid #334155;

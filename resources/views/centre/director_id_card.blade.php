@@ -668,7 +668,7 @@
                 <div class="sig-block">
                     <div class="sig-script">
                         @if(file_exists(public_path('images/deepak-kumar-signature.png')))
-                            <img src="{{ asset('images/deepak-kumar-signature.png') }}" alt="H.O. Sign" class="sig-img">
+                            <img src="{{ asset('images/deepak-kumar-signature.png') . '?v=' . @filemtime(public_path('images/deepak-kumar-signature.png')) }}" alt="H.O. Sign" class="sig-img" style="filter: none; mix-blend-mode: normal;">
                         @else
                             Deepak Kumar
                         @endif
@@ -740,7 +740,7 @@
             <!-- H.O. Signature Area -->
             <div class="back-ho-sig">
                 <div class="sig-script" style="height: 24px; display: flex; align-items: center; justify-content: center;">
-                    <img src="{{ asset('images/deepak-kumar-signature.png') }}" alt="H.O. Signature" style="max-height: 24px; max-width: 90px; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.15);">
+                    <img src="{{ asset('images/deepak-kumar-signature.png') . '?v=' . @filemtime(public_path('images/deepak-kumar-signature.png')) }}" alt="H.O. Signature" style="max-height: 24px; max-width: 90px; object-fit: contain;">
                 </div>
                 <div class="sig-line" style="width: 90px;"></div>
                 <div class="sig-caption">Issuing Authority / Head Office</div>

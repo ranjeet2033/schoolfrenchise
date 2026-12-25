@@ -669,7 +669,7 @@
                         @if(!empty($centre->director_signature_url))
                             <img src="{{ $centre->director_signature_url }}" alt="Authorized Signatory" class="sig-img">
                         @else
-                            <img src="{{ asset('images/deepak-kumar-signature.png') }}" alt="Deepak Authorised Signature" style="max-height: 22px; max-width: 82px; object-fit: contain; display: block; margin: 0 auto -2px auto;">
+                            <img src="{{ asset('images/deepak-kumar-signature.png') . '?v=' . @filemtime(public_path('images/deepak-kumar-signature.png')) }}" alt="Deepak Authorised Signature" style="max-height: 22px; max-width: 82px; object-fit: contain; display: block; margin: 0 auto -2px auto;">
                         @endif
                     </div>
                     <div class="sig-line"></div>
@@ -739,7 +739,7 @@
             <!-- H.O. Signature Area -->
             <div class="back-ho-sig">
                 <div class="sig-script" style="height: 26px; display: flex; align-items: center; justify-content: center;">
-                    <img src="{{ asset('images/deepak-kumar-signature.png') }}" alt="H.O. Signature (Deepak)" style="max-height: 26px; max-width: 98px; object-fit: contain;">
+                    <img src="{{ asset('images/deepak-kumar-signature.png') . '?v=' . @filemtime(public_path('images/deepak-kumar-signature.png')) }}" alt="H.O. Signature (Deepak)" style="max-height: 26px; max-width: 98px; object-fit: contain;">
                 </div>
                 <div class="sig-line" style="width: 96px;"></div>
                 <div class="sig-caption">H.O. Signature</div>

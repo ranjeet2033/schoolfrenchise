@@ -6,9 +6,9 @@
     $franchiseAddr = $cnt?->address ?: trim(collect([$cnt?->city, $cnt?->district?->name, $cnt?->state?->name])->filter()->implode(', '));
     $franchiseLogo = $cnt?->centre_logo_url ?? ($instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png'));
     $techEraLogo = $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png');
-    $masterSeal = asset('images/tech-era-seal.png');
-    $masterSignature = asset('images/deepak-kumar-signature.png');
-    $examControllerSign = asset('images/exam-controller-signature.png');
+    $masterSeal = asset('images/tech-era-seal.png') . '?v=' . @filemtime(public_path('images/tech-era-seal.png'));
+    $masterSignature = asset('images/deepak-kumar-signature.png') . '?v=' . @filemtime(public_path('images/deepak-kumar-signature.png'));
+    $examControllerSign = asset('images/exam-controller-signature.png') . '?v=' . @filemtime(public_path('images/exam-controller-signature.png'));
     $subjectsCount = is_countable($subjects ?? ($exam?->course?->subjects ?? [])) ? count($subjects ?? ($exam?->course?->subjects ?? [])) : 0;
 
     $parentFoundation = 'TECH ERA COMPUTER (OPC) PVT. LTD.';

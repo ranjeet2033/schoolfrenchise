@@ -11,10 +11,11 @@
     <title>@yield('title', 'Student Portal - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))</title>
 
     <!-- Browser Favicon & Touch Icons -->
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
-    <link rel="icon" type="image/png" href="{{ $instituteSettings['favicon_url'] ?? asset('images/tech-era-logo.png') }}">
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
-    <link rel="apple-touch-icon" href="{{ $instituteSettings['favicon_url'] ?? asset('images/tech-era-logo.png') }}">
+    <link rel="icon" type="image/x-icon" href="{{ $instituteSettings['favicon_ico_url'] ?? asset('favicon.ico') }}">
+    <link rel="shortcut icon" href="{{ $instituteSettings['favicon_ico_url'] ?? asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ $instituteSettings['favicon_48_url'] ?? asset('images/favicon-48x48.png') }}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ $instituteSettings['favicon_96_url'] ?? ($instituteSettings['favicon_url'] ?? asset('images/favicon-96x96.png')) }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ $instituteSettings['apple_touch_icon_url'] ?? asset('apple-touch-icon.png') }}">
 
     <!-- Google Fonts & FontAwesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
