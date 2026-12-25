@@ -555,28 +555,67 @@
         .dce-mock-card:hover img {
             transform: scale(1.04);
         }
+
+        .centre-topbar {
+            background: linear-gradient(90deg, #061024 0%, #0f172a 55%, var(--centre-primary, #0369a1) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .centre-topbar-btn {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            border-radius: 6px !important;
+            padding: 0.32rem 0.75rem;
+            line-height: 1.3;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .centre-topbar-btn:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+        @media (max-width: 575.98px) {
+            .centre-topbar-btn {
+                font-size: 0.72rem;
+                padding: 0.28rem 0.58rem;
+                gap: 0.28rem;
+            }
+        }
     </style>
 </head>
 <body>
 
     <!-- Top Info Bar -->
-    <div class="bg-centre-primary text-white py-2 small">
+    <div class="centre-topbar text-white py-2 small">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div>
-                <span class="badge bg-centre-accent text-white me-2 font-monospace">{{ $centre->centre_code }}</span>
-                <span>Authorized Study Centre of <strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong></span>
-            </div>
-            <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center flex-wrap gap-2">
+                <span class="badge bg-centre-accent text-white font-monospace">{{ $centre->centre_code }}</span>
+                <span class="d-none d-sm-inline">Authorized Study Centre of <strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong></span>
                 @if(!empty($landingPage->custom_phone))
-                    <a href="tel:{{ $landingPage->custom_phone }}" class="text-white text-decoration-none">
-                        <i class="fa-solid fa-phone me-1 text-centre-accent"></i> {{ $landingPage->custom_phone }}
+                    <a href="tel:{{ $landingPage->custom_phone }}" class="text-white text-decoration-none ms-sm-2">
+                        <i class="fa-solid fa-phone me-1 text-warning"></i>{{ $landingPage->custom_phone }}
                     </a>
                 @endif
                 @if(!empty($landingPage->custom_email))
-                    <a href="mailto:{{ $landingPage->custom_email }}" class="text-white text-decoration-none d-none d-md-inline">
-                        <i class="fa-solid fa-envelope me-1 text-centre-accent"></i> {{ $landingPage->custom_email }}
+                    <a href="mailto:{{ $landingPage->custom_email }}" class="text-white text-decoration-none d-none d-lg-inline ms-2">
+                        <i class="fa-solid fa-envelope me-1 text-warning"></i>{{ $landingPage->custom_email }}
                     </a>
                 @endif
+            </div>
+            <div class="d-flex align-items-center gap-1 ms-auto flex-nowrap">
+                <a href="{{ route('student.login') }}" class="btn btn-sm btn-info text-white fw-bold shadow-sm centre-topbar-btn" title="Student Login">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span>Student Login</span>
+                </a>
+                <a href="{{ route('login') }}" class="btn btn-sm btn-warning text-dark fw-bold shadow-sm centre-topbar-btn" title="Franchise Login">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span>Franchise Login</span>
+                </a>
             </div>
         </div>
     </div>
