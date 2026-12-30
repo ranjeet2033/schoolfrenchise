@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Official Payment Receipt #' . $transaction->transaction_id . ' | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Official Payment Receipt #' . $transaction->transaction_id . ' | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
     <div class="dce-page-banner">
@@ -26,7 +26,7 @@
                             <div>
                                 <span class="badge bg-warning text-dark fw-bold px-3 py-1 mb-2">Transaction Confirmed</span>
                                 <h2 class="fw-bold mb-0 text-white">Payment Receipt</h2>
-                                <small class="text-white-50">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }} &bull; {{ $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105' }}</small>
+                                <small class="text-white-50">{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }} &bull; {{ $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105' }}</small>
                             </div>
                             <div class="text-end">
                                 <h1 class="display-6 fw-extrabold mb-0 text-white">₹{{ number_format($transaction->amount, 2) }}</h1>

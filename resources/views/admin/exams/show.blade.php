@@ -4,39 +4,41 @@
 
 @section('content')
 <div class="container-fluid p-0">
-    <!-- Header -->
-    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-        <div>
-            <div class="d-flex align-items-center gap-2">
-                <h4 class="fw-bold mb-0" style="color: #0f172a;">{{ $exam->exam_title }}</h4>
-                @if($exam->status === 'scheduled')
-                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1"><i class="fa-solid fa-clock me-1"></i> Scheduled</span>
-                @elseif($exam->status === 'ongoing')
-                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1"><i class="fa-solid fa-spinner me-1"></i> Ongoing</span>
-                @elseif($exam->status === 'evaluated')
-                    <span class="badge bg-info-subtle text-info border border-info-subtle px-2 py-1"><i class="fa-solid fa-check-to-slot me-1"></i> Evaluated</span>
-                @elseif($exam->status === 'published')
-                    <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="fa-solid fa-circle-check me-1"></i> Published</span>
-                @endif
+    <!-- Header Banner Card (BharatSkills ERP Style) -->
+    <div class="sb-panel-header mb-4">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-3">
+            <div class="min-w-0">
+                <nav aria-label="breadcrumb" class="mb-2">
+                    <ol class="breadcrumb sb-panel-breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-house me-1"></i>Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('admin.exams.index') }}">Examinations</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ $exam->exam_code }}</li>
+                    </ol>
+                </nav>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <h4 class="fw-bold mb-0 text-white">{{ $exam->exam_title }}</h4>
+                    @if($exam->status === 'scheduled')
+                        <span class="badge bg-info text-dark px-2.5 py-1"><i class="fa-solid fa-clock me-1"></i> Scheduled</span>
+                    @elseif($exam->status === 'ongoing')
+                        <span class="badge bg-warning text-dark px-2.5 py-1"><i class="fa-solid fa-spinner me-1"></i> Ongoing</span>
+                    @elseif($exam->status === 'evaluated')
+                        <span class="badge bg-light text-primary px-2.5 py-1"><i class="fa-solid fa-check-to-slot me-1"></i> Evaluated</span>
+                    @elseif($exam->status === 'published')
+                        <span class="badge bg-success text-white px-2.5 py-1"><i class="fa-solid fa-circle-check me-1"></i> Published</span>
+                    @endif
+                </div>
             </div>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 small">
-                    <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('admin.exams.index') }}">Examinations</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">{{ $exam->exam_code }}</li>
-                </ol>
-            </nav>
-        </div>
-        <div class="d-flex flex-wrap gap-2">
-            <a href="{{ route('admin.exams.results.create', ['exam_id' => $exam->id]) }}" class="btn btn-success">
-                <i class="fa-solid fa-marker me-1"></i> Enter Student Marks
-            </a>
-            <a href="{{ route('admin.exams.edit', $exam) }}" class="btn btn-outline-secondary">
-                <i class="fa-solid fa-pen me-1"></i> Edit Exam
-            </a>
-            <a href="{{ route('admin.exams.index') }}" class="btn btn-outline-dark">
-                <i class="fa-solid fa-arrow-left me-1"></i> All Exams
-            </a>
+            <div class="d-flex flex-wrap flex-lg-nowrap gap-2 flex-shrink-0">
+                <a href="{{ route('admin.exams.results.create', ['exam_id' => $exam->id]) }}" class="btn btn-warning text-dark fw-bold text-nowrap shadow-sm">
+                    <i class="fa-solid fa-marker me-1"></i> Enter Student Marks
+                </a>
+                <a href="{{ route('admin.exams.edit', $exam) }}" class="btn btn-light fw-semibold text-nowrap">
+                    <i class="fa-solid fa-pen me-1"></i> Edit Exam
+                </a>
+                <a href="{{ route('admin.exams.index') }}" class="btn btn-outline-light text-nowrap">
+                    <i class="fa-solid fa-arrow-left me-1"></i> All Exams
+                </a>
+            </div>
         </div>
     </div>
 

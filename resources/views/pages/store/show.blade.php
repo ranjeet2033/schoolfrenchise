@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $product->title . ' | Digital Store | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', $product->title . ' | Digital Store | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 @section('meta_description', Str::limit(strip_tags($product->short_description ?? $product->description), 160))
 
 @section('content')
@@ -406,9 +406,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 key: data.key_id,
                 amount: data.amount_paise,
                 currency: data.currency,
-                name: "{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}",
+                name: "{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}",
                 description: data.product_title,
-                image: "{{ asset('images/tech-era-logo.png') }}",
+                image: "{{ asset('images/skill-bharat-logo.png') }}",
                 order_id: data.razorpay_order_id,
                 handler: function (response) {
                     handlePaymentSuccess({

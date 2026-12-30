@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'My Purchases & PDF Downloads | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'My Purchases & PDF Downloads | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <section class="py-5 bg-light">
@@ -58,9 +58,14 @@
                                         </div>
                                         <div class="d-flex flex-column align-items-sm-end gap-1">
                                             @if($prod->type === 'pdf')
-                                                <a href="{{ route('store.download.pdf', $acc->access_token) }}" class="btn btn-sm btn-success rounded-pill px-3 fw-bold shadow-sm">
-                                                    <i class="fa-solid fa-download me-1"></i> Download PDF
-                                                </a>
+                                                <div class="d-flex flex-wrap gap-1 justify-content-sm-end">
+                                                    <a href="{{ route('store.read.pdf', $acc->access_token) }}" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold shadow-sm">
+                                                        <i class="fa-solid fa-book-open-reader me-1"></i> Read Online
+                                                    </a>
+                                                    <a href="{{ route('store.download.pdf', $acc->access_token) }}" class="btn btn-sm btn-success rounded-pill px-3 fw-bold shadow-sm">
+                                                        <i class="fa-solid fa-download me-1"></i> Download
+                                                    </a>
+                                                </div>
                                                 @if($prod->pdf_drive_link)
                                                     <a href="{{ $prod->pdf_drive_link }}" target="_blank" class="btn btn-xs btn-outline-warning rounded-pill px-2 py-0.5 fw-bold text-dark mt-1" style="background: #fef3c7; border-color: #f59e0b; font-size: 0.72rem;">
                                                         <i class="fa-brands fa-google-drive text-warning me-1"></i> Drive PDF

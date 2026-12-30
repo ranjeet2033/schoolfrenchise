@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('title', $post->title . ' | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', $post->title . ' | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 @section('meta_description', Str::limit(strip_tags($post->summary ?: $post->content), 160))
 @section('meta_image', $post->featured_image_url)
-@section('meta_keywords', implode(', ', array_filter([$post->title, $post->category, 'TECH ERA COMPUTER', 'Computer Education', 'Bihar', 'Sasbahana Sheikhpura'])))
+@section('meta_keywords', implode(', ', array_filter([$post->title, $post->category, 'SKILL BHARAT COMPUTER INSTITUTE', 'Computer Education', 'Bihar', 'Sasbahana Sheikhpura'])))
 
 @push('styles')
 <style>
@@ -64,14 +64,14 @@
   "image": "{{ $post->featured_image_url }}",
   "author": {
     "@type": "Organization",
-    "name": "{{ addslashes($post->author_name ?: 'TECH ERA COMPUTER') }}"
+    "name": "{{ addslashes($post->author_name ?: 'SKILL BHARAT COMPUTER INSTITUTE') }}"
   },
   "publisher": {
     "@type": "Organization",
-    "name": "{{ addslashes($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') }}",
+    "name": "{{ addslashes($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') }}",
     "logo": {
       "@type": "ImageObject",
-      "url": "{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}"
+      "url": "{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}"
     }
   },
   "datePublished": "{{ ($post->published_at ?? $post->created_at)->toIso8601String() }}",
@@ -156,7 +156,7 @@
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-primary text-white text-center">
                     <div class="mb-2 fs-2 text-warning"><i class="fa-solid fa-building-columns"></i></div>
                     <h5 class="fw-bold mb-2">Want to Start a Franchise?</h5>
-                    <p class="small text-white-50 mb-3">Partner with {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }} to establish an authorized computer academy in your town with complete government certifications and ERP software.</p>
+                    <p class="small text-white-50 mb-3">Partner with {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }} to establish an authorized computer academy in your town with complete government certifications and ERP software.</p>
                     <a href="{{ route('franchise.apply') }}" class="btn btn-warning fw-bold text-dark rounded-pill px-4 shadow-sm">
                         Apply for Franchise
                     </a>

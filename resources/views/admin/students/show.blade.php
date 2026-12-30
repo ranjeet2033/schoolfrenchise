@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Student Profile - ' . $student->full_name . ' - TECH ERA COMPUTER ERP')
+@section('title', 'Student Profile - ' . $student->full_name . ' - SKILL BHARAT COMPUTER INSTITUTE ERP')
 
 @section('content')
 <!-- Header & Navigation -->

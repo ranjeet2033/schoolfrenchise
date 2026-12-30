@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Online Fee Payment | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Online Fee Payment | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
     <div class="dce-page-banner">
@@ -225,9 +225,9 @@
                         key: orderData.key_id,
                         amount: orderData.amount_paise,
                         currency: orderData.currency || 'INR',
-                        name: "{{ addslashes($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') }}",
+                        name: "{{ addslashes($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') }}",
                         description: purpose,
-                        image: "{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}",
+                        image: "{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}",
                         order_id: orderData.order_id,
                         prefill: {
                             name: name,

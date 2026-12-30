@@ -48,7 +48,7 @@
     $courseName = $result->course->course_name ?? ($result->exam?->course?->course_name ?? 'Course');
     $grade = $result->grade ?? 'A';
     $percentage = number_format($result->percentage ?? 0, 1) . '%';
-    $instituteName = $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER';
+    $instituteName = $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE';
     $verifyUrl = $result->marksheet?->verification_url ?? route('verify.marksheet.token', ['token' => $result->marksheet?->verification_token ?? $result->id]);
     $studentMobile = preg_replace('/[^0-9]/', '', $result->student->mobile ?? '');
     if (strlen($studentMobile) === 10) { $studentMobile = '91' . $studentMobile; }

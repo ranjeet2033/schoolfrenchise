@@ -1,6 +1,6 @@
 @extends('layouts.student')
 
-@section('title', 'Examination Results - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Examination Results - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="mb-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">

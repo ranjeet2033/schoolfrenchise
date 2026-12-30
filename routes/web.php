@@ -64,7 +64,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes - TECH ERA COMPUTER
+| Web Routes - SKILL BHARAT COMPUTER INSTITUTE
 |--------------------------------------------------------------------------
 | Public website, courses, verification engine, franchise portal,
 | payments, and multi-guard authentication.
@@ -154,6 +154,8 @@ Route::post('/store/checkout/initiate', [DigitalStoreController::class, 'initiat
 Route::post('/store/checkout/verify', [DigitalStoreController::class, 'verifyPayment'])->name('store.checkout.verify');
 Route::get('/store/order/confirmation/{orderNumber}', [DigitalStoreController::class, 'confirmation'])->name('store.order.confirmation');
 Route::get('/store/download/pdf/{accessToken}', [DigitalStoreController::class, 'downloadPdf'])->name('store.download.pdf');
+Route::get('/store/read/pdf/{accessToken}', [DigitalStoreController::class, 'readPdf'])->name('store.read.pdf');
+Route::get('/store/stream/pdf/{accessToken}', [DigitalStoreController::class, 'streamPdf'])->name('store.stream.pdf');
 Route::get('/store/watch/video/{accessToken}', [DigitalStoreController::class, 'watchVideo'])->name('store.video.watch');
 
 // 6.2 Public Mock Tests (Zero login required - open to all visitors & students, exactly like PDF store)
@@ -588,6 +590,8 @@ Route::middleware(['role:super_admin,student'])->prefix('student')->name('studen
     // Academics: Materials, Exams, Results, Certificates
     Route::get('/study-materials', [StudentAcademicController::class, 'studyMaterials'])->name('study-materials');
     Route::get('/study-materials/{id}/download', [StudentAcademicController::class, 'downloadMaterial'])->name('study-materials.download');
+    Route::get('/study-materials/{id}/read', [StudentAcademicController::class, 'readMaterial'])->name('study-materials.read');
+    Route::get('/study-materials/{id}/stream', [StudentAcademicController::class, 'streamMaterial'])->name('study-materials.stream');
     Route::get('/exams', [StudentAcademicController::class, 'exams'])->name('exams');
     Route::get('/exams/{exam_id}/admit-card', [StudentAcademicController::class, 'admitCard'])->name('admit-card');
     Route::get('/results', [StudentAcademicController::class, 'results'])->name('results');

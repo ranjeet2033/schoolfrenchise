@@ -1,6 +1,6 @@
 @extends('layouts.centre')
 
-@section('title', 'Centre Profile & Settings - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Centre Profile & Settings - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="mb-3 mb-md-4 d-flex justify-content-between align-items-center flex-wrap gap-2">

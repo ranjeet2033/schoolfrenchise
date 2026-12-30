@@ -44,13 +44,13 @@
                 <div class="text-center border-bottom pb-3 mb-4">
                     <div class="d-flex justify-content-center align-items-center gap-2 mb-1">
                         @if(!empty($instituteSettings['logo_url']))
-                            <img src="{{ $instituteSettings['logo_url'] }}" alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" style="height: 40px; object-fit: contain;">
+                            <img src="{{ $instituteSettings['logo_url'] }}" alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" style="height: 40px; object-fit: contain;">
                         @else
                             <i class="fa-solid fa-graduation-cap fs-2 text-primary"></i>
                         @endif
-                        <h4 class="fw-bold mb-0 text-dark font-monospace text-uppercase" style="letter-spacing: 1px;">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</h4>
+                        <h4 class="fw-bold mb-0 text-dark font-monospace text-uppercase" style="letter-spacing: 1px;">{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</h4>
                     </div>
-                    <div class="text-muted small">{{ $instituteSettings['site_tagline'] ?? 'Building Digital Skills for the Future' }}</div>
+                    <div class="text-muted small">{{ $instituteSettings['site_tagline'] ?? 'Learn • Practice • Grow' }}</div>
                     <div class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 mt-2 text-uppercase fw-bold">
                         Official Statement of Marks
                     </div>

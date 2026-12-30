@@ -1,22 +1,22 @@
 {{-- SHARED ORNATE GOLD & NAVY ADMIT CARD / HALL TICKET TEMPLATE (A4 PORTRAIT) --}}
 @php
     $cnt = $centre ?? $student?->centre;
-    $instName = strtoupper($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER');
+    $instName = strtoupper($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE');
     $franchiseName = $cnt?->centre_name ?? $instName;
     $franchiseAddr = $cnt?->address ?: trim(collect([$cnt?->city, $cnt?->district?->name, $cnt?->state?->name])->filter()->implode(', '));
-    $franchiseLogo = $cnt?->centre_logo_url ?? ($instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png'));
-    $techEraLogo = $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png');
-    $masterSeal = asset('images/tech-era-seal.png') . '?v=' . @filemtime(public_path('images/tech-era-seal.png'));
+    $franchiseLogo = $cnt?->centre_logo_url ?? ($instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png'));
+    $techEraLogo = $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png');
+    $masterSeal = asset('images/skill-bharat-seal.png') . '?v=' . @filemtime(public_path('images/skill-bharat-seal.png'));
     $masterSignature = asset('images/deepak-kumar-signature.png') . '?v=' . @filemtime(public_path('images/deepak-kumar-signature.png'));
     $examControllerSign = asset('images/exam-controller-signature.png') . '?v=' . @filemtime(public_path('images/exam-controller-signature.png'));
     $subjectsCount = is_countable($subjects ?? ($exam?->course?->subjects ?? [])) ? count($subjects ?? ($exam?->course?->subjects ?? [])) : 0;
 
-    $parentFoundation = 'TECH ERA COMPUTER (OPC) PVT. LTD.';
+    $parentFoundation = 'SKILL BHARAT COMPUTER INSTITUTE';
     $cinNumber = 'U85499BR2026OPC090202';
     $regOffice = $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105';
     $helplinePhone = $instituteSettings['contact_phone'] ?? '9162384660';
-    $officialEmail = $instituteSettings['official_email'] ?? 'info@techeracomputer.in';
-    $websiteUrl = $instituteSettings['website'] ?? 'www.techeracomputer.in';
+    $officialEmail = $instituteSettings['official_email'] ?? 'info@skillbharatcomputer.com';
+    $websiteUrl = $instituteSettings['website'] ?? 'www.skillbharatcomputer.com';
 
     $admitNo = $admitCard?->admit_card_no ?? ('AC-' . str_pad($exam->id ?? 0, 4, '0', STR_PAD_LEFT) . '-' . str_pad($student->id ?? 0, 4, '0', STR_PAD_LEFT));
     $qrUrl = $student?->verification_url ?? route('verify.certificate');
@@ -51,7 +51,7 @@
                         <img src="{{ $franchiseLogo }}"
                              alt="{{ $franchiseName }}"
                              class="adm-card-logo"
-                             onerror="this.onerror=null;this.src='{{ asset('images/tech-era-logo.png') }}';">
+                             onerror="this.onerror=null;this.src='{{ asset('images/skill-bharat-logo.png') }}';">
                     </div>
 
                     <div class="adm-card-brand">

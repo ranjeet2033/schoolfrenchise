@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Online Student Admission Application | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Online Student Admission Application | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="dce-page-banner">
@@ -210,7 +210,7 @@
                         <div class="form-check mb-4">
                             <input class="form-check-input" type="checkbox" id="declarationCheck" required>
                             <label class="form-check-label small text-muted" for="declarationCheck">
-                                I hereby declare that the particulars provided in this admission form are true, complete and authentic. I agree to abide by all academic standards, fee schedules and disciplinary regulations of {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}.
+                                I hereby declare that the particulars provided in this admission form are true, complete and authentic. I agree to abide by all academic standards, fee schedules and disciplinary regulations of {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}.
                             </label>
                         </div>
 

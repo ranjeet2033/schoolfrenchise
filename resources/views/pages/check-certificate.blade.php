@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Online Document Verification | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
-@section('meta_description', 'Verify official Certificate and Marksheet issued by TECH ERA COMPUTER and its authorized franchise centres. Authentic real-time database verification.')
+@section('title', 'Online Document Verification | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
+@section('meta_description', 'Verify official Certificate and Marksheet issued by SKILL BHARAT COMPUTER INSTITUTE and its authorized franchise centres. Authentic real-time database verification.')
 
 @section('content')
     <div class="dce-page-banner">
@@ -53,7 +53,7 @@
 
                         <div class="mt-3 text-center">
                             <span class="badge bg-dark px-3 py-2 text-uppercase font-monospace" style="font-size: 0.72rem;">
-                                Authorized by: TECH ERA COMPUTER
+                                Authorized by: SKILL BHARAT COMPUTER INSTITUTE
                             </span>
                         </div>
                     </div>
@@ -86,7 +86,7 @@
                                         <div>
                                             <span class="badge {{ $statusBadgeClass }} px-3 py-1 mb-1 font-monospace">STATUS: {{ $statusText }}</span>
                                             <h4 class="fw-extrabold mb-0 text-white">OFFICIALLY VERIFIED CERTIFICATE RECORD</h4>
-                                            <small class="text-white-50">Central Directorate of {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</small>
+                                            <small class="text-white-50">Central Directorate of {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</small>
                                         </div>
                                     </div>
                                     <div class="text-end">
@@ -102,9 +102,9 @@
                                     <div class="alert alert-info py-2 px-3 mb-4 rounded-3 d-flex align-items-center justify-content-between flex-wrap gap-2 small">
                                         <div>
                                             <i class="fa-solid fa-shield-check text-success me-1 fs-6"></i>
-                                            <strong>Central Verification:</strong> This document was officially granted by <strong>{{ $centre->centre_name ?? 'Authorized Centre' }}</strong> and verified by <strong>TECH ERA COMPUTER</strong>.
+                                            <strong>Central Verification:</strong> This document was officially granted by <strong>{{ $centre->centre_name ?? 'Authorized Centre' }}</strong> and verified by <strong>SKILL BHARAT COMPUTER INSTITUTE</strong>.
                                         </div>
-                                        <span class="badge bg-dark font-monospace">AUTHORIZED BY: TECH ERA COMPUTER</span>
+                                        <span class="badge bg-dark font-monospace">AUTHORIZED BY: SKILL BHARAT COMPUTER INSTITUTE</span>
                                     </div>
 
                                     <!-- Candidate Info & Passport Photo -->
@@ -157,7 +157,7 @@
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <span class="text-muted d-block">Issuing Study Centre:</span>
-                                                    <strong class="text-dark">{{ $centre->centre_name ?? 'Tech Era Authorized Centre' }} ({{ $centre->centre_code ?? 'MAIN' }})</strong>
+                                                    <strong class="text-dark">{{ $centre->centre_name ?? 'Skill Bharat Authorized Centre' }} ({{ $centre->centre_code ?? 'MAIN' }})</strong>
                                                 </div>
                                                 <div class="col-12">
                                                     <span class="text-muted d-block">Franchise Centre Location:</span>
@@ -234,7 +234,7 @@
                                             <code class="text-break">{{ $mainDoc->verification_token ?? ($mainDoc->security_hash ?? hash('sha256', $mainDoc->id)) }}</code>
                                         </div>
                                         <div>
-                                            <span class="badge bg-dark text-white px-3 py-2 font-monospace">AUTHORIZED BY: TECH ERA COMPUTER</span>
+                                            <span class="badge bg-dark text-white px-3 py-2 font-monospace">AUTHORIZED BY: SKILL BHARAT COMPUTER INSTITUTE</span>
                                         </div>
                                     </div>
                                 </div>
@@ -249,7 +249,7 @@
                                 </p>
                                 <div class="alert alert-warning d-inline-block small mb-0">
                                     <i class="fa-solid fa-triangle-exclamation me-1"></i>
-                                    <strong>Anti-Fraud Warning:</strong> If you were provided a certificate or marksheet with this number, it may be invalid or counterfeit. Please report it to <a href="mailto:info@techeracomputer.in" class="fw-bold text-dark">info@techeracomputer.in</a>.
+                                    <strong>Anti-Fraud Warning:</strong> If you were provided a certificate or marksheet with this number, it may be invalid or counterfeit. Please report it to <a href="mailto:info@skillbharatcomputer.com" class="fw-bold text-dark">info@skillbharatcomputer.com</a>.
                                 </div>
                             </div>
                         @endif

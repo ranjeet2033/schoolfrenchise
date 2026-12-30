@@ -1,6 +1,6 @@
 @extends('layouts.student')
 
-@section('title', 'Change Password - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Change Password - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="mb-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">

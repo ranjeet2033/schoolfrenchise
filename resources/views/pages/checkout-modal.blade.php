@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Complete Payment - Order #' . $order['order_id'] . ' - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Complete Payment - Order #' . $order['order_id'] . ' - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="dce-page-banner">
@@ -23,7 +23,7 @@
                 <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-white">
                     <div class="p-4 text-white text-center" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
                         <div class="mb-2"><i class="fa-solid fa-lock fs-1 text-white"></i></div>
-                        <h4 class="fw-bold mb-1">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }} Payment Gateway</h4>
+                        <h4 class="fw-bold mb-1">{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }} Payment Gateway</h4>
                         <div class="font-monospace small text-white-50">ORDER ID: {{ $order['order_id'] }}</div>
                     </div>
 
@@ -93,9 +93,9 @@
                                         key: "{{ $order['key_id'] }}",
                                         amount: {{ $order['amount_paise'] }},
                                         currency: "{{ $order['currency'] ?? 'INR' }}",
-                                        name: "{{ addslashes($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') }}",
+                                        name: "{{ addslashes($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') }}",
                                         description: "{{ addslashes($transaction->purpose) }}",
-                                        image: "{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}",
+                                        image: "{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}",
                                         order_id: "{{ $order['order_id'] }}",
                                         prefill: {
                                             name: "{{ addslashes($transaction->payer_name) }}",

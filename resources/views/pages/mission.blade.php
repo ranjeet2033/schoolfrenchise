@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Mission & Vision | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Mission & Vision | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
     <div class="dce-page-banner">
@@ -64,7 +64,7 @@
                     <h4 class="fw-bold mb-0">Our Academic Quality & Integrity Commitment</h4>
                 </div>
                 <p class="text-muted mb-0">
-                    <strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong> is committed to rigorous educational standards, practical assessment criteria, and regular syllabus updates aligned with current industry standards. Every student receives personalized faculty attention, detailed lab manuals, and authentic digital credentials verifiable anytime via our institutional portal.
+                    <strong>{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</strong> is committed to rigorous educational standards, practical assessment criteria, and regular syllabus updates aligned with current industry standards. Every student receives personalized faculty attention, detailed lab manuals, and authentic digital credentials verifiable anytime via our institutional portal.
                 </p>
             </div>
         </div>

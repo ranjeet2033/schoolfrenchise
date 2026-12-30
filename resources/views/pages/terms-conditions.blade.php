@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Terms and Conditions | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Terms and Conditions | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
     <div class="dce-page-banner">
@@ -25,7 +25,7 @@
 
                     <h5 class="fw-bold text-dark mt-4">1. Enrolment & Admissions</h5>
                     <p class="text-secondary">
-                        Admissions to various diploma, certificate, and vocational computer courses at <strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong> are subject to fulfilling academic prerequisites and timely submission of valid identity and educational documents.
+                        Admissions to various diploma, certificate, and vocational computer courses at <strong>{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</strong> are subject to fulfilling academic prerequisites and timely submission of valid identity and educational documents.
                     </p>
 
                     <h5 class="fw-bold text-dark mt-4">2. Lab Conduct & Attendance</h5>
@@ -40,7 +40,7 @@
 
                     <h5 class="fw-bold text-dark mt-4">4. Intellectual Property</h5>
                     <p class="text-secondary">
-                        All logos, training materials, syllabi, software assets, and course documentation of <strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong> remain the exclusive intellectual property of the institute.
+                        All logos, training materials, syllabi, software assets, and course documentation of <strong>{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</strong> remain the exclusive intellectual property of the institute.
                     </p>
 
                     <h5 class="fw-bold text-dark mt-4">5. Jurisdiction</h5>

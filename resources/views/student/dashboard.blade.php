@@ -1,6 +1,6 @@
 @extends('layouts.student')
 
-@section('title', 'Student Dashboard - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Student Dashboard - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="student-dashboard">
@@ -305,7 +305,7 @@
                     @else
                         <div class="text-center py-4 text-muted">
                             <i class="fa-solid fa-school fa-2x mb-2 text-secondary"></i>
-                            <p class="mb-0">Head Office / Central Campus, {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</p>
+                            <p class="mb-0">Head Office / Central Campus, {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</p>
                         </div>
                     @endif
                 </div>

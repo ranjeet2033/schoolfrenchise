@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Issue Certificate & Marksheet - TECH ERA COMPUTER')
+@section('title', 'Issue Certificate & Marksheet - SKILL BHARAT COMPUTER INSTITUTE')
 
 @section('content')
 <div class="container-fluid px-4">

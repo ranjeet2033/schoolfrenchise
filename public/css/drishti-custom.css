@@ -1,30 +1,30 @@
-/* TECH ERA COMPUTER - Institute Brand Design System */
+/* SKILL BHARAT COMPUTER INSTITUTE - BharatSkills-Inspired Design System */
 :root {
-    --tec-blue: #0284c7;
-    --tec-blue-light: #38bdf8;
-    --tec-navy: #0f172a;
-    --tec-navy-deep: #0a192f;
-    --tec-orange: #ea580c;
-    --tec-orange-bright: #ff6b00;
-    --tec-purple: #6366f1;
+    --tec-blue: var(--brand-secondary, #0047ab);
+    --tec-blue-light: #2563eb;
+    --tec-navy: var(--brand-primary, #001f6b);
+    --tec-navy-deep: #001448;
+    --tec-orange: var(--brand-accent, #d98a00);
+    --tec-orange-bright: #f5a623;
+    --tec-purple: #1e40af;
 
-    --dce-primary: #0284c7;          /* Electric Blue */
-    --dce-primary-dark: #0f172a;     /* Dark Navy */
-    --dce-primary-deep: #0a192f;     /* Deep Navy */
-    --dce-violet: #6366f1;           /* Student Portal Purple Accent */
-    --dce-teal: #0284c7;
-    --dce-turquoise: #38bdf8;
-    --dce-accent: #ea580c;           /* Vibrant Orange */
-    --dce-accent-hover: #c2410c;
-    --dce-success: #10b981;
+    --dce-primary: var(--brand-secondary, #0047ab);       /* BharatSkills Royal Blue */
+    --dce-primary-dark: var(--brand-primary, #001f6b);    /* Authoritative Navy */
+    --dce-primary-deep: #001448;                          /* Deep Institutional Navy */
+    --dce-violet: #1e40af;
+    --dce-teal: var(--brand-secondary, #0047ab);
+    --dce-turquoise: var(--brand-accent, #d98a00);        /* Gold Highlight */
+    --dce-accent: var(--brand-accent, #d98a00);           /* Indian Gold / Amber */
+    --dce-accent-hover: #b87300;
+    --dce-success: #0d9488;
     --dce-whatsapp: #25D366;
-    --dce-text-dark: #0f172a;
-    --dce-text-muted: #64748b;
-    --dce-bg-light: #f8fafc;
-    --dce-border: #e2e8f0;
-    --dce-card-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-    --dce-card-hover: 0 20px 30px -10px rgba(2, 132, 199, 0.16), 0 10px 15px -5px rgba(234, 88, 12, 0.08);
-    --dce-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --dce-text-dark: #0b1736;
+    --dce-text-muted: #475569;
+    --dce-bg-light: #f4f7fb;
+    --dce-border: #dbe3ef;
+    --dce-card-shadow: 0 8px 24px -6px rgba(0, 31, 107, 0.09), 0 3px 8px -3px rgba(0, 31, 107, 0.05);
+    --dce-card-hover: 0 18px 34px -10px rgba(0, 31, 107, 0.16), 0 6px 14px -4px rgba(217, 138, 0, 0.12);
+    --dce-transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 body {
@@ -251,22 +251,22 @@ section .card.shadow-lg {
     border-bottom: 1px solid #e2e8f0;
 }
 
-/* Topbar */
+/* Topbar (BharatSkills Institutional Navy + Gold Hairline) */
 .dce-topbar {
-    background: linear-gradient(90deg, #061024 0%, #0f172a 55%, #0369a1 100%);
-    color: #e0f2fe;
-    font-size: 0.85rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(90deg, #001240 0%, var(--dce-primary-dark) 52%, var(--dce-primary) 100%);
+    color: #e6eefc;
+    font-size: 0.84rem;
+    border-bottom: 2px solid var(--dce-accent);
 }
 
 .dce-topbar a {
-    color: #e0f2fe;
+    color: #e6eefc;
     text-decoration: none;
     transition: var(--dce-transition);
 }
 
 .dce-topbar a:hover {
-    color: #ffedd5;
+    color: #ffd166;
 }
 
 .dce-topbar-btn {
@@ -296,11 +296,11 @@ section .card.shadow-lg {
 
 /* Header & Navbar */
 .dce-navbar {
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(226, 232, 240, 0.9);
-    box-shadow: 0 8px 28px -6px rgba(15, 23, 42, 0.07);
+    border-bottom: 1px solid rgba(0, 31, 107, 0.1);
+    box-shadow: 0 6px 24px -6px rgba(0, 31, 107, 0.1);
     transition: var(--dce-transition);
 }
 
@@ -328,8 +328,8 @@ section .card.shadow-lg {
     font-weight: 800;
     font-size: 1.35rem;
     line-height: 1.2;
-    letter-spacing: -0.5px;
-    background: linear-gradient(90deg, #0f172a 0%, #0284c7 100%);
+    letter-spacing: -0.4px;
+    background: linear-gradient(90deg, var(--dce-primary-dark) 0%, var(--dce-primary) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -424,14 +424,15 @@ section .card.shadow-lg {
 /* Promotional Graphic Banners Section */
 .dce-promo-banner-section {
     position: relative;
-    background-color: #070e23;
+    background-color: #001448;
     overflow: hidden;
-    border-bottom: 2px solid rgba(2, 132, 199, 0.2);
+    border-bottom: 3px solid var(--dce-accent);
+    box-shadow: 0 10px 28px -12px rgba(0, 20, 72, 0.45);
 }
 
 /* Graphic Banners on Hero Slider */
 .dce-graphic-banner-item {
-    background: #070e23;
+    background: #001448;
     overflow: hidden;
     text-align: center;
 }
@@ -1592,44 +1593,54 @@ section .card.shadow-lg {
     transform: translateY(-4px);
 }
 
-/* Page Banner */
+/* Page Banner - Tall Cinematic Hero Banner (All Inner Public Pages) */
 .dce-page-banner {
-    background-color: #0b1329;
+    background-color: #00164a;
     background-image:
-        radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px),
-        radial-gradient(110% 120% at 85% 0%, rgba(2, 132, 199, 0.32) 0%, transparent 55%),
-        radial-gradient(90% 110% at 15% 100%, rgba(234, 88, 12, 0.16) 0%, transparent 55%),
-        linear-gradient(135deg, #0b1329 0%, #0f172a 55%, #162447 100%);
-    background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%;
+        linear-gradient(106deg, #00113d 0%, var(--brand-primary, #001f6b) 42%, rgba(0, 31, 107, 0.88) 51%, rgba(0, 22, 74, 0.25) 66%, rgba(0, 14, 48, 0.12) 100%),
+        var(--brand-inner-banner, url('../images/banners/banner3.jpg'));
+    background-repeat: no-repeat, no-repeat;
+    background-size: 100% 100%, auto 100%;
+    background-position: center center, right center;
     color: #ffffff;
-    padding: 2.85rem 0;
+    min-height: 290px;
+    display: flex;
+    align-items: center;
+    padding: 4.25rem 0 !important;
     position: relative;
     overflow: hidden;
-    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 5px solid var(--dce-accent, #d98a00);
+    box-shadow: 0 14px 36px -14px rgba(0, 18, 64, 0.6);
 }
 
+/* Sharp Diagonal Double Gold Slash echoing Homepage Banners */
 .dce-page-banner::before {
     content: '';
     position: absolute;
-    width: 320px;
-    height: 320px;
-    top: -100px;
-    right: -40px;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 70%);
+    top: -18%;
+    bottom: -18%;
+    left: 50%;
+    width: 14px;
+    background: linear-gradient(180deg, #f5a623 0%, #ffd166 50%, #d98a00 100%);
+    transform: skewX(-16deg);
     pointer-events: none;
-    border-radius: 50%;
+    box-shadow:
+        18px 0 0 rgba(245, 166, 35, 0.28),
+        0 0 28px rgba(245, 166, 35, 0.5);
+    z-index: 1;
 }
 
+/* Subtle right-side & bottom vignette so photo looks crisp and cinematic */
 .dce-page-banner::after {
     content: '';
     position: absolute;
-    width: 260px;
-    height: 260px;
-    bottom: -80px;
-    left: -40px;
-    background: radial-gradient(circle, rgba(249, 115, 22, 0.12) 0%, transparent 70%);
+    inset: 0;
+    background:
+        radial-gradient(circle at 88% 18%, rgba(245, 166, 35, 0.14) 0%, transparent 40%),
+        linear-gradient(180deg, rgba(0, 16, 56, 0.25) 0%, transparent 40%, rgba(0, 12, 42, 0.45) 100%);
     pointer-events: none;
-    border-radius: 50%;
+    z-index: 1;
 }
 
 .dce-page-banner .container {
@@ -1637,34 +1648,122 @@ section .card.shadow-lg {
     z-index: 2;
 }
 
-.dce-page-banner h1 {
-    font-size: 2.25rem;
+/* Automatic Institutional Eyebrow Badge on Every Inner Page Banner */
+.dce-page-banner .container::before {
+    content: var(--brand-badge-text, '★  SKILL BHARAT COMPUTER INSTITUTE');
+    display: inline-block;
+    font-size: 0.72rem;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.5rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #0b1736;
+    background: linear-gradient(90deg, #f5a623 0%, #ffd166 100%);
+    padding: 0.28rem 0.85rem;
+    border-radius: 50px;
+    margin-bottom: 0.85rem;
+    box-shadow: 0 4px 12px rgba(217, 138, 0, 0.35);
+}
+
+.dce-page-banner h1 {
+    font-size: 2.65rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.75rem;
     color: #ffffff;
+    line-height: 1.16;
+    max-width: 600px;
+    text-shadow: 0 3px 18px rgba(0, 12, 48, 0.65);
+}
+
+.dce-page-banner .text-center h1 {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.dce-page-banner p,
+.dce-page-banner .lead {
+    color: #e6eefc;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    max-width: 560px;
+    margin-bottom: 0.85rem;
+}
+
+.dce-page-banner .text-center p,
+.dce-page-banner .text-center .lead {
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .dce-breadcrumb {
     margin-bottom: 0;
-    background: transparent;
-    padding: 0;
+    background: rgba(0, 14, 48, 0.62);
+    border: 1px solid rgba(255, 209, 102, 0.52);
+    border-radius: 50px;
+    padding: 0.36rem 1.05rem;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px;
+    backdrop-filter: blur(6px);
 }
 
-.dce-breadcrumb .breadcrumb-item, .dce-breadcrumb .breadcrumb-item a {
-    color: #94a3b8;
-    font-size: 0.88rem;
+.dce-breadcrumb .breadcrumb-item,
+.dce-breadcrumb .breadcrumb-item a {
+    color: #f8fafc;
+    font-size: 0.84rem;
+    font-weight: 600;
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 .dce-breadcrumb .breadcrumb-item a:hover {
-    color: #38bdf8;
+    color: #ffd166;
+}
+
+.dce-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    color: #f5a623;
 }
 
 .dce-breadcrumb .breadcrumb-item.active {
-    color: #38bdf8;
-    font-weight: 600;
+    color: #ffd166;
+    font-weight: 700;
+}
+
+@media (max-width: 991.98px) {
+    .dce-page-banner::before {
+        display: none;
+    }
+    .dce-page-banner {
+        background-image:
+            linear-gradient(125deg, #00113d 0%, rgba(0, 31, 107, 0.9) 58%, rgba(0, 71, 171, 0.72) 100%),
+            var(--brand-inner-banner, url('../images/banners/banner3.jpg'));
+        background-size: cover, cover;
+        background-position: center, center;
+        min-height: 210px;
+        padding: 3rem 0 !important;
+    }
+    .dce-page-banner h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .dce-page-banner {
+        min-height: 175px;
+        padding: 2.3rem 0 !important;
+    }
+    .dce-page-banner .container::before {
+        font-size: 0.65rem;
+        padding: 0.22rem 0.65rem;
+        margin-bottom: 0.65rem;
+    }
+    .dce-page-banner h1 {
+        font-size: 1.55rem;
+    }
+    .dce-breadcrumb {
+        padding: 0.26rem 0.78rem;
+    }
 }
 
 /* Forms Styling */
@@ -1756,11 +1855,11 @@ section .card.shadow-lg {
     color: var(--dce-primary);
 }
 
-/* Footer */
+/* Footer - BharatSkills Institutional Navy & Gold */
 .dce-footer {
-    background: linear-gradient(180deg, #0b1329 0%, #050a18 100%);
-    border-top: 3px solid #0284c7;
-    color: #94a3b8;
+    background: linear-gradient(180deg, #001852 0%, #000e33 100%);
+    border-top: 4px solid var(--dce-accent);
+    color: #cbd5e1;
     padding: 4rem 0 2rem;
     font-size: 0.9rem;
     position: relative;
@@ -1768,7 +1867,7 @@ section .card.shadow-lg {
 
 .dce-footer h5 {
     color: #ffffff;
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     font-weight: 700;
     margin-bottom: 1.5rem;
     position: relative;
@@ -1779,9 +1878,9 @@ section .card.shadow-lg {
     position: absolute;
     bottom: -8px;
     left: 0;
-    width: 40px;
+    width: 44px;
     height: 3px;
-    background: var(--dce-turquoise);
+    background: var(--dce-accent);
     border-radius: 2px;
 }
 
@@ -1796,21 +1895,22 @@ section .card.shadow-lg {
 }
 
 .dce-footer-links a {
-    color: #cbd5e1;
+    color: #dbeafe;
     text-decoration: none;
     transition: var(--dce-transition);
 }
 
 .dce-footer-links a:hover {
-    color: #38bdf8;
+    color: #ffd166;
     padding-left: 6px;
 }
 
 .dce-footer-bottom {
-    border-top: 1px solid #1e293b;
-    padding-top: 2rem;
+    border-top: 1px solid rgba(217, 138, 0, 0.28);
+    padding-top: 1.75rem;
     margin-top: 3rem;
     font-size: 0.85rem;
+    color: #cbd5e1;
 }
 
 /* Floating WhatsApp & Help */
@@ -3214,3 +3314,223 @@ img {
 
 
 
+
+/* ==========================================================================
+   BharatSkills Navy & Gold Final Polish (Public Pages Cards, Buttons & Headings)
+   ========================================================================== */
+.btn-primary,
+.btn-dce-primary {
+    background-color: var(--dce-primary-dark, #001f6b) !important;
+    border-color: var(--dce-primary-dark, #001f6b) !important;
+    color: #ffffff !important;
+}
+.btn-primary:hover,
+.btn-dce-primary:hover {
+    background-color: var(--dce-primary, #0047ab) !important;
+    border-color: var(--dce-primary, #0047ab) !important;
+    box-shadow: 0 6px 18px -4px rgba(0, 31, 107, 0.35);
+}
+.btn-outline-primary {
+    color: var(--dce-primary-dark, #001f6b) !important;
+    border-color: var(--dce-primary-dark, #001f6b) !important;
+}
+.btn-outline-primary:hover {
+    background-color: var(--dce-primary-dark, #001f6b) !important;
+    color: #ffffff !important;
+}
+.btn-dce-accent {
+    background-color: var(--dce-accent, #d98a00) !important;
+    border-color: var(--dce-accent, #d98a00) !important;
+    color: #0b1736 !important;
+    font-weight: 700;
+}
+.btn-dce-accent:hover {
+    background-color: #f5a623 !important;
+    border-color: #f5a623 !important;
+}
+.text-primary {
+    color: var(--dce-primary, #0047ab) !important;
+}
+.bg-primary {
+    background-color: var(--dce-primary-dark, #001f6b) !important;
+}
+.dce-quick-ref-card:hover {
+    border-color: var(--dce-accent, #d98a00) !important;
+    box-shadow: 0 12px 24px -8px rgba(0, 31, 107, 0.16) !important;
+}
+.dce-section-title::after,
+.section-heading::after {
+    background: linear-gradient(90deg, var(--dce-primary-dark, #001f6b), var(--dce-accent, #d98a00)) !important;
+}
+main .card:hover,
+section .card:hover {
+    border-color: rgba(0, 71, 171, 0.28);
+}
+
+/* ==========================================================================
+   Unified Premium Product / Course / Mock-Test Card System (Public Pages)
+   BharatSkills Navy (#001f6b) & Gold (#d98a00)
+   ========================================================================== */
+.dce-store-card,
+.dce-course-grid-card,
+.dce-mock-card {
+    background: #ffffff;
+    border: 1px solid #dbe3ef !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 16px -4px rgba(0, 31, 107, 0.08), 0 1px 3px rgba(0, 31, 107, 0.04) !important;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.24s ease !important;
+}
+
+/* Crisp animated top accent bar on hover */
+.dce-store-card::before,
+.dce-course-grid-card::before,
+.dce-mock-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5px;
+    background: linear-gradient(90deg, var(--brand-primary, #001f6b) 0%, var(--brand-secondary, #0047ab) 55%, var(--brand-accent, #d98a00) 100%);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 6;
+    pointer-events: none;
+}
+
+.dce-store-card:hover,
+.dce-course-grid-card:hover,
+.dce-mock-card:hover {
+    transform: translateY(-6px) !important;
+    border-color: rgba(0, 71, 171, 0.42) !important;
+    box-shadow: 0 22px 40px -14px rgba(0, 31, 107, 0.22), 0 8px 18px -6px rgba(217, 138, 0, 0.14) !important;
+}
+
+.dce-store-card:hover::before,
+.dce-course-grid-card:hover::before,
+.dce-mock-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* Smooth thumbnail zoom & subtle depth */
+.dce-store-card .position-relative img,
+.dce-course-grid-card .dce-course-img,
+.dce-mock-card img {
+    transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.dce-store-card:hover .position-relative img,
+.dce-course-grid-card:hover .dce-course-img,
+.dce-mock-card:hover img {
+    transform: scale(1.06);
+}
+
+/* Digital Store Card Body Refinements */
+.dce-store-card .card-body {
+    padding: 1.05rem 1.1rem 1.1rem !important;
+    background: #ffffff;
+}
+
+.dce-store-card h6 a {
+    color: #0b1736 !important;
+    font-weight: 700;
+    line-height: 1.38;
+    transition: color 0.18s ease;
+}
+
+.dce-store-card h6 a:hover {
+    color: var(--brand-secondary, #0047ab) !important;
+}
+
+.dce-store-card .badge {
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    border-radius: 6px !important;
+}
+
+.dce-store-card .border-top {
+    border-color: #e6ecf5 !important;
+    padding-top: 0.65rem !important;
+}
+
+/* Price highlight */
+.dce-store-card .fs-5.fw-black.text-primary,
+.dce-course-price {
+    color: var(--brand-primary, #001f6b) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em;
+}
+
+/* Action buttons inside product cards */
+.dce-store-card .btn-primary,
+.dce-course-grid-card .dce-course-btn {
+    background: linear-gradient(135deg, var(--brand-primary, #001f6b) 0%, var(--brand-secondary, #0047ab) 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    padding: 0.42rem 0.9rem !important;
+    border-radius: 7px !important;
+    box-shadow: 0 4px 12px -2px rgba(0, 31, 107, 0.28) !important;
+    transition: all 0.2s ease !important;
+}
+
+.dce-store-card .btn-primary:hover,
+.dce-course-grid-card .dce-course-btn:hover {
+    background: linear-gradient(135deg, var(--brand-secondary, #0047ab) 0%, #005ad6 100%) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -4px rgba(0, 31, 107, 0.36) !important;
+}
+
+.dce-store-card .btn-warning {
+    background: linear-gradient(135deg, #f5a623 0%, #ffd166 100%) !important;
+    border: 1px solid #d98a00 !important;
+    color: #0b1736 !important;
+    border-radius: 7px !important;
+    font-weight: 700 !important;
+}
+
+/* Course Card Code & Category Badges */
+.dce-course-code-badge {
+    background: rgba(0, 20, 72, 0.88) !important;
+    color: #ffd166 !important;
+    border: 1px solid rgba(255, 209, 102, 0.45) !important;
+    backdrop-filter: blur(4px);
+    font-weight: 800 !important;
+    border-radius: 6px !important;
+}
+
+.dce-course-cat-badge {
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--brand-primary, #001f6b) !important;
+    font-weight: 700 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.dce-course-pill {
+    background: #f1f5fb !important;
+    color: #1e293b !important;
+    border: 1px solid #dbe3ef !important;
+    font-weight: 600;
+    border-radius: 6px !important;
+}
+
+.dce-course-footer {
+    border-top: 1px solid #e6ecf5 !important;
+    padding-top: 0.75rem !important;
+    margin-top: auto !important;
+}
+
+/* Course-index Mini Store Cards consistency */
+.card .dce-mini-thumb,
+.dce-store-card .position-relative {
+    background: linear-gradient(135deg, #001448 0%, #002e8a 100%) !important;
+}

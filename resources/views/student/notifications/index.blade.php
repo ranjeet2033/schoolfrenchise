@@ -1,6 +1,6 @@
 @extends('layouts.student')
 
-@section('title', 'Notifications - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Notifications - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="mb-4">

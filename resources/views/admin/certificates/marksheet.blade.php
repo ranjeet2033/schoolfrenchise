@@ -48,7 +48,7 @@
     $courseName = $certificate->course->course_name ?? 'Course';
     $grade = $marksheet->examResult?->grade ?? 'A';
     $percentage = number_format($marksheet->examResult?->percentage ?? 0, 1) . '%';
-    $instituteName = $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER';
+    $instituteName = $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE';
     $verifyUrl = $marksheet->verification_url ?? ($certificate->verification_url ?? route('verify.cert.direct', ['cert_no' => $certificate->certificate_no]));
     $studentMobile = preg_replace('/[^0-9]/', '', $certificate->student->mobile ?? '');
     if (strlen($studentMobile) === 10) { $studentMobile = '91' . $studentMobile; }

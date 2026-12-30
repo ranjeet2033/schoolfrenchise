@@ -1,6 +1,6 @@
 @extends('layouts.student')
 
-@section('title', 'Pay Course Fees - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Pay Course Fees - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="container-fluid px-0">
@@ -249,9 +249,9 @@ document.addEventListener('DOMContentLoaded', function () {
                         key: orderData.key_id,
                         amount: orderData.amount_paise,
                         currency: orderData.currency || 'INR',
-                        name: "{{ addslashes($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') }}",
+                        name: "{{ addslashes($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') }}",
                         description: "Course Tuition Fee - {{ addslashes($admission->course?->course_name ?? 'Course') }}",
-                        image: "{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}",
+                        image: "{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}",
                         order_id: orderData.order_id,
                         prefill: {
                             name: "{{ addslashes($student->full_name) }}",

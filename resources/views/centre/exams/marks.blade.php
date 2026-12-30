@@ -1,6 +1,6 @@
 @extends('layouts.centre')
 
-@section('title', 'Exam Marks Evaluation - ' . $exam->exam_title . ' | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Exam Marks Evaluation - ' . $exam->exam_title . ' | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="mb-4 d-flex flex-wrap justify-content-between align-items-center gap-2">

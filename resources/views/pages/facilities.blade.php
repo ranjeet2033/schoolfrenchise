@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Our Facilities | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Our Facilities | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
     <div class="dce-page-banner">
@@ -87,7 +87,7 @@
 
             <!-- Call to action -->
             <div class="p-5 rounded-4 bg-primary text-white text-center shadow-lg">
-                <h3 class="fw-bold mb-2">Ready to Upgrade Your Digital Skills at {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}?</h3>
+                <h3 class="fw-bold mb-2">Ready to Upgrade Your Digital Skills at {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}?</h3>
                 <p class="lead mb-4 text-white-50">Join our modern practical batches at {{ $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105' }} today.</p>
                 <div class="d-flex justify-content-center gap-3 flex-wrap">
                     <a href="{{ route('enquiry.admission') }}" class="btn btn-warning btn-lg fw-bold text-dark px-4">

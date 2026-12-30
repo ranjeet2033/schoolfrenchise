@@ -1,6 +1,6 @@
 @extends('layouts.student')
 
-@section('title', 'Certificates & Diplomas - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Certificates & Diplomas - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="mb-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
@@ -40,7 +40,7 @@
                                 </h5>
                                 <div class="small" style="color: rgba(255, 255, 255, 0.9) !important; font-size: 0.8rem;">
                                     <i class="fa-solid fa-building-columns me-1" style="color: rgba(255, 255, 255, 0.7) !important;"></i>
-                                    Issued by {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}
+                                    Issued by {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}
                                 </div>
                             </div>
                             <div class="rounded-circle p-3 d-flex align-items-center justify-content-center shadow-sm" style="background: rgba(255, 255, 255, 0.2) !important; color: #ffffff !important; width: 48px; height: 48px; min-width: 48px; backdrop-filter: blur(4px);">
@@ -100,7 +100,7 @@
 
                         <!-- Action Controls -->
                         @php
-                            $cardInst = $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER';
+                            $cardInst = $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE';
                             $cardVLink = $cert->verification_url ?? route('verify.cert.direct', ['cert_no' => $cert->certificate_no]);
                             $cardWaText = "🎓 *My Official Course Certificate!*\n\n"
                                 . "🏛️ *Institution:* {$cardInst}\n"

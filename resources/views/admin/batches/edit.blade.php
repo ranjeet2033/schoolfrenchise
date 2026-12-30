@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Batch - ' . $batch->batch_name . ' - TECH ERA COMPUTER')
+@section('title', 'Edit Batch - ' . $batch->batch_name . ' - SKILL BHARAT COMPUTER INSTITUTE')
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">

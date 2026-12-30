@@ -232,9 +232,9 @@
                                         key: data.key_id,
                                         amount: data.amount_paise,
                                         currency: data.currency || 'INR',
-                                        name: "{{ addslashes($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') }}",
+                                        name: "{{ addslashes($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') }}",
                                         description: "Mock Test: {{ addslashes($mockTest->title) }}",
-                                        image: "{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}",
+                                        image: "{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}",
                                         order_id: data.order_id,
                                         prefill: {
                                             name: "{{ addslashes($student->full_name) }}",

@@ -113,6 +113,113 @@ class StudentAcademicController extends Controller
     }
 
     /**
+     * Resolve absolute path for an authorized study material file.
+     */
+    protected function resolveMaterialPath(StudyMaterial $material): ?string
+    {
+        if (empty($material->file_path)) {
+            return null;
+        }
+        $candidates = [
+            storage_path('app/public/' . ltrim($material->file_path, '/')),
+            public_path($material->file_path),
+            public_path('storage/' . ltrim($material->file_path, '/')),
+            storage_path('app/private/' . ltrim($material->file_path, '/')),
+        ];
+        foreach ($candidates as $path) {
+            if (file_exists($path)) {
+                return $path;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Open BharatSkills-style interactive online PDF reader for a study material.
+     */
+    public function readMaterial(Request $request, $id)
+    {
+        $student = $this->getStudent($request);
+        $admission = $this->getActiveAdmission($student);
+
+        $material = StudyMaterial::with(['course', 'subject'])->findOrFail($id);
+
+        if (!$material->status) {
+            abort(404, 'Material is not currently available.');
+        }
+
+        if ($material->course_id && (!$admission || $material->course_id !== $admission->course_id)) {
+            abort(403, 'Unauthorized access to this course material.');
+        }
+
+        if ($material->centre_id && $material->centre_id !== $student->centre_id) {
+            abort(403, 'Unauthorized access to this centre material.');
+        }
+
+        $isExternalEmbed = false;
+        $embedUrl = null;
+        $streamUrl = route('student.study-materials.stream', $material->id);
+
+        if (empty($material->file_path) && !empty($material->external_url)) {
+            $isExternalEmbed = true;
+            $url = $material->external_url;
+            if (preg_match('/drive\.google\.com\/file\/d\/([^\/]+)/', $url, $m)) {
+                $embedUrl = "https://drive.google.com/file/d/{$m[1]}/preview";
+            } else {
+                $embedUrl = $url;
+            }
+        } elseif (!$this->resolveMaterialPath($material)) {
+            return back()->with('error', 'The requested PDF file could not be located on the server.');
+        }
+
+        return view('partials.pdf_reader', [
+            'title'           => $material->title,
+            'subtitle'        => $material->subject?->subject_name ?? ($material->course?->course_name ?? 'Study Material'),
+            'streamUrl'       => $streamUrl,
+            'downloadUrl'     => route('student.study-materials.download', $material->id),
+            'backUrl'         => route('student.study-materials'),
+            'isExternalEmbed' => $isExternalEmbed,
+            'embedUrl'        => $embedUrl,
+        ]);
+    }
+
+    /**
+     * Stream a study material PDF inline for the PDF.js reader.
+     */
+    public function streamMaterial(Request $request, $id)
+    {
+        $student = $this->getStudent($request);
+        $admission = $this->getActiveAdmission($student);
+
+        $material = StudyMaterial::findOrFail($id);
+
+        if (!$material->status) {
+            abort(404, 'Material is not currently available.');
+        }
+
+        if ($material->course_id && (!$admission || $material->course_id !== $admission->course_id)) {
+            abort(403, 'Unauthorized access to this course material.');
+        }
+
+        if ($material->centre_id && $material->centre_id !== $student->centre_id) {
+            abort(403, 'Unauthorized access to this centre material.');
+        }
+
+        $fullPath = $this->resolveMaterialPath($material);
+        if (!$fullPath) {
+            abort(404, 'PDF file not found on server.');
+        }
+
+        $mime = mime_content_type($fullPath) ?: 'application/pdf';
+
+        return response()->file($fullPath, [
+            'Content-Type'        => $mime,
+            'Content-Disposition' => 'inline; filename="' . basename($fullPath) . '"',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    /**
      * Display examination schedule, admit cards, and upcoming exams.
      */
     public function exams(?Request $request = null)

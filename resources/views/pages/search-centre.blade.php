@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Search Authorized Centres & Check Center ID Card | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
-@section('meta_description', 'Search, locate and verify authorized study centres and center credentials of ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') . '.')
+@section('title', 'Search Authorized Centres & Check Center ID Card | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
+@section('meta_description', 'Search, locate and verify authorized study centres and center credentials of ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') . '.')
 
 @section('content')
     <div class="dce-page-banner">

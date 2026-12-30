@@ -285,6 +285,88 @@ class DigitalStoreController extends Controller
     }
 
     /**
+     * Open BharatSkills-style interactive online PDF reader for a purchased Digital Store PDF.
+     */
+    public function readPdf($accessToken)
+    {
+        $access = DigitalProductAccess::with('product')
+            ->where('access_token', $accessToken)
+            ->where('status', 'active')
+            ->firstOrFail();
+
+        $product = $access->product;
+        if (!$product || $product->type !== 'pdf') {
+            abort(404, 'The requested PDF e-book is not available.');
+        }
+
+        $isExternalEmbed = false;
+        $embedUrl = null;
+        $streamUrl = route('store.stream.pdf', $accessToken);
+
+        $localExists = false;
+        if (!empty($product->pdf_file_path)) {
+            $priv = storage_path('app/private/' . ltrim($product->pdf_file_path, '/'));
+            $pub  = storage_path('app/public/' . ltrim($product->pdf_file_path, '/'));
+            $localExists = file_exists($priv) || file_exists($pub);
+        }
+
+        if (!$localExists && !empty($product->pdf_drive_link)) {
+            $isExternalEmbed = true;
+            $url = $product->pdf_drive_link;
+            if (preg_match('/drive\.google\.com\/file\/d\/([^\/]+)/', $url, $m)) {
+                $embedUrl = "https://drive.google.com/file/d/{$m[1]}/preview";
+            } else {
+                $embedUrl = $url;
+            }
+        } elseif (!$localExists) {
+            abort(404, 'PDF file not found on server. Please contact support.');
+        }
+
+        return view('partials.pdf_reader', [
+            'title'           => $product->title,
+            'subtitle'        => 'Digital E-Book Reader',
+            'streamUrl'       => $streamUrl,
+            'downloadUrl'     => route('store.download.pdf', $accessToken),
+            'backUrl'         => route('store.purchases'),
+            'isExternalEmbed' => $isExternalEmbed,
+            'embedUrl'        => $embedUrl,
+        ]);
+    }
+
+    /**
+     * Stream a purchased PDF inline for the PDF.js reader.
+     */
+    public function streamPdf($accessToken)
+    {
+        $access = DigitalProductAccess::with('product')
+            ->where('access_token', $accessToken)
+            ->where('status', 'active')
+            ->firstOrFail();
+
+        $product = $access->product;
+        if (!$product || $product->type !== 'pdf' || empty($product->pdf_file_path)) {
+            abort(404, 'The requested PDF file is not available.');
+        }
+
+        $filePath = $product->pdf_file_path;
+        $fullPath = storage_path('app/private/' . ltrim($filePath, '/'));
+        if (!file_exists($fullPath)) {
+            $fullPath = storage_path('app/public/' . ltrim($filePath, '/'));
+        }
+        if (!file_exists($fullPath)) {
+            abort(404, 'PDF file not found on server.');
+        }
+
+        $fileName = Str::slug($product->title) . '.pdf';
+
+        return response()->file($fullPath, [
+            'Content-Type'           => 'application/pdf',
+            'Content-Disposition'    => 'inline; filename="' . $fileName . '"',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    /**
      * Authorized Video Access & Player Hub for paid customers.
      */
     public function watchVideo($accessToken)

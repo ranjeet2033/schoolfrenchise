@@ -1,6 +1,6 @@
 @extends('layouts.student')
 
-@section('title', 'Payment Receipt - ' . $payment->receipt_no . ' - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Payment Receipt - ' . $payment->receipt_no . ' - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="container-fluid px-0">
@@ -9,7 +9,7 @@
             <h4 class="fw-bold mb-1 text-dark fs-5 fs-md-4">
                 <i class="fa-solid fa-receipt text-success me-2"></i> Computerized Fee Receipt
             </h4>
-            <div class="text-muted small">Official tax & fee payment confirmation issued by {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</div>
+            <div class="text-muted small">Official tax & fee payment confirmation issued by {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</div>
         </div>
         <div class="d-flex gap-2 align-self-start align-self-sm-auto">
             <button onclick="window.print()" class="btn btn-primary rounded-2 px-3 py-2 btn-sm fw-semibold">
@@ -28,10 +28,10 @@
         <!-- Header -->
         <div class="border-bottom pb-4 mb-4 text-center">
             <div class="d-flex align-items-center justify-content-center gap-3 mb-2">
-                <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" class="rounded bg-white p-1" style="height: 50px; width: auto; object-fit: contain;">
+                <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" class="rounded bg-white p-1" style="height: 50px; width: auto; object-fit: contain;">
                 <div class="text-start">
-                    <h3 class="fw-bold text-primary mb-0" style="letter-spacing: 0.5px;">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</h3>
-                    <div class="small text-muted fw-semibold">{{ $instituteSettings['institute_tagline'] ?? 'Building Digital Skills for the Future' }}</div>
+                    <h3 class="fw-bold text-primary mb-0" style="letter-spacing: 0.5px;">{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</h3>
+                    <div class="small text-muted fw-semibold">{{ $instituteSettings['institute_tagline'] ?? 'Learn • Practice • Grow' }}</div>
                 </div>
             </div>
             <div class="text-secondary small">
@@ -128,7 +128,7 @@
             <div class="col-sm-8 text-center text-sm-end">
                 <div class="d-inline-block text-center mt-3 mt-sm-0" style="min-width: 180px;">
                     <div class="border-top border-dark pt-1 small fw-bold">Authorized Signatory / Seal</div>
-                    <div class="text-muted" style="font-size: 0.72rem;">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</div>
+                    <div class="text-muted" style="font-size: 0.72rem;">{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</div>
                 </div>
             </div>
         </div>

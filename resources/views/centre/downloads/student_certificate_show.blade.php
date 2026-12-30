@@ -47,7 +47,7 @@
     $certNo = $certificate->certificate_no;
     $courseName = $certificate->course->course_name ?? 'Course';
     $issueDate = $certificate->issue_date ? \Carbon\Carbon::parse($certificate->issue_date)->format('d M, Y') : date('d M, Y');
-    $instituteName = $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER';
+    $instituteName = $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE';
     $verifyUrl = $certificate->verification_url ?? route('verify.cert.direct', ['cert_no' => $certificate->certificate_no]);
     $studentMobile = preg_replace('/[^0-9]/', '', $certificate->student->mobile ?? '');
     if (strlen($studentMobile) === 10) { $studentMobile = '91' . $studentMobile; }

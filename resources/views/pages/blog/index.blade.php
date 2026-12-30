@@ -1,13 +1,19 @@
 @extends('layouts.app')
 
-@section('title', 'Knowledge Hub & News | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
-@section('meta_description', 'Latest news, educational updates, student guidance, and technology insights from TECH ERA COMPUTER.')
+@section('title', 'Knowledge Hub & News | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
+@section('meta_description', 'Latest news, educational updates, student guidance, and technology insights from SKILL BHARAT COMPUTER INSTITUTE.')
 
 @section('content')
 <div class="dce-page-banner">
     <div class="container text-center">
         <h1>Latest Articles &amp; Updates</h1>
-        <p class="text-white-50">Educational guidance, exam notifications, computer tips, and student announcements.</p>
+        <p class="mx-auto mb-2">Educational guidance, exam notifications, computer tips, and student announcements.</p>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb dce-breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Blog &amp; News</li>
+            </ol>
+        </nav>
     </div>
 </div>
 

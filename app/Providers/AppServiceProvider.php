@@ -51,60 +51,98 @@ class AppServiceProvider extends ServiceProvider
                 }
 
                 $defaults = [
-                    'institute_name'      => 'TECH ERA COMPUTER',
-                    'site_name'           => 'TECH ERA COMPUTER',
-                    'parent_foundation'   => 'TECH ERA COMPUTER (OPC) PVT. LTD.',
+                    'institute_name'      => 'SKILL BHARAT COMPUTER INSTITUTE',
+                    'site_name'           => 'SKILL BHARAT COMPUTER INSTITUTE',
+                    'brand_short_name'    => 'SKILL BHARAT',
+                    'parent_foundation'   => 'SKILL BHARAT COMPUTER INSTITUTE',
                     'corporate_cin'       => 'U85499BR2026OPC090202',
-                    'institute_tagline'   => 'Building Digital Skills for the Future',
-                    'site_tagline'        => 'Building Digital Skills for the Future',
+                    'institute_tagline'   => 'Learn • Practice • Grow',
+                    'site_tagline'        => 'Learn • Practice • Grow',
                     'contact_phone'       => '9162384660',
                     'helpline_phone'      => '9162384660',
                     'whatsapp_number'     => '9162384660',
                     'corporate_address'   => 'Sasbahana, Sheikhpura, Bihar - 801105',
                     'corporate_office'    => 'Sasbahana, Sheikhpura, Bihar - 801105',
-                    'contact_email'       => '',
-                    'official_email'      => '',
-                    'website'             => '',
-                    'institute_logo'      => 'images/tech-era-logo.png',
-                    'receipt_prefix'      => 'TEC-RCP',
-                    'certificate_prefix'  => 'TEC/CERT',
-                    'marksheet_prefix'    => 'TEC/MS',
+                    'contact_email'       => 'info@skillbharatcomputer.com',
+                    'official_email'      => 'info@skillbharatcomputer.com',
+                    'website'             => 'https://skillbharatcomputer.com',
+                    'site_domain'         => 'skillbharatcomputer.com',
+                    'institute_logo'      => 'images/skill-bharat-logo.png',
+                    'institute_seal'      => null,
+                    'director_signature'  => null,
+                    'director_name'       => '',
+                    'primary_color'       => '#001f6b',
+                    'secondary_color'     => '#0047ab',
+                    'accent_color'        => '#d98a00',
+                    'inner_banner_image'  => 'images/banners/banner3.jpg',
+                    'default_product_image' => 'images/default-product.jpg',
+                    'default_mocktest_image' => 'images/default-mocktest.jpg',
+                    'social_facebook'     => '',
+                    'social_instagram'    => '',
+                    'social_youtube'      => '',
+                    'social_telegram'     => '',
+                    'social_linkedin'     => '',
+                    'footer_copyright'    => '© ' . date('Y') . ' SKILL BHARAT COMPUTER INSTITUTE. All Rights Reserved.',
+                    'receipt_prefix'      => 'SBCI-RCP',
+                    'certificate_prefix'  => 'SBCI/CERT',
+                    'marksheet_prefix'    => 'SBCI/MS',
                     'currency_symbol'     => '₹',
                     'affiliation_text'    => 'Premier Institute of Computer Technology & Skill Development',
                     'academic_session'    => '2026-2027',
                     'admin_upi_id'        => '9162384660@upi',
-                    'admin_upi_name'      => 'TECH ERA COMPUTER',
+                    'admin_upi_name'      => 'SKILL BHARAT COMPUTER INSTITUTE',
                     'admin_qr_code'       => null,
                     'admin_bank_name'     => 'State Bank of India',
                     'admin_bank_account_no'=> '38491028472',
                     'admin_bank_ifsc'     => 'SBIN0001234',
-                    'admin_bank_holder'   => 'TECH ERA COMPUTER',
+                    'admin_bank_holder'   => 'SKILL BHARAT COMPUTER INSTITUTE',
                 ];
 
                 $merged = array_merge($defaults, $dbSettings);
 
-                $logoPath = $merged['institute_logo'] ?? 'images/tech-era-logo.png';
-                if (file_exists(public_path($logoPath))) {
-                    $merged['logo_url'] = asset($logoPath) . '?v=' . @filemtime(public_path($logoPath));
-                } elseif (file_exists(public_path('storage/' . $logoPath))) {
-                    $merged['logo_url'] = asset('storage/' . $logoPath);
-                } elseif (file_exists(storage_path('app/public/' . $logoPath))) {
-                    $merged['logo_url'] = asset('storage/' . $logoPath);
-                } else {
-                    $merged['logo_url'] = asset('images/tech-era-logo.png');
+                // Normalize domain without protocol/trailing slash for clean display
+                if (empty($merged['site_domain']) && !empty($merged['website'])) {
+                    $parsedHost = parse_url($merged['website'], PHP_URL_HOST);
+                    $merged['site_domain'] = $parsedHost ?: preg_replace('#^https?://|/.*$#i', '', $merged['website']);
+                }
+                if (empty($merged['brand_short_name'])) {
+                    $merged['brand_short_name'] = $merged['institute_name'];
                 }
 
-                // Always prefer genuine Tech Era logo favicons; ignore broken legacy placeholder upload
+                // Helper to resolve public/ or storage/ paths cleanly
+                $resolveAssetUrl = function (?string $path, ?string $fallback = null): ?string {
+                    if (!empty($path)) {
+                        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+                            return $path;
+                        }
+                        if (file_exists(public_path($path))) {
+                            return asset($path) . '?v=' . @filemtime(public_path($path));
+                        }
+                        if (file_exists(public_path('storage/' . ltrim($path, '/')))) {
+                            return asset('storage/' . ltrim($path, '/'));
+                        }
+                        if (file_exists(storage_path('app/public/' . ltrim($path, '/')))) {
+                            return asset('storage/' . ltrim($path, '/'));
+                        }
+                    }
+                    return $fallback;
+                };
+
+                $merged['logo_url'] = $resolveAssetUrl(
+                    $merged['institute_logo'] ?? null,
+                    asset('images/skill-bharat-logo.png')
+                );
+                $merged['seal_url'] = $resolveAssetUrl($merged['institute_seal'] ?? null, null);
+                $merged['signature_url'] = $resolveAssetUrl($merged['director_signature'] ?? null, null);
+                $merged['inner_banner_url'] = $resolveAssetUrl($merged['inner_banner_image'] ?? null, asset('images/banners/banner3.jpg'));
+                $merged['default_product_url'] = $resolveAssetUrl($merged['default_product_image'] ?? null, asset('images/default-product.jpg'));
+                $merged['default_mocktest_url'] = $resolveAssetUrl($merged['default_mocktest_image'] ?? null, asset('images/default-mocktest.jpg'));
+
+                // Ignore broken legacy placeholder upload
                 $favPath = $merged['institute_favicon'] ?? null;
                 $legacyRoosterFavicon = 'uploads/settings/uW5GwbbJ4CkZpFnMk5VbWW9dv7urkajE9Un9VRhI.png';
                 if (!empty($favPath) && $favPath !== $legacyRoosterFavicon) {
-                    if (file_exists(public_path($favPath))) {
-                        $merged['favicon_url'] = asset($favPath) . '?v=' . @filemtime(public_path($favPath));
-                    } elseif (file_exists(public_path('storage/' . $favPath))) {
-                        $merged['favicon_url'] = asset('storage/' . $favPath);
-                    } elseif (file_exists(storage_path('app/public/' . $favPath))) {
-                        $merged['favicon_url'] = asset('storage/' . $favPath);
-                    }
+                    $merged['favicon_url'] = $resolveAssetUrl($favPath, null);
                 }
 
                 if (empty($merged['favicon_url'])) {

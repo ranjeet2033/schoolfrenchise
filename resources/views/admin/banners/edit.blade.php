@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Hero Banner - TECH ERA COMPUTER ERP')
+@section('title', 'Edit Hero Banner - SKILL BHARAT COMPUTER INSTITUTE ERP')
 
 @section('content')
 <div class="container-fluid px-0">

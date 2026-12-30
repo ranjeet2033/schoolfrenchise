@@ -1,6 +1,6 @@
 @extends('layouts.student')
 
-@section('title', 'Study Materials - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Study Materials - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="mb-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
@@ -103,14 +103,20 @@
                                 @endif
                             </div>
 
-                            <div class="d-grid">
+                            <div class="d-flex flex-column flex-sm-row gap-2">
                                 @if($material->external_url && empty($material->file_path))
+                                    <a href="{{ route('student.study-materials.read', $material->id) }}" class="btn btn-sm btn-primary rounded-2 py-1 fw-semibold flex-fill" style="font-size: 0.75rem;">
+                                        <i class="fa-solid fa-book-open-reader me-1"></i> Read Online
+                                    </a>
                                     <a href="{{ $material->external_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary rounded-2 py-1 fw-semibold" style="font-size: 0.75rem;">
-                                        <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Open Link
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     </a>
                                 @else
-                                    <a href="{{ route('student.study-materials.download', $material->id) }}" class="btn btn-sm btn-primary rounded-2 py-1 fw-semibold" style="font-size: 0.75rem;">
-                                        <i class="fa-solid fa-cloud-arrow-down me-1"></i> Download
+                                    <a href="{{ route('student.study-materials.read', $material->id) }}" class="btn btn-sm btn-primary rounded-2 py-1 fw-semibold flex-fill" style="font-size: 0.75rem;">
+                                        <i class="fa-solid fa-book-open-reader me-1"></i> Read Online
+                                    </a>
+                                    <a href="{{ route('student.study-materials.download', $material->id) }}" class="btn btn-sm btn-outline-primary rounded-2 py-1 fw-semibold" title="Download PDF" style="font-size: 0.75rem;">
+                                        <i class="fa-solid fa-cloud-arrow-down"></i>
                                     </a>
                                 @endif
                             </div>

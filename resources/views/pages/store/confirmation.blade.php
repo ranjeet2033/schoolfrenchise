@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Order Confirmation #' . $order->order_number . ' | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Order Confirmation #' . $order->order_number . ' | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <section class="py-5 bg-light">
@@ -44,10 +44,15 @@
 
                                 <div class="text-md-end flex-shrink-0 d-flex flex-column align-items-md-end gap-2">
                                     @if($prod->type === 'pdf')
-                                        <!-- Instant Download Button -->
-                                        <a href="{{ route('store.download.pdf', $access->access_token) }}" class="btn btn-success btn-lg px-4 rounded-pill fw-bold shadow-sm">
-                                            <i class="fa-solid fa-download me-2"></i> Download PDF
-                                        </a>
+                                        <!-- Online Reader + Instant Download Buttons -->
+                                        <div class="d-flex flex-wrap gap-2 justify-content-md-end">
+                                            <a href="{{ route('store.read.pdf', $access->access_token) }}" class="btn btn-primary btn-lg px-4 rounded-pill fw-bold shadow-sm">
+                                                <i class="fa-solid fa-book-open-reader me-2"></i> Read Online
+                                            </a>
+                                            <a href="{{ route('store.download.pdf', $access->access_token) }}" class="btn btn-success btn-lg px-4 rounded-pill fw-bold shadow-sm">
+                                                <i class="fa-solid fa-download me-2"></i> Download
+                                            </a>
+                                        </div>
                                         @if($prod->pdf_drive_link)
                                             <a href="{{ $prod->pdf_drive_link }}" target="_blank" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 fw-bold text-dark mt-1" style="background: #fef3c7; border-color: #f59e0b;">
                                                 <i class="fa-brands fa-google-drive text-warning me-1"></i> Open Google Drive PDF

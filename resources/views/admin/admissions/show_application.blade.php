@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Review Application - ' . $application->application_no . ' - TECH ERA COMPUTER')
+@section('title', 'Review Application - ' . $application->application_no . ' - SKILL BHARAT COMPUTER INSTITUTE')
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">

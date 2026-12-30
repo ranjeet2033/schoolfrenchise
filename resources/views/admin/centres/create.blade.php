@@ -17,7 +17,7 @@
             <h2 class="h4 fw-bold mb-0 text-dark">
                 <i class="fa-solid fa-plus-circle text-primary me-2"></i>Register New Affiliated Centre
             </h2>
-            <p class="text-muted small mb-0">Enroll a direct authorized learning centre into the national {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }} network.</p>
+            <p class="text-muted small mb-0">Enroll a direct authorized learning centre into the national {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }} network.</p>
         </div>
         <div>
             <a href="{{ route('admin.centres.index') }}" class="btn btn-outline-secondary shadow-sm">
@@ -59,7 +59,7 @@
 
                     <div class="col-md-8">
                         <label class="form-label fw-semibold small">Centre / Institute Name <span class="text-danger">*</span></label>
-                        <input type="text" name="centre_name" class="form-control @error('centre_name') is-invalid @enderror" value="{{ old('centre_name') }}" required placeholder="e.g. Tech Era Skill Centre - Branch Name">
+                        <input type="text" name="centre_name" class="form-control @error('centre_name') is-invalid @enderror" value="{{ old('centre_name') }}" required placeholder="e.g. Skill Bharat Skill Centre - Branch Name">
                         @error('centre_name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
 

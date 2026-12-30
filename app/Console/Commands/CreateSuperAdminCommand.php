@@ -21,9 +21,9 @@ class CreateSuperAdminCommand extends Command
 
     public function handle(): int
     {
-        $this->info('--- TECH ERA COMPUTER: Super Admin Provisioning ---');
+        $this->info('--- SKILL BHARAT COMPUTER INSTITUTE: Super Admin Provisioning ---');
 
-        $name = $this->option('name') ?: $this->ask('Super Admin Full Name', env('SUPER_ADMIN_NAME', 'TECH ERA Super Admin'));
+        $name = $this->option('name') ?: $this->ask('Super Admin Full Name', env('SUPER_ADMIN_NAME', 'SKILL BHARAT Super Admin'));
         $email = $this->option('email') ?: $this->ask('Super Admin Email', env('SUPER_ADMIN_EMAIL', 'admin@example.com'));
         $mobile = $this->option('mobile') ?: $this->ask('Super Admin Mobile Number', env('SUPER_ADMIN_MOBILE', '9942434239'));
 

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Apply for New Franchise | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
-@section('meta_description', 'Start your own authorized computer institute with ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') . '. Complete practical curriculum, student management portal, and verified credentials.')
+@section('title', 'Apply for New Franchise | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
+@section('meta_description', 'Start your own authorized computer institute with ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') . '. Complete practical curriculum, student management portal, and verified credentials.')
 
 @section('content')
     <div class="dce-page-banner">
@@ -54,7 +54,7 @@
                             <div class="row g-3 mb-4">
                                 <div class="col-md-6">
                                     <label class="form-label">Proposed Centre Name <span class="text-danger">*</span></label>
-                                    <input type="text" name="centre_name" class="form-control" placeholder="e.g. Tech Era Computer Centre" value="{{ old('centre_name') }}" required>
+                                    <input type="text" name="centre_name" class="form-control" placeholder="e.g. Skill Bharat Computer Institute Centre" value="{{ old('centre_name') }}" required>
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label">City / Town / Village <span class="text-danger">*</span></label>
@@ -103,7 +103,7 @@
                 <!-- Right: Benefits & Information -->
                 <div class="col-lg-4 order-2 order-lg-2">
                     <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-primary text-white">
-                        <h4 class="fw-bold mb-3"><i class="fa-solid fa-handshake me-2 text-warning"></i>Why Partner With {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}?</h4>
+                        <h4 class="fw-bold mb-3"><i class="fa-solid fa-handshake me-2 text-warning"></i>Why Partner With {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}?</h4>
                         <ul class="list-unstyled small mb-0">
                             <li class="py-2 border-bottom border-white-50"><i class="fa-solid fa-check text-warning me-2"></i>Structured Job-Oriented Curricula</li>
                             <li class="py-2 border-bottom border-white-50"><i class="fa-solid fa-check text-warning me-2"></i>Complete Student Self-Service Portal</li>

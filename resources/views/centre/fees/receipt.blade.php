@@ -111,10 +111,10 @@
         <!-- Header -->
         <div class="receipt-header">
             <div class="d-flex align-items-center justify-content-center gap-3 mb-2">
-                <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" class="rounded bg-white p-1" style="height: 48px; width: auto; object-fit: contain;">
-                <h3 class="mb-0">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</h3>
+                <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" class="rounded bg-white p-1" style="height: 48px; width: auto; object-fit: contain;">
+                <h3 class="mb-0">{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</h3>
             </div>
-            <small>{{ $instituteSettings['institute_tagline'] ?? 'Building Digital Skills for the Future' }} &bull; {{ $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105' }}</small>
+            <small>{{ $instituteSettings['institute_tagline'] ?? 'Learn • Practice • Grow' }} &bull; {{ $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105' }}</small>
             <div><span class="receipt-title-badge">OFFICIAL FEE PAYMENT RECEIPT</span></div>
         </div>
 

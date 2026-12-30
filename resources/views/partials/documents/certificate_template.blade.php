@@ -23,18 +23,18 @@
     $qrSvg = \App\Services\QrCodeService::generateSvg($qrUrl, 120);
 
     // Dynamic Franchise Branding
-    $franchiseName = $cnt?->centre_name ?? 'TECH ERA COMPUTER INSTITUTE';
+    $franchiseName = $cnt?->centre_name ?? 'SKILL BHARAT COMPUTER INSTITUTE INSTITUTE';
     $franchiseAddress = $cnt?->address ?? (($cnt?->city ?? 'Sasbahana, Sheikhpura') . ', ' . ($cnt?->state?->name ?? 'Bihar'));
-    $franchiseLogo = $cnt?->centre_logo_url ?? asset('images/tech-era-logo.png');
-    $techEraLogo = $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png');
-    $masterSeal = asset('images/tech-era-seal.png') . '?v=' . @filemtime(public_path('images/tech-era-seal.png'));
+    $franchiseLogo = $cnt?->centre_logo_url ?? asset('images/skill-bharat-logo.png');
+    $techEraLogo = $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png');
+    $masterSeal = asset('images/skill-bharat-seal.png') . '?v=' . @filemtime(public_path('images/skill-bharat-seal.png'));
     $masterSignature = asset('images/deepak-kumar-signature.png') . '?v=' . @filemtime(public_path('images/deepak-kumar-signature.png'));
-    $parentFoundation = 'TECH ERA COMPUTER (OPC) PVT. LTD.';
+    $parentFoundation = 'SKILL BHARAT COMPUTER INSTITUTE';
     $cinNumber = 'U85499BR2026OPC090202';
     $regOffice = $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105';
     $helplinePhone = $instituteSettings['contact_phone'] ?? '9162384660';
-    $officialEmail = $instituteSettings['official_email'] ?? 'info@techeracomputer.in';
-    $websiteUrl = $instituteSettings['website'] ?? 'www.techeracomputer.in';
+    $officialEmail = $instituteSettings['official_email'] ?? 'info@skillbharatcomputer.com';
+    $websiteUrl = $instituteSettings['website'] ?? 'www.skillbharatcomputer.com';
 @endphp
 
 <div class="cert-outer-sheet">
@@ -50,7 +50,7 @@
 
             <!-- FAINT WATERMARK LOGO -->
             <div class="cert-watermark-bg">
-                <img src="{{ $techEraLogo }}" alt="Tech Era Watermark" class="cert-watermark-img">
+                <img src="{{ $techEraLogo }}" alt="Skill Bharat Watermark" class="cert-watermark-img">
             </div>
 
             <div class="cert-main-content">
@@ -62,7 +62,7 @@
                         <img src="{{ $franchiseLogo }}" 
                              alt="{{ $franchiseName }}" 
                              class="cert-franchise-logo" 
-                             onerror="this.onerror=null;this.src='{{ asset('images/tech-era-logo.png') }}';">
+                             onerror="this.onerror=null;this.src='{{ asset('images/skill-bharat-logo.png') }}';">
                     </div>
 
                     <!-- Center: Franchise Name & Accreditations -->
@@ -83,7 +83,7 @@
                         <!-- Fixed Non-Editable Main Admin Authorization Banner -->
                         <div class="cert-auth-badge">
                             <i class="fa-solid fa-shield-halved me-1 text-warning"></i>
-                            AUTHORIZED BY: TECH ERA COMPUTER
+                            AUTHORIZED BY: SKILL BHARAT COMPUTER INSTITUTE
                         </div>
                     </div>
 
@@ -211,7 +211,7 @@
                         <!-- Middle-Left: Official Verified By Circular Seal -->
                         <div class="cert-verified-cell">
                             <div class="cert-seal-wrap">
-                                <img src="{{ $masterSeal }}" alt="Tech Era Official Seal" class="cert-verified-seal-img">
+                                <img src="{{ $masterSeal }}" alt="Skill Bharat Official Seal" class="cert-verified-seal-img">
                                 <div class="cert-verified-handwrite">Verified</div>
                             </div>
                             <div class="cert-sign-label">Verified By :</div>
@@ -242,7 +242,7 @@
                             </div>
                             <div class="cert-sign-rule"></div>
                             <div class="cert-sign-label">Authorised Signature</div>
-                            <div class="cert-sign-org">TECH ERA COMPUTER</div>
+                            <div class="cert-sign-org">SKILL BHARAT COMPUTER INSTITUTE</div>
                         </div>
 
                     </div>

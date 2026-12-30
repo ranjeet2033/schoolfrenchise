@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Courses Management - TECH ERA COMPUTER ERP')
+@section('title', 'Courses Management - SKILL BHARAT COMPUTER INSTITUTE ERP')
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">

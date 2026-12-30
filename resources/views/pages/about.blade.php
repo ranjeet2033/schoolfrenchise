@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'About Us | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'About Us | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
     <div class="dce-page-banner">
         <div class="container text-center text-md-start">
-            <h1>About {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</h1>
+            <h1>About {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</h1>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb dce-breadcrumb">
                     <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
@@ -22,7 +22,7 @@
                     <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-2 rounded-pill text-uppercase mb-2">Modern IT Training & Digital Skills</span>
                     <h2 class="fw-extrabold display-6 mb-3">Empowering Students with Real-World Technology Skills</h2>
                     <p class="lead text-muted">
-                        <strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong> is dedicated to delivering industry-relevant computer education, practical technical proficiencies, and digital empowerment to youth.
+                        <strong>{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</strong> is dedicated to delivering industry-relevant computer education, practical technical proficiencies, and digital empowerment to youth.
                     </p>
                     <p class="text-secondary">
                         Located at {{ $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105' }}, our campus is equipped with modern high-speed computer labs, individual 1:1 practice stations, bilingual typing modules (Hindi & English), and comprehensive syllabi designed to prepare students for corporate careers and competitive employment.
@@ -54,9 +54,9 @@
                 <div class="col-lg-5">
                     <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
                         <div class="p-4 text-white text-center" style="background: linear-gradient(135deg, #0a192f 0%, #0284c7 100%);">
-                            <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" class="rounded bg-white p-2 mb-3 shadow-sm" style="max-height: 80px; width: auto; object-fit: contain;">
-                            <h4 class="fw-bold mb-1">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</h4>
-                            <p class="small text-white-50 mb-0">{{ $instituteSettings['institute_tagline'] ?? 'Building Digital Skills for the Future' }}</p>
+                            <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" class="rounded bg-white p-2 mb-3 shadow-sm" style="max-height: 80px; width: auto; object-fit: contain;">
+                            <h4 class="fw-bold mb-1">{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</h4>
+                            <p class="small text-white-50 mb-0">{{ $instituteSettings['institute_tagline'] ?? 'Learn • Practice • Grow' }}</p>
                         </div>
                         <div class="card-body p-4">
                             <ul class="list-group list-group-flush small">

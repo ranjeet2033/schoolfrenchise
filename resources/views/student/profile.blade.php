@@ -1,6 +1,6 @@
 @extends('layouts.student')
 
-@section('title', 'My Profile - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'My Profile - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="container-fluid px-0">
@@ -88,7 +88,7 @@
                     </div>
 
                     <div class="p-2 bg-light rounded-2 text-muted small mt-2">
-                        <i class="fa-solid fa-shield-halved me-1 text-primary"></i> Affiliated with {{ $student->centre?->centre_name ?? 'TECH ERA COMPUTER' }}
+                        <i class="fa-solid fa-shield-halved me-1 text-primary"></i> Affiliated with {{ $student->centre?->centre_name ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}
                     </div>
                 </div>
 

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $course->course_name . ' (' . $course->course_code . ') | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
-@section('meta_description', 'Learn ' . $course->course_name . ' at ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') . '. Duration: ' . $course->duration . '. Eligibility: ' . $course->eligibility . '. Check syllabus, fees, and online admission enquiry.')
+@section('title', $course->course_name . ' (' . $course->course_code . ') | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
+@section('meta_description', 'Learn ' . $course->course_name . ' at ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') . '. Duration: ' . $course->duration . '. Eligibility: ' . $course->eligibility . '. Check syllabus, fees, and online admission enquiry.')
 
 @section('content')
     <div class="dce-page-banner">

@@ -107,7 +107,7 @@ class AdminStudentController extends Controller
             $docPath = $request->hasFile('id_proof') ? FileUploadService::uploadDocument($request->file('id_proof'), 'uploads/students/docs') : null;
 
             // Create Login User for Student
-            $userEmail = !empty($validated['email']) ? $validated['email'] : "student_{$rollNo}@techeracomputer.in";
+            $userEmail = !empty($validated['email']) ? $validated['email'] : "student_{$rollNo}@skillbharatcomputer.com";
             $studentUser = User::create([
                 'name' => $validated['full_name'],
                 'email' => $userEmail,
@@ -367,7 +367,7 @@ class AdminStudentController extends Controller
                 $student->user->update($userUpdates);
             } else {
                 $studentRole = Role::firstOrCreate(['name' => 'student'], ['display_name' => 'Student']);
-                $userEmail = !empty($validated['email']) ? $validated['email'] : "student_{$student->roll_no}@techeracomputer.in";
+                $userEmail = !empty($validated['email']) ? $validated['email'] : "student_{$student->roll_no}@skillbharatcomputer.com";
                 $newUser = User::firstOrCreate(
                     ['email' => $userEmail],
                     [

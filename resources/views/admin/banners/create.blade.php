@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Add New Hero Banner - TECH ERA COMPUTER ERP')
+@section('title', 'Add New Hero Banner - SKILL BHARAT COMPUTER INSTITUTE ERP')
 
 @section('content')
 <div class="container-fluid px-0">
@@ -51,7 +51,7 @@
                         <!-- Banner Title -->
                         <div class="mb-3">
                             <label class="form-label fw-semibold text-dark">Banner Title / Caption <span class="text-danger">*</span></label>
-                            <input type="text" name="title" class="form-control @error('title') is-invalid @enderror" value="{{ old('title') }}" placeholder="e.g. TECH ERA COMPUTER - Admission Open 2026-27" required>
+                            <input type="text" name="title" class="form-control @error('title') is-invalid @enderror" value="{{ old('title') }}" placeholder="e.g. SKILL BHARAT COMPUTER INSTITUTE - Admission Open 2026-27" required>
                             <div class="form-text small">Used for identification, screen readers, and SEO image alt-text.</div>
                             @error('title')
                                 <div class="invalid-feedback">{{ $message }}</div>

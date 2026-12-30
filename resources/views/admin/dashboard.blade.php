@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Executive Dashboard - TECH ERA COMPUTER ERP')
+@section('title', 'Executive Dashboard - SKILL BHARAT COMPUTER INSTITUTE ERP')
 
 @section('content')
 <!-- Page Header & Breadcrumb -->

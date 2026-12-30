@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'E-Books, Study Notes & Video Lectures Store | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'E-Books, Study Notes & Video Lectures Store | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 @section('meta_description', 'Purchase high-quality computer study notes, e-books, vocational PDFs, and specialized private video lectures with instant access.')
 
 @section('content')
 <!-- Header Banner -->
-<section class="dce-page-banner py-4 py-md-5 text-white">
-    <div class="container py-3">
+<section class="dce-page-banner text-white">
+    <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-8">
                 <span class="badge bg-warning text-dark px-3 py-2 fw-bold text-uppercase mb-3"><i class="fa-solid fa-graduation-cap me-1"></i> Digital Learning Hub</span>
@@ -74,13 +74,18 @@
                             <!-- Thumbnail & Badges (Clickable to details page) -->
                             <div class="position-relative" style="height: 190px; background-color: #0d2238; overflow: hidden;">
                                 <a href="{{ route('store.show', ['type' => $prod->type, 'slug' => $prod->slug]) }}" class="d-block w-100 h-100 text-decoration-none position-relative" title="View details of {{ $prod->title }}">
+                                    @php
+                                        $fallbackProdImg = $instituteSettings['default_product_url'] ?? asset('images/default-product.jpg');
+                                    @endphp
                                     @if($prod->thumbnail)
-                                        <img src="{{ $prod->thumbnail_url }}" alt="{{ $prod->title }}" class="w-100 h-100 object-fit-cover">
+                                        <img src="{{ $prod->thumbnail_url }}"
+                                             alt="{{ $prod->title }}"
+                                             class="w-100 h-100 object-fit-cover"
+                                             onerror="this.onerror=null; this.src='{{ $fallbackProdImg }}';">
                                     @else
-                                        <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-white p-3 text-center">
-                                            <i class="fa-solid {{ $prod->type === 'video' ? 'fa-play-circle fa-3x' : 'fa-file-pdf fa-3x' }} mb-2 text-warning"></i>
-                                            <span class="small text-uppercase fw-bold opacity-75">{{ $prod->category ?? 'Study Material' }}</span>
-                                        </div>
+                                        <img src="{{ $fallbackProdImg }}"
+                                             alt="{{ $prod->title }}"
+                                             class="w-100 h-100 object-fit-cover">
                                     @endif
                                 </a>
 

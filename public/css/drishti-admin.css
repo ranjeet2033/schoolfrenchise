@@ -1,13 +1,14 @@
-/* TECH ERA COMPUTER - Admin & Centre Management System Theme */
+/* SKILL BHARAT COMPUTER INSTITUTE - BharatSkills-Inspired Admin Theme */
 :root {
-    --dce-turquoise: #0891b2;
-    --dce-turquoise-dark: #0e7490;
-    --dce-turquoise-light: #06b6d4;
-    --dce-sidebar-bg: #0f172a;
-    --dce-sidebar-hover: #1e293b;
-    --dce-sidebar-active: #0891b2;
-    --dce-body-bg: #f8fafc;
-    --dce-card-border: #e2e8f0;
+    --dce-turquoise: var(--brand-secondary, #0047ab);
+    --dce-turquoise-dark: var(--brand-primary, #001f6b);
+    --dce-turquoise-light: #f5a623;
+    --dce-gold: var(--brand-accent, #d98a00);
+    --dce-sidebar-bg: #001448;
+    --dce-sidebar-hover: rgba(255, 255, 255, 0.08);
+    --dce-sidebar-active: var(--brand-accent, #d98a00);
+    --dce-body-bg: #f4f7fb;
+    --dce-card-border: #dbe3ef;
 }
 
 body.admin-body {
@@ -61,15 +62,16 @@ body.admin-body {
     box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.15);
 }
 
-/* TOP NAVBAR (Turquoise) */
+/* TOP NAVBAR (BharatSkills Royal Navy + Gold Border) */
 .dce-admin-topbar {
-    background: linear-gradient(135deg, var(--dce-turquoise), var(--dce-turquoise-dark)) !important;
+    background: linear-gradient(110deg, #001240 0%, var(--dce-turquoise-dark) 52%, var(--dce-turquoise) 100%) !important;
+    border-bottom: 3px solid var(--dce-gold);
     min-height: 58px;
     height: auto;
     position: sticky;
     top: 0;
     z-index: 1030;
-    box-shadow: 0 4px 15px rgba(8, 145, 178, 0.25);
+    box-shadow: 0 4px 18px rgba(0, 18, 64, 0.28);
     padding: 8px 16px;
 }
 
@@ -594,4 +596,356 @@ nav svg {
     .sidebar-backdrop.show {
         display: block;
     }
+}
+
+/* BharatSkills Navy & Gold Panel Accents */
+.btn-primary {
+    background-color: var(--brand-primary, #001f6b) !important;
+    border-color: var(--brand-primary, #001f6b) !important;
+}
+.btn-primary:hover {
+    background-color: var(--brand-secondary, #0047ab) !important;
+    border-color: var(--brand-secondary, #0047ab) !important;
+}
+.dce-admin-sidebar .nav-link.active,
+.dce-admin-sidebar a.active {
+    background: linear-gradient(90deg, rgba(217, 138, 0, 0.22), rgba(0, 71, 171, 0.18)) !important;
+    border-left: 3px solid var(--brand-accent, #d98a00) !important;
+    color: #ffd166 !important;
+}
+
+/* ==========================================================================
+   BharatSkills Global ERP Panel Polish (Admin Pages, Headers, Cards, Tables)
+   ========================================================================== */
+.sb-panel-header {
+    background: linear-gradient(115deg, #001240 0%, var(--brand-primary, #001f6b) 55%, var(--brand-secondary, #0047ab) 100%);
+    border-radius: 14px;
+    padding: 1.35rem 1.6rem;
+    border-bottom: 4px solid var(--brand-accent, #d98a00);
+    box-shadow: 0 10px 26px -10px rgba(0, 20, 72, 0.38);
+    position: relative;
+    overflow: hidden;
+}
+
+.sb-panel-header::after {
+    content: '';
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    top: -110px;
+    right: -60px;
+    background: radial-gradient(circle, rgba(245, 166, 35, 0.22) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.sb-panel-header > * {
+    position: relative;
+    z-index: 2;
+}
+
+.sb-panel-breadcrumb {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 209, 102, 0.35);
+    border-radius: 50px;
+    padding: 0.2rem 0.75rem;
+    display: inline-flex;
+    font-size: 0.76rem;
+}
+
+.sb-panel-breadcrumb a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.sb-panel-breadcrumb a:hover {
+    color: #ffd166;
+}
+
+.sb-panel-breadcrumb .breadcrumb-item.active {
+    color: #ffd166;
+    font-weight: 700;
+}
+
+.sb-panel-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    color: #f5a623;
+}
+
+/* Global Admin Cards Elevation & Crisp Borders */
+.admin-body .card {
+    border: 1px solid #dbe3ef !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 16px -4px rgba(0, 31, 107, 0.06), 0 1px 3px rgba(0, 31, 107, 0.03) !important;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-body .card:hover {
+    border-color: rgba(0, 71, 171, 0.28) !important;
+    box-shadow: 0 10px 24px -8px rgba(0, 31, 107, 0.12) !important;
+}
+
+.admin-body .card-header {
+    background-color: #f8fafd !important;
+    border-bottom: 1px solid #e6ecf5 !important;
+    padding: 0.85rem 1.2rem;
+}
+
+/* Clean ERP Tables across all Admin pages */
+.admin-body .table thead th {
+    background-color: #f1f5fb !important;
+    color: #0b1736 !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #dbe3ef !important;
+    padding: 0.7rem 0.9rem !important;
+    white-space: nowrap;
+}
+
+.admin-body .table tbody td {
+    padding: 0.72rem 0.9rem !important;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 0.84rem;
+}
+
+.admin-body .table tbody tr:hover {
+    background-color: #f6f9fe !important;
+}
+
+/* Breadcrumbs across all other Admin pages */
+.admin-body main .breadcrumb:not(.sb-panel-breadcrumb) {
+    background: #eef3fb;
+    border: 1px solid #dbe3ef;
+    border-radius: 50px;
+    padding: 0.22rem 0.8rem;
+    display: inline-flex;
+    font-size: 0.78rem;
+}
+
+.admin-body main .breadcrumb:not(.sb-panel-breadcrumb) a {
+    color: var(--brand-secondary, #0047ab);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-body .btn-warning {
+    background: linear-gradient(135deg, #f5a623 0%, #ffd166 100%) !important;
+    border: 1px solid #d98a00 !important;
+    color: #0b1736 !important;
+}
+
+/* ==========================================================================
+   BussinessManagement (Vyapaargo) Sidebar Color Palette - All Panels
+   Deep Navy Ink (#17233F) + Khatabook Gold (#D99A2B / #fbbf24)
+   ========================================================================== */
+.dce-admin-sidebar {
+    background: #17233F !important;
+    color: #8991A5 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 2px 0 18px -6px rgba(23, 35, 63, 0.28);
+}
+
+.dce-admin-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16) !important;
+}
+
+.dce-admin-sidebar .sidebar-heading {
+    color: #8991A5 !important;
+    font-weight: 700 !important;
+    font-size: 0.67rem !important;
+    letter-spacing: 1px !important;
+}
+
+.dce-admin-sidebar .dce-sidebar-nav .nav-link,
+.dce-admin-sidebar .nav-link {
+    color: #cbd5e1 !important;
+    font-weight: 500 !important;
+    font-size: 0.85rem !important;
+    border-radius: 8px !important;
+    border: 1px solid transparent !important;
+    margin: 2px 10px !important;
+    padding: 8px 12px !important;
+    transition: all 0.16s ease !important;
+}
+
+.dce-admin-sidebar .dce-sidebar-nav .nav-link i,
+.dce-admin-sidebar .nav-link i {
+    color: #94a3b8 !important;
+    transition: color 0.16s ease !important;
+}
+
+.dce-admin-sidebar .dce-sidebar-nav .nav-link:hover,
+.dce-admin-sidebar .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(217, 154, 43, 0.12) !important;
+}
+
+.dce-admin-sidebar .dce-sidebar-nav .nav-link:hover i,
+.dce-admin-sidebar .nav-link:hover i {
+    color: #e2e8f0 !important;
+}
+
+.dce-admin-sidebar .dce-sidebar-nav .nav-link.active,
+.dce-admin-sidebar .nav-link.active,
+.dce-admin-sidebar a.active {
+    color: #fbbf24 !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(251, 191, 36, 0.25) !important;
+    font-weight: 600 !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15) !important;
+}
+
+.dce-admin-sidebar .dce-sidebar-nav .nav-link.active i,
+.dce-admin-sidebar .nav-link.active i,
+.dce-admin-sidebar a.active i {
+    color: #fbbf24 !important;
+}
+
+/* Submenus inside dark navy-ink sidebar */
+.dce-admin-sidebar .collapse {
+    background-color: rgba(0, 0, 0, 0.16) !important;
+    border-radius: 8px;
+    margin: 2px 10px 4px 18px;
+    padding: 4px 0;
+}
+.dce-admin-sidebar .collapse .nav-link,
+.dce-admin-sidebar .text-white-50,
+.dce-admin-sidebar .text-light {
+    color: #cbd5e1 !important;
+}
+.dce-admin-sidebar .text-white {
+    color: #ffffff !important;
+}
+.dce-admin-sidebar hr {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    opacity: 1 !important;
+}
+
+/* ==========================================================================
+   Global Auto-Styled Hero Page Header Card (EVERY Admin & Centre Panel Page)
+   Turns bare top title+action rows into the crisp BharatSkills Navy+Gold banner!
+   ========================================================================== */
+main > div > .d-flex.justify-content-between:first-child,
+main > .container-fluid > .d-flex.justify-content-between:first-child,
+main > .container > .d-flex.justify-content-between:first-child {
+    background: linear-gradient(115deg, #001240 0%, var(--brand-primary, #001f6b) 55%, var(--brand-secondary, #0047ab) 100%) !important;
+    border-radius: 14px !important;
+    padding: 1.25rem 1.55rem !important;
+    margin-bottom: 1.35rem !important;
+    border-bottom: 4px solid var(--brand-accent, #d98a00) !important;
+    box-shadow: 0 10px 26px -10px rgba(0, 20, 72, 0.36) !important;
+    position: relative;
+    overflow: hidden;
+    color: #ffffff !important;
+}
+
+main > div > .d-flex.justify-content-between:first-child::after,
+main > .container-fluid > .d-flex.justify-content-between:first-child::after,
+main > .container > .d-flex.justify-content-between:first-child::after {
+    content: '';
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    top: -120px;
+    right: -60px;
+    background: radial-gradient(circle, rgba(245, 166, 35, 0.24) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+main > div > .d-flex.justify-content-between:first-child > *,
+main > .container-fluid > .d-flex.justify-content-between:first-child > *,
+main > .container > .d-flex.justify-content-between:first-child > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* White crisp headings & gold-accented icons inside auto hero headers */
+main > div > .d-flex.justify-content-between:first-child h1,
+main > div > .d-flex.justify-content-between:first-child h2,
+main > div > .d-flex.justify-content-between:first-child h3,
+main > div > .d-flex.justify-content-between:first-child h4,
+main > div > .d-flex.justify-content-between:first-child .text-dark,
+main > .container-fluid > .d-flex.justify-content-between:first-child h1,
+main > .container-fluid > .d-flex.justify-content-between:first-child h2,
+main > .container-fluid > .d-flex.justify-content-between:first-child h3,
+main > .container-fluid > .d-flex.justify-content-between:first-child h4,
+main > .container-fluid > .d-flex.justify-content-between:first-child .text-dark,
+main > .container > .d-flex.justify-content-between:first-child h1,
+main > .container > .d-flex.justify-content-between:first-child h2,
+main > .container > .d-flex.justify-content-between:first-child h3,
+main > .container > .d-flex.justify-content-between:first-child h4,
+main > .container > .d-flex.justify-content-between:first-child .text-dark {
+    color: #ffffff !important;
+}
+
+main > div > .d-flex.justify-content-between:first-child p,
+main > div > .d-flex.justify-content-between:first-child .text-muted,
+main > .container-fluid > .d-flex.justify-content-between:first-child p,
+main > .container-fluid > .d-flex.justify-content-between:first-child .text-muted,
+main > .container > .d-flex.justify-content-between:first-child p,
+main > .container > .d-flex.justify-content-between:first-child .text-muted {
+    color: #dbeafe !important;
+}
+
+main > div > .d-flex.justify-content-between:first-child h1 i,
+main > div > .d-flex.justify-content-between:first-child h2 i,
+main > div > .d-flex.justify-content-between:first-child h3 i,
+main > div > .d-flex.justify-content-between:first-child h4 i,
+main > .container-fluid > .d-flex.justify-content-between:first-child h1 i,
+main > .container-fluid > .d-flex.justify-content-between:first-child h2 i,
+main > .container-fluid > .d-flex.justify-content-between:first-child h3 i,
+main > .container-fluid > .d-flex.justify-content-between:first-child h4 i {
+    color: #ffd166 !important;
+}
+
+/* Crisp frosted pill breadcrumbs inside auto hero headers */
+main > div > .d-flex.justify-content-between:first-child .breadcrumb,
+main > .container-fluid > .d-flex.justify-content-between:first-child .breadcrumb,
+main > .container > .d-flex.justify-content-between:first-child .breadcrumb {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 209, 102, 0.4) !important;
+    color: #ffffff !important;
+}
+main > div > .d-flex.justify-content-between:first-child .breadcrumb a,
+main > .container-fluid > .d-flex.justify-content-between:first-child .breadcrumb a,
+main > .container > .d-flex.justify-content-between:first-child .breadcrumb a {
+    color: #f8fafc !important;
+}
+main > div > .d-flex.justify-content-between:first-child .breadcrumb .active,
+main > .container-fluid > .d-flex.justify-content-between:first-child .breadcrumb .active,
+main > .container > .d-flex.justify-content-between:first-child .breadcrumb .active {
+    color: #ffd166 !important;
+}
+
+/* Crisp high-contrast outline buttons inside auto hero headers */
+main > div > .d-flex.justify-content-between:first-child .btn-outline-secondary,
+main > div > .d-flex.justify-content-between:first-child .btn-outline-primary,
+main > div > .d-flex.justify-content-between:first-child .btn-outline-dark,
+main > .container-fluid > .d-flex.justify-content-between:first-child .btn-outline-secondary,
+main > .container-fluid > .d-flex.justify-content-between:first-child .btn-outline-primary,
+main > .container-fluid > .d-flex.justify-content-between:first-child .btn-outline-dark,
+main > .container > .d-flex.justify-content-between:first-child .btn-outline-secondary,
+main > .container > .d-flex.justify-content-between:first-child .btn-outline-primary,
+main > .container > .d-flex.justify-content-between:first-child .btn-outline-dark {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+    color: #ffffff !important;
+}
+main > div > .d-flex.justify-content-between:first-child .btn-outline-secondary:hover,
+main > div > .d-flex.justify-content-between:first-child .btn-outline-primary:hover,
+main > div > .d-flex.justify-content-between:first-child .btn-outline-dark:hover,
+main > .container-fluid > .d-flex.justify-content-between:first-child .btn-outline-secondary:hover,
+main > .container-fluid > .d-flex.justify-content-between:first-child .btn-outline-primary:hover,
+main > .container-fluid > .d-flex.justify-content-between:first-child .btn-outline-dark:hover {
+    background: #ffffff !important;
+    color: var(--brand-primary, #001f6b) !important;
+}
+main > div > .d-flex.justify-content-between:first-child .btn-primary,
+main > .container-fluid > .d-flex.justify-content-between:first-child .btn-primary {
+    background: linear-gradient(135deg, #f5a623 0%, #ffd166 100%) !important;
+    border: 1px solid #d98a00 !important;
+    color: #0b1736 !important;
+    font-weight: 700 !important;
 }

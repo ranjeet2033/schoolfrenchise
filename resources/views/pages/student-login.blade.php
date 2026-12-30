@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Student Login Portal | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Student Login Portal | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
     <div class="dce-page-banner">
@@ -16,7 +16,7 @@
                 <div class="col-lg-5 col-md-8">
                     <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 bg-white">
                         <div class="text-center mb-4">
-                            <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" class="mb-3" style="max-height: 75px; width: auto; object-fit: contain;">
+                            <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" class="mb-3" style="max-height: 75px; width: auto; object-fit: contain;">
                             <h3 class="fw-bold text-dark mb-1">Student Sign In</h3>
                             <small class="text-muted">Enter your Registration No. / Roll No. and Password</small>
                         </div>

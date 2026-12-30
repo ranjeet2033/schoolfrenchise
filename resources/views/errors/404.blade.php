@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', '404 - Page Not Found | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', '404 - Page Not Found | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <section class="py-5 my-md-5">

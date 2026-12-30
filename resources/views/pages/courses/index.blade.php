@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Courses Directory | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
-@section('meta_description', 'Explore industry-demand computer courses: ADCA, DCA, BCC, CCC, Tally Prime with GST, Typing, Python, and Graphic Design with practical lab sessions and digital certificate verification at TECH ERA COMPUTER.')
+@section('title', 'Courses Directory | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
+@section('meta_description', 'Explore industry-demand computer courses: ADCA, DCA, BCC, CCC, Tally Prime with GST, Typing, Python, and Graphic Design with practical lab sessions and digital certificate verification at SKILL BHARAT COMPUTER INSTITUTE.')
 
 @section('content')
     <div class="dce-page-banner">

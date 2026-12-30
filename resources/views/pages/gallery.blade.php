@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Photo & Event Gallery | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Photo & Event Gallery | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
     <div class="dce-page-banner">
@@ -19,7 +19,7 @@
         <div class="container">
             <div class="text-center max-w-700 mx-auto mb-5">
                 <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-2 rounded-pill uppercase mb-2">Moments of Excellence</span>
-                <h2 class="fw-extrabold display-6">Life at {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</h2>
+                <h2 class="fw-extrabold display-6">Life at {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</h2>
                 <p class="text-muted">Glimpses of computer labs, practical sessions, convocation ceremonies, and skill workshops.</p>
             </div>
 
@@ -95,7 +95,7 @@
                     <img id="mainGalleryModalImage" src="" alt="" class="img-fluid" style="max-height: 75vh; width: auto; object-fit: contain;">
                 </div>
                 <div class="modal-footer border-0 bg-light py-2 px-3 d-flex justify-content-between align-items-center">
-                    <small class="text-muted"><i class="fa-solid fa-certificate text-warning me-1"></i> {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }} &bull; Verified Campus Photo</small>
+                    <small class="text-muted"><i class="fa-solid fa-certificate text-warning me-1"></i> {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }} &bull; Verified Campus Photo</small>
                     <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
                 </div>
             </div>

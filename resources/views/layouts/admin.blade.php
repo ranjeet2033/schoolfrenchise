@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin ERP - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))</title>
+    <title>@yield('title', 'Admin ERP - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))</title>
 
     <!-- Browser Favicon & Touch Icons -->
     <link rel="icon" type="image/x-icon" href="{{ $instituteSettings['favicon_ico_url'] ?? asset('favicon.ico') }}">
@@ -22,8 +22,15 @@
     <!-- Bootstrap 5.3.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- ERP Admin CSS -->
-    <link rel="stylesheet" href="{{ asset('css/drishti-admin.css') }}">
+    <!-- ERP Admin CSS (BharatSkills Navy & Gold) -->
+    <link rel="stylesheet" href="{{ asset('css/drishti-admin.css') }}?v={{ filemtime(public_path('css/drishti-admin.css')) }}">
+    <style>
+        :root {
+            --brand-primary: {{ $instituteSettings['primary_color'] ?? '#001f6b' }};
+            --brand-secondary: {{ $instituteSettings['secondary_color'] ?? '#0047ab' }};
+            --brand-accent: {{ $instituteSettings['accent_color'] ?? '#d98a00' }};
+        }
+    </style>
     @stack('styles')
 </head>
 <body class="admin-body">
@@ -34,8 +41,8 @@
                 <i class="fa-solid fa-bars fs-5"></i>
             </button>
             <a class="navbar-brand d-flex align-items-center gap-2 text-white text-decoration-none overflow-hidden me-1" href="{{ route('admin.dashboard') }}">
-                <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" class="rounded bg-white p-1 flex-shrink-0" style="height: 34px; width: auto; object-fit: contain;">
-                <span class="fw-bold tracking-tight text-truncate" style="font-size: 0.95rem; max-width: 180px;">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }} <span class="fw-light opacity-75">ERP</span></span>
+                <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" class="rounded-circle bg-white flex-shrink-0 shadow-sm" style="height: 40px; width: 40px; object-fit: cover; border: 2px solid #f5a623; padding: 1px;">
+                <span class="fw-bold tracking-tight text-nowrap" style="font-size: 0.98rem;">{{ $instituteSettings['brand_short_name'] ?? 'SKILL BHARAT' }} <span class="fw-semibold" style="color: #ffd166;">ERP</span></span>
             </a>
             <span class="topbar-badge d-none d-md-inline-block">
                 {{ auth()->user()?->isSuperAdmin() ? 'HEAD OFFICE' : (auth()->user()?->centre?->centre_code ?? 'ADMIN PANEL') }}

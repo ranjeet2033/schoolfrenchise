@@ -135,7 +135,7 @@
 
             <div class="col-md-6">
                 <label class="form-label fw-semibold">Author Name</label>
-                <input type="text" name="author_name" class="form-control" placeholder="e.g. Tech Era Team" value="{{ old('author_name', 'Tech Era Team') }}">
+                <input type="text" name="author_name" class="form-control" placeholder="e.g. Skill Bharat Team" value="{{ old('author_name', 'Skill Bharat Team') }}">
             </div>
             <div class="col-md-6">
                 <label class="form-label fw-semibold">Featured Image</label>

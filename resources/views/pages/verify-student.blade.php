@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Student ID Card Live Verification | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Student ID Card Live Verification | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="dce-page-banner py-4" style="background: linear-gradient(135deg, #0b1a2e 0%, #1e3a5f 100%); color: #ffffff;">
@@ -9,7 +9,7 @@
             <i class="fa-solid fa-qrcode"></i> QR CODE AUTHENTICATION
         </div>
         <h2 class="fw-bold mb-1">Official Student ID Card Verification</h2>
-        <p class="text-white-50 small mb-0">Central Academic Credential Verification System &bull; {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</p>
+        <p class="text-white-50 small mb-0">Central Academic Credential Verification System &bull; {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</p>
     </div>
 </div>
 
@@ -46,7 +46,7 @@
                                         <div class="small text-muted text-uppercase fw-bold" style="font-size: 0.7rem; letter-spacing: 0.5px;">Issuing Franchise / Study Centre</div>
                                         <h4 class="fw-bolder text-dark mb-1">{{ $centre->centre_name ?? 'AUTHORIZED STUDY CENTRE' }}</h4>
                                         <div class="fw-bold small text-uppercase" style="color: #b45309;">
-                                            <i class="fa-solid fa-certificate me-1"></i> Authorized by {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}
+                                            <i class="fa-solid fa-certificate me-1"></i> Authorized by {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}
                                         </div>
                                         <div class="small text-muted mt-1" style="font-size: 0.75rem;">
                                             <i class="fa-solid fa-location-dot me-1 text-danger"></i> {{ $centre->centre_address ?? ($centre->district?->name . ', ' . ($centre->state?->name ?? 'Bihar')) }}
@@ -162,7 +162,7 @@
                                     <h4 class="fw-bold text-dark mb-1">{{ $student->full_name }}</h4>
                                     <div class="text-muted small mb-2">ID: <span class="font-monospace fw-bold text-dark">{{ $student->roll_no ?? $student->registration_no }}</span></div>
                                     <div class="small text-muted">Centre: <strong>{{ $centre->centre_name ?? 'N/A' }}</strong></div>
-                                    <div class="small text-muted">Authorization: <strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong></div>
+                                    <div class="small text-muted">Authorization: <strong>{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</strong></div>
                                     <div class="small text-danger fw-bold mt-2">Expired on: {{ $student->calculated_expiry_date ? $student->calculated_expiry_date->format('d-m-Y') : 'N/A' }}</div>
                                 </div>
                             </div>
@@ -186,7 +186,7 @@
                                 <div><strong>Student Name:</strong> {{ $student->full_name }}</div>
                                 <div><strong>Student ID:</strong> {{ $student->roll_no ?? $student->registration_no }}</div>
                                 <div><strong>Issuing Centre:</strong> {{ $centre->centre_name ?? 'N/A' }}</div>
-                                <div><strong>Authorized by:</strong> {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</div>
+                                <div><strong>Authorized by:</strong> {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</div>
                             </div>
                         </div>
                     </div>
@@ -216,7 +216,7 @@
                 @endif
 
                 <div class="text-center text-muted small mt-3">
-                    &copy; {{ date('Y') }} {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}. All Rights Reserved.
+                    &copy; {{ date('Y') }} {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}. All Rights Reserved.
                 </div>
             </div>
         </div>

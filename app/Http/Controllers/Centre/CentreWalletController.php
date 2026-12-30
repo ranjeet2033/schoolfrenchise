@@ -78,13 +78,13 @@ class CentreWalletController extends Controller
         $wallet = $centre->wallet;
 
         $adminUpiId = Setting::get('admin_upi_id', '9162384660@upi');
-        $adminUpiName = Setting::get('admin_upi_name', 'TECH ERA COMPUTER');
+        $adminUpiName = Setting::get('admin_upi_name', 'SKILL BHARAT COMPUTER INSTITUTE');
         $adminQrCode = Setting::get('admin_qr_code');
         $adminBank = [
             'name'       => Setting::get('admin_bank_name', 'State Bank of India'),
             'account_no' => Setting::get('admin_bank_account_no', '38491028472'),
             'ifsc'       => Setting::get('admin_bank_ifsc', 'SBIN0001234'),
-            'holder'     => Setting::get('admin_bank_holder', 'TECH ERA COMPUTER'),
+            'holder'     => Setting::get('admin_bank_holder', 'SKILL BHARAT COMPUTER INSTITUTE'),
         ];
 
         $defaultAmount = 1000.00;
@@ -123,7 +123,7 @@ class CentreWalletController extends Controller
         }
 
         $adminUpiId = Setting::get('admin_upi_id', '9162384660@upi');
-        $adminUpiName = Setting::get('admin_upi_name', 'TECH ERA COMPUTER');
+        $adminUpiName = Setting::get('admin_upi_name', 'SKILL BHARAT COMPUTER INSTITUTE');
 
         $upiUri = "upi://pay?pa=" . rawurlencode($adminUpiId) . "&pn=" . rawurlencode($adminUpiName) . "&am=" . number_format($amount, 2, '.', '') . "&cu=INR&tn=" . rawurlencode("Recharge " . $centre->centre_code);
         $qrSvg = QrCodeService::generateSvg($upiUri, 220);

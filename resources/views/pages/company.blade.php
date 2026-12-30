@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Institute Profile | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Institute Profile | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
     <div class="dce-page-banner">
@@ -20,15 +20,15 @@
             <div class="max-w-900 mx-auto">
                 <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" class="rounded bg-white p-2 shadow-sm" style="max-height: 70px; width: auto; object-fit: contain;">
+                        <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" class="rounded bg-white p-2 shadow-sm" style="max-height: 70px; width: auto; object-fit: contain;">
                         <div>
-                            <h2 class="fw-extrabold text-primary mb-1">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</h2>
-                            <p class="text-muted mb-0">{{ $instituteSettings['institute_tagline'] ?? 'Building Digital Skills for the Future' }}</p>
+                            <h2 class="fw-extrabold text-primary mb-1">{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</h2>
+                            <p class="text-muted mb-0">{{ $instituteSettings['institute_tagline'] ?? 'Learn • Practice • Grow' }}</p>
                         </div>
                     </div>
                     
                     <p class="lead text-muted">
-                        <strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong> is a dedicated computer training and digital skill development centre providing high-quality technical education, vocational diploma certifications, and practical job-oriented training.
+                        <strong>{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</strong> is a dedicated computer training and digital skill development centre providing high-quality technical education, vocational diploma certifications, and practical job-oriented training.
                     </p>
                     <hr class="my-4">
 

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Admission Application Status | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Admission Application Status | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="dce-page-banner">

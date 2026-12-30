@@ -153,7 +153,7 @@ class CentreStudentController extends Controller
                 $docPath = $request->hasFile('id_proof') ? FileUploadService::uploadDocument($request->file('id_proof'), 'uploads/students/docs') : null;
 
                 // 1. Create or Find User Login
-                $userEmail = !empty($validated['email']) ? $validated['email'] : "student_{$rollNo}@techeracomputer.in";
+                $userEmail = !empty($validated['email']) ? $validated['email'] : "student_{$rollNo}@skillbharatcomputer.com";
                 $studentUser = User::create([
                     'name' => $validated['full_name'],
                     'email' => $userEmail,

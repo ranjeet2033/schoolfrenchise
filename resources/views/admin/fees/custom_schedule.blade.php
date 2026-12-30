@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Configure Instalment Schedule - ' . ($admission->student?->roll_no ?? $admission->id) . ' - TECH ERA COMPUTER')
+@section('title', 'Configure Instalment Schedule - ' . ($admission->student?->roll_no ?? $admission->id) . ' - SKILL BHARAT COMPUTER INSTITUTE')
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">

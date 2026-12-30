@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Refund and Cancellation Policy | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Refund and Cancellation Policy | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
     <div class="dce-page-banner">
@@ -38,7 +38,7 @@
 
                     <h5 class="fw-bold text-dark mt-4">3. Grievance Redressal</h5>
                     <p class="text-secondary">
-                        For any billing or transaction inquiries, contact our campus desk at <strong>{{ $instituteSettings['contact_phone'] ?? '9162384660' }}</strong> or visit {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }} at {{ $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105' }}.
+                        For any billing or transaction inquiries, contact our campus desk at <strong>{{ $instituteSettings['contact_phone'] ?? '9162384660' }}</strong> or visit {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }} at {{ $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105' }}.
                     </p>
                 </div>
             </div>

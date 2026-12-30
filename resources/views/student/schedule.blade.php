@@ -1,6 +1,6 @@
 @extends('layouts.student')
 
-@section('title', 'Batch Schedule & Timetable - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Batch Schedule & Timetable - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="container-fluid px-0">

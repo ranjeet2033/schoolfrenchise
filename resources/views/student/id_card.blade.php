@@ -1,6 +1,6 @@
 @extends('layouts.student')
 
-@section('title', 'Digital Student ID Card - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Digital Student ID Card - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @push('styles')
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
@@ -533,14 +533,14 @@
             <!-- Front Header -->
             <div class="front-header">
                 @php
-                    $franchiseLogo = $centre->centre_logo_url ?? ($instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png'));
+                    $franchiseLogo = $centre->centre_logo_url ?? ($instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png'));
                 @endphp
                 @include('partials.documents.watermark', ['width' => '160px', 'opacity' => '0.045'])
-                <img src="{{ $franchiseLogo }}" alt="{{ $centre->centre_name }}" class="front-header-logo" onerror="this.onerror=null;this.src='{{ asset('images/tech-era-logo.png') }}';">
+                <img src="{{ $franchiseLogo }}" alt="{{ $centre->centre_name }}" class="front-header-logo" onerror="this.onerror=null;this.src='{{ asset('images/skill-bharat-logo.png') }}';">
                 <div class="front-header-info">
                     <h1 class="franchise-title">{{ $centre->centre_name ?? 'AMAN COMPUTER SKILLS ACADEMY' }}</h1>
                     <div class="franchise-address">Address: {{ $centre->centre_address ?? ($centre->district?->name . ', ' . ($centre->state?->name ?? 'Bihar')) }}</div>
-                    <div class="authorized-sub">Authorized by: {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</div>
+                    <div class="authorized-sub">Authorized by: {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</div>
                 </div>
             </div>
 
@@ -655,7 +655,7 @@
                             <path id="frontSealTextStudent" d="M 18,50 A 32,32 0 1,1 82,50 A 32,32 0 1,1 18,50" fill="none"/>
                             <text font-size="7" font-weight="bold" fill="#0369a1" letter-spacing="1">
                                 <textPath href="#frontSealTextStudent" startOffset="50%" text-anchor="middle">
-                                    {{ strtoupper(substr($centre->centre_name ?? 'TECH ERA COMPUTER', 0, 24)) }}
+                                    {{ strtoupper(substr($centre->centre_name ?? 'SKILL BHARAT COMPUTER INSTITUTE', 0, 24)) }}
                                 </textPath>
                             </text>
                             <path d="M40,54 L50,48 L60,54 L50,60 Z M44,57 L44,63 C44,65 56,65 56,63 L56,57" fill="#0284c7" stroke="#0369a1" stroke-width="0.8"/>
@@ -756,8 +756,8 @@
                 <div class="stamp-center">
                     @if(!empty($centre->seal_url))
                         <img src="{{ $centre->seal_url }}" alt="Seal" style="width: 58px; height: 58px; object-fit: contain;">
-                    @elseif(file_exists(public_path('images/tech-era-seal.png')))
-                        <img src="{{ asset('images/tech-era-seal.png') }}" alt="Tech Era Seal" style="width: 58px; height: 58px; object-fit: contain;">
+                    @elseif(file_exists(public_path('images/skill-bharat-seal.png')))
+                        <img src="{{ asset('images/skill-bharat-seal.png') }}" alt="Skill Bharat Seal" style="width: 58px; height: 58px; object-fit: contain;">
                     @else
                         <svg viewBox="0 0 100 100" style="width: 58px; height: 58px;">
                             <circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="2,1"/>
@@ -766,7 +766,7 @@
                             <path id="backSealTextStudent" d="M 18,50 A 32,32 0 1,1 82,50 A 32,32 0 1,1 18,50" fill="none"/>
                             <text font-size="7" font-weight="bold" fill="#0369a1" letter-spacing="1">
                                 <textPath href="#backSealTextStudent" startOffset="50%" text-anchor="middle">
-                                    {{ strtoupper(substr($centre->centre_name ?? 'TECH ERA COMPUTER', 0, 24)) }}
+                                    {{ strtoupper(substr($centre->centre_name ?? 'SKILL BHARAT COMPUTER INSTITUTE', 0, 24)) }}
                                 </textPath>
                             </text>
                             <path d="M40,54 L50,48 L60,54 L50,60 Z M44,57 L44,63 C44,65 56,65 56,63 L56,57" fill="#0284c7" stroke="#0369a1" stroke-width="0.8"/>
@@ -778,7 +778,7 @@
             <!-- Bottom Branding -->
             <div class="back-branding">
                 <h4 class="back-franchise-name">{{ $centre->centre_name ?? 'AMAN COMPUTER INSTITUTE' }}</h4>
-                <div class="back-authorized-by">Authorized by: {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER PVT LTD' }}</div>
+                <div class="back-authorized-by">Authorized by: {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE PVT LTD' }}</div>
                 <p class="back-address">Address: {{ $centre->centre_address ?? ($centre->district?->name . ', ' . ($centre->state?->name ?? 'Bihar') . ' - 805432') }}</p>
             </div>
 

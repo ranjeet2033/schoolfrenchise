@@ -1,6 +1,6 @@
 @extends('layouts.centre')
 
-@section('title', 'Recharge Franchise Wallet - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Recharge Franchise Wallet - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <style>
@@ -505,7 +505,7 @@
                         <ul class="list-unstyled mb-0 small">
                             <li class="py-2 border-bottom d-flex justify-content-between align-items-center">
                                 <span class="text-muted">Account Holder:</span>
-                                <strong class="text-dark">{{ $adminBank['holder'] ?? ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') }}</strong>
+                                <strong class="text-dark">{{ $adminBank['holder'] ?? ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') }}</strong>
                             </li>
                             <li class="py-2 border-bottom d-flex justify-content-between align-items-center">
                                 <span class="text-muted">Bank Name:</span>
@@ -620,7 +620,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             key: data.key_id || "{{ $razorpayKeyId }}",
                             amount: data.amount_paise || (data.amount * 100),
                             currency: data.currency || "INR",
-                            name: "{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}",
+                            name: "{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}",
                             description: "Franchise Wallet Recharge - {{ $centre->centre_code }}",
                             order_id: (data.order_id && data.order_id.startsWith('order_')) ? data.order_id : undefined,
                             prefill: {

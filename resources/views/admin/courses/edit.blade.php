@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Course - ' . $course->course_name . ' - TECH ERA COMPUTER')
+@section('title', 'Edit Course - ' . $course->course_name . ' - SKILL BHARAT COMPUTER INSTITUTE')
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">

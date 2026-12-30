@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Check Admission Status | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Check Admission Status | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
     <div class="dce-page-banner">
@@ -50,7 +50,7 @@
                                 <div class="dce-verified-header d-flex justify-content-between align-items-center">
                                     <div>
                                         <h4 class="fw-bold mb-0 text-white"><i class="fa-solid fa-circle-check me-2"></i>Verified Student Admission Record</h4>
-                                        <small class="text-white-50">Central Database of {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</small>
+                                        <small class="text-white-50">Central Database of {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</small>
                                     </div>
                                     <span class="badge bg-white text-success px-3 py-2 fw-bold uppercase">
                                         {{ $student->status == 'completed' ? 'Course Completed' : 'Active Student' }}

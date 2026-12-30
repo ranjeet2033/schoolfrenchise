@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Privacy Policy | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Privacy Policy | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
     <div class="dce-page-banner">
@@ -25,7 +25,7 @@
 
                     <h5 class="fw-bold text-dark mt-4">1. Information We Collect</h5>
                     <p class="text-secondary">
-                        <strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong> collects student and franchise applicant information including full name, guardian name, email, phone number, physical address, photographs, and educational qualifications strictly for student admission, fee administration, exam scheduling, and certificate issuance.
+                        <strong>{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</strong> collects student and franchise applicant information including full name, guardian name, email, phone number, physical address, photographs, and educational qualifications strictly for student admission, fee administration, exam scheduling, and certificate issuance.
                     </p>
 
                     <h5 class="fw-bold text-dark mt-4">2. Use of Information</h5>

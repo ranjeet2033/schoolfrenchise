@@ -1,6 +1,6 @@
 @extends('layouts.centre')
 
-@section('title', 'Collect Student Fee - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Collect Student Fee - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="mb-4">

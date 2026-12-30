@@ -1,6 +1,6 @@
 @extends('layouts.centre')
 
-@section('title', 'Manage Dedicated Landing Page - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Manage Dedicated Landing Page - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
@@ -251,7 +251,7 @@
                     <div class="row g-3">
                         <div class="col-md-12">
                             <label class="form-label small fw-bold">About Section Heading</label>
-                            <input type="text" name="about_heading" value="{{ old('about_heading', $landingPage->about_heading) }}" class="form-control" placeholder="e.g. Welcome to TECH ERA COMPUTER Study Centre">
+                            <input type="text" name="about_heading" value="{{ old('about_heading', $landingPage->about_heading) }}" class="form-control" placeholder="e.g. Welcome to SKILL BHARAT COMPUTER INSTITUTE Study Centre">
                         </div>
 
                         <div class="col-md-12">

@@ -1,19 +1,35 @@
 @extends('layouts.admin')
 
-@section('title', 'System Settings - TECH ERA COMPUTER')
+@section('title', 'Complete Rebranding & System Settings - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
-<div class="container-fluid px-0" style="max-width: 1050px;">
+@php
+    $resolvePreview = function (?string $path): ?string {
+        if (empty($path)) return null;
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) return $path;
+        if (file_exists(public_path($path))) return asset($path) . '?v=' . @filemtime(public_path($path));
+        if (file_exists(public_path('storage/' . ltrim($path, '/')))) return asset('storage/' . ltrim($path, '/'));
+        return null;
+    };
+@endphp
+<div class="container-fluid px-0" style="max-width: 1080px;">
     <!-- Header -->
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
         <div>
-            <h2 class="h3 fw-bold text-dark mb-1">System & Institutional Settings</h2>
-            <p class="text-muted small mb-0">Configure branding, contact helplines, academic sessions, receipt numbering formats, and system integrations.</p>
+            <h2 class="h3 fw-bold text-dark mb-1">Complete Rebranding & System Settings</h2>
+            <p class="text-muted small mb-0">Update brand name, domain, logo, seal, signature, colors, contact details, and payment settings across the entire project in one place.</p>
         </div>
         <div class="d-flex gap-2">
             <button type="submit" form="settingsForm" class="btn btn-primary shadow-sm px-4">
                 <i class="fa-solid fa-floppy-disk me-1"></i> Save Changes
             </button>
+        </div>
+    </div>
+
+    <div class="alert alert-primary border-0 shadow-sm d-flex align-items-start gap-2 mb-4">
+        <i class="fa-solid fa-wand-magic-sparkles mt-1"></i>
+        <div class="small">
+            <strong>Global One-Click Rebranding:</strong> Any change saved here automatically updates the public website, Admin/Centre/Student portals, SEO meta tags, certificates, marksheets, admit cards, ID cards, fee receipts, and system notifications.
         </div>
     </div>
 
@@ -24,9 +40,9 @@
         <div class="card border-0 shadow-sm rounded-3 bg-white mb-4">
             <div class="card-header bg-white border-0 pt-4 px-4 pb-0">
                 <h5 class="fw-bold text-dark mb-1">
-                    <i class="fa-solid fa-award me-2 text-primary"></i> 1. Institute Identity & Branding
+                    <i class="fa-solid fa-award me-2 text-primary"></i> 1. Institute Identity, Domain & Branding
                 </h5>
-                <p class="text-muted small mb-0">Configure legal registered name, accreditation slogans, logos, and official stamps.</p>
+                <p class="text-muted small mb-0">Configure legal name, short brand name, domain, tagline, theme colors, logo, favicon, seal, and signature.</p>
             </div>
             <div class="card-body p-4">
                 <div class="row g-3">
@@ -38,12 +54,45 @@
                         @enderror
                     </div>
 
+                    <div class="col-md-3">
+                        <label for="brand_short_name" class="form-label small fw-bold">Short Brand Name</label>
+                        <input type="text" name="brand_short_name" id="brand_short_name" class="form-control @error('brand_short_name') is-invalid @enderror" value="{{ old('brand_short_name', $settings['brand_short_name'] ?? 'SKILL BHARAT') }}" placeholder="e.g. SKILL BHARAT">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="director_name" class="form-label small fw-bold">Director / Signatory Name</label>
+                        <input type="text" name="director_name" id="director_name" class="form-control @error('director_name') is-invalid @enderror" value="{{ old('director_name', $settings['director_name'] ?? '') }}" placeholder="Optional">
+                    </div>
+
                     <div class="col-md-6">
-                        <label for="institute_tagline" class="form-label small fw-bold">Accreditation Tagline / Subtitle</label>
-                        <input type="text" name="institute_tagline" id="institute_tagline" class="form-control @error('institute_tagline') is-invalid @enderror" value="{{ old('institute_tagline', $settings['institute_tagline']) }}">
+                        <label for="institute_tagline" class="form-label small fw-bold">Brand Tagline / Slogan</label>
+                        <input type="text" name="institute_tagline" id="institute_tagline" class="form-control @error('institute_tagline') is-invalid @enderror" value="{{ old('institute_tagline', $settings['institute_tagline']) }}" placeholder="e.g. Learn • Practice • Grow">
                         @error('institute_tagline')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="parent_foundation" class="form-label small fw-bold">Parent Company / Trust / Legal Entity</label>
+                        <input type="text" name="parent_foundation" id="parent_foundation" class="form-control @error('parent_foundation') is-invalid @enderror" value="{{ old('parent_foundation', $settings['parent_foundation'] ?? $settings['institute_name']) }}">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="site_domain" class="form-label small fw-bold">Official Domain Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="fa-solid fa-globe text-primary"></i></span>
+                            <input type="text" name="site_domain" id="site_domain" class="form-control font-monospace @error('site_domain') is-invalid @enderror" value="{{ old('site_domain', $settings['site_domain'] ?? 'skillbharatcomputer.com') }}" placeholder="skillbharatcomputer.com">
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <label for="website" class="form-label small fw-bold">Full Website URL</label>
+                        <input type="url" name="website" id="website" class="form-control font-monospace @error('website') is-invalid @enderror" value="{{ old('website', $settings['website'] ?? 'https://skillbharatcomputer.com') }}" placeholder="https://skillbharatcomputer.com">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="corporate_cin" class="form-label small fw-bold">CIN / Reg. No. (Optional)</label>
+                        <input type="text" name="corporate_cin" id="corporate_cin" class="form-control font-monospace @error('corporate_cin') is-invalid @enderror" value="{{ old('corporate_cin', $settings['corporate_cin'] ?? '') }}" placeholder="CIN / Registration No.">
                     </div>
 
                     <div class="col-12">
@@ -55,50 +104,135 @@
                         @enderror
                     </div>
 
+                    <div class="col-12">
+                        <label for="footer_copyright" class="form-label small fw-bold">Footer Copyright Text</label>
+                        <input type="text" name="footer_copyright" id="footer_copyright" class="form-control @error('footer_copyright') is-invalid @enderror" value="{{ old('footer_copyright', $settings['footer_copyright'] ?? '') }}" placeholder="© 2026 SKILL BHARAT COMPUTER INSTITUTE. All Rights Reserved.">
+                    </div>
+
+                    <!-- Brand Theme Colors -->
+                    <div class="col-12">
+                        <div class="p-3 bg-light rounded border">
+                            <div class="small fw-bold text-dark mb-2"><i class="fa-solid fa-palette me-1 text-primary"></i> Brand Theme Colors</div>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="primary_color" class="form-label small mb-1">Primary Color (Navy/Header)</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="color" id="primary_color_picker" class="form-control form-control-color" value="{{ old('primary_color', $settings['primary_color'] ?? '#001f6b') }}" onchange="document.getElementById('primary_color').value = this.value">
+                                        <input type="text" name="primary_color" id="primary_color" class="form-control font-monospace" value="{{ old('primary_color', $settings['primary_color'] ?? '#001f6b') }}" oninput="document.getElementById('primary_color_picker').value = this.value">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="secondary_color" class="form-label small mb-1">Secondary Color (Royal Blue)</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="color" id="secondary_color_picker" class="form-control form-control-color" value="{{ old('secondary_color', $settings['secondary_color'] ?? '#0047ab') }}" onchange="document.getElementById('secondary_color').value = this.value">
+                                        <input type="text" name="secondary_color" id="secondary_color" class="form-control font-monospace" value="{{ old('secondary_color', $settings['secondary_color'] ?? '#0047ab') }}" oninput="document.getElementById('secondary_color_picker').value = this.value">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="accent_color" class="form-label small mb-1">Accent Color (Gold/Highlight)</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="color" id="accent_color_picker" class="form-control form-control-color" value="{{ old('accent_color', $settings['accent_color'] ?? '#d98a00') }}" onchange="document.getElementById('accent_color').value = this.value">
+                                        <input type="text" name="accent_color" id="accent_color" class="form-control font-monospace" value="{{ old('accent_color', $settings['accent_color'] ?? '#d98a00') }}" oninput="document.getElementById('accent_color_picker').value = this.value">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- File Uploads -->
-                    <div class="col-md-4">
-                        <label for="institute_logo" class="form-label small fw-bold">Institute Header Logo</label>
+                    <div class="col-md-3">
+                        <label for="institute_logo" class="form-label small fw-bold">Institute Logo</label>
                         <input type="file" name="institute_logo" id="institute_logo" class="form-control form-control-sm @error('institute_logo') is-invalid @enderror" accept="image/jpeg,image/png,image/webp">
                         <div class="form-text small">PNG/JPG/WebP, max 2MB.</div>
                         @error('institute_logo')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
-                        @if(!empty($settings['institute_logo']))
+                        @if($logoPreview = $resolvePreview($settings['institute_logo'] ?? null))
                             <div class="mt-2 p-2 border rounded bg-light text-center">
-                                <img src="{{ asset('storage/' . $settings['institute_logo']) }}" alt="Current Logo" class="img-fluid" style="max-height: 48px;">
+                                <img src="{{ $logoPreview }}" alt="Current Logo" class="img-fluid" style="max-height: 56px;">
                                 <div class="small text-muted mt-1 font-monospace" style="font-size: 0.7rem;">Active Logo</div>
                             </div>
                         @endif
                     </div>
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label for="institute_favicon" class="form-label small fw-bold">Browser Favicon</label>
-                        <input type="file" name="institute_favicon" id="institute_favicon" class="form-control form-control-sm @error('institute_favicon') is-invalid @enderror" accept="image/jpeg,image/png,image/webp">
+                        <input type="file" name="institute_favicon" id="institute_favicon" class="form-control form-control-sm @error('institute_favicon') is-invalid @enderror" accept="image/jpeg,image/png,image/webp,image/x-icon">
                         <div class="form-text small">Square image, max 1MB.</div>
                         @error('institute_favicon')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
-                        @if(!empty($settings['institute_favicon']))
+                        @if($favPreview = $resolvePreview($settings['institute_favicon'] ?? null))
                             <div class="mt-2 p-2 border rounded bg-light text-center">
-                                <img src="{{ asset('storage/' . $settings['institute_favicon']) }}" alt="Current Favicon" style="max-height: 32px;">
+                                <img src="{{ $favPreview }}" alt="Current Favicon" style="max-height: 40px;">
                                 <div class="small text-muted mt-1 font-monospace" style="font-size: 0.7rem;">Active Favicon</div>
                             </div>
                         @endif
                     </div>
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label for="institute_seal" class="form-label small fw-bold">Official Seal / Stamp</label>
                         <input type="file" name="institute_seal" id="institute_seal" class="form-control form-control-sm @error('institute_seal') is-invalid @enderror" accept="image/jpeg,image/png,image/webp">
                         <div class="form-text small">Transparent PNG for certificates.</div>
                         @error('institute_seal')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
-                        @if(!empty($settings['institute_seal']))
+                        @if($sealPreview = $resolvePreview($settings['institute_seal'] ?? null))
                             <div class="mt-2 p-2 border rounded bg-light text-center">
-                                <img src="{{ asset('storage/' . $settings['institute_seal']) }}" alt="Current Seal" class="img-fluid" style="max-height: 48px;">
+                                <img src="{{ $sealPreview }}" alt="Current Seal" class="img-fluid" style="max-height: 56px;">
                                 <div class="small text-muted mt-1 font-monospace" style="font-size: 0.7rem;">Active Stamp</div>
                             </div>
                         @endif
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="director_signature" class="form-label small fw-bold">Director Signature</label>
+                        <input type="file" name="director_signature" id="director_signature" class="form-control form-control-sm @error('director_signature') is-invalid @enderror" accept="image/jpeg,image/png,image/webp">
+                        <div class="form-text small">Transparent PNG for certs.</div>
+                        @error('director_signature')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                        @if($sigPreview = $resolvePreview($settings['director_signature'] ?? null))
+                            <div class="mt-2 p-2 border rounded bg-light text-center">
+                                <img src="{{ $sigPreview }}" alt="Current Signature" class="img-fluid" style="max-height: 48px;">
+                                <div class="small text-muted mt-1 font-monospace" style="font-size: 0.7rem;">Active Signature</div>
+                            </div>
+                        @endif
+                    </div>
+
+                    <!-- White-Label Default Banners & Fallback Covers -->
+                    <div class="col-12 mt-2">
+                        <div class="p-3 bg-light rounded border">
+                            <div class="small fw-bold text-dark mb-2">
+                                <i class="fa-solid fa-images me-1 text-primary"></i> White-Label Default Banner &amp; Fallback Product Covers
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="inner_banner_image" class="form-label small fw-bold">Inner Pages Banner Background</label>
+                                    <input type="file" name="inner_banner_image" id="inner_banner_image" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp">
+                                    <div class="form-text small">Used on About, Courses, Store, Mock Tests, Contact, etc.</div>
+                                    @if($ibPreview = $resolvePreview($settings['inner_banner_image'] ?? 'images/banners/banner3.jpg'))
+                                        <img src="{{ $ibPreview }}" alt="Inner Banner" class="img-fluid rounded border mt-2" style="max-height: 60px; width: 100%; object-fit: cover;">
+                                    @endif
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="default_product_image" class="form-label small fw-bold">Default Store Product Cover</label>
+                                    <input type="file" name="default_product_image" id="default_product_image" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp">
+                                    <div class="form-text small">Fallback image when an E-Book/Course has no thumbnail.</div>
+                                    @if($dpPreview = $resolvePreview($settings['default_product_image'] ?? 'images/default-product.jpg'))
+                                        <img src="{{ $dpPreview }}" alt="Default Product Cover" class="img-fluid rounded border mt-2" style="max-height: 60px; width: 100%; object-fit: cover;">
+                                    @endif
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="default_mocktest_image" class="form-label small fw-bold">Default Mock Test Cover</label>
+                                    <input type="file" name="default_mocktest_image" id="default_mocktest_image" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp">
+                                    <div class="form-text small">Fallback image when a Mock Test has no thumbnail.</div>
+                                    @if($dmPreview = $resolvePreview($settings['default_mocktest_image'] ?? 'images/default-mocktest.jpg'))
+                                        <img src="{{ $dmPreview }}" alt="Default Mock Test Cover" class="img-fluid rounded border mt-2" style="max-height: 60px; width: 100%; object-fit: cover;">
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -146,12 +280,40 @@
                         @enderror
                     </div>
 
-                    <div class="col-12">
+                    <div class="col-md-8">
                         <label for="corporate_address" class="form-label small fw-bold">Corporate Headquarters Postal Address <span class="text-danger">*</span></label>
                         <textarea name="corporate_address" id="corporate_address" rows="2" class="form-control @error('corporate_address') is-invalid @enderror" required>{{ old('corporate_address', $settings['corporate_address']) }}</textarea>
                         @error('corporate_address')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="site_office_hours" class="form-label small fw-bold">Office Working Hours</label>
+                        <input type="text" name="site_office_hours" id="site_office_hours" class="form-control" value="{{ old('site_office_hours', $settings['site_office_hours'] ?? 'Mon - Sat: 9:00 AM - 6:00 PM') }}" placeholder="Mon - Sat: 9:00 AM - 6:00 PM">
+                    </div>
+
+                    <div class="col-12">
+                        <div class="p-3 bg-light rounded border">
+                            <div class="small fw-bold text-dark mb-2"><i class="fa-solid fa-share-nodes me-1 text-primary"></i> Social Media Links (Optional)</div>
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <input type="text" name="social_facebook" class="form-control form-control-sm" value="{{ old('social_facebook', $settings['social_facebook'] ?? '') }}" placeholder="Facebook URL">
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" name="social_instagram" class="form-control form-control-sm" value="{{ old('social_instagram', $settings['social_instagram'] ?? '') }}" placeholder="Instagram URL">
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" name="social_youtube" class="form-control form-control-sm" value="{{ old('social_youtube', $settings['social_youtube'] ?? '') }}" placeholder="YouTube URL">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" name="social_telegram" class="form-control form-control-sm" value="{{ old('social_telegram', $settings['social_telegram'] ?? '') }}" placeholder="Telegram Channel URL">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" name="social_linkedin" class="form-control form-control-sm" value="{{ old('social_linkedin', $settings['social_linkedin'] ?? '') }}" placeholder="LinkedIn URL">
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -434,7 +596,7 @@
                         <label for="admin_upi_id" class="form-label small fw-bold">Head Office Official UPI ID <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light"><i class="fa-solid fa-at text-success"></i></span>
-                            <input type="text" name="admin_upi_id" id="admin_upi_id" class="form-control font-monospace fw-bold @error('admin_upi_id') is-invalid @enderror" value="{{ old('admin_upi_id', $settings['admin_upi_id'] ?? '9162384660@upi') }}" placeholder="e.g. 9162384660@upi or techeracomputer@okaxis">
+                            <input type="text" name="admin_upi_id" id="admin_upi_id" class="form-control font-monospace fw-bold @error('admin_upi_id') is-invalid @enderror" value="{{ old('admin_upi_id', $settings['admin_upi_id'] ?? '9162384660@upi') }}" placeholder="e.g. 9162384660@upi or skillbharat@okaxis">
                         </div>
                         <div class="form-text small">This UPI ID is embedded into the dynamic QR code generated for franchises to scan and pay.</div>
                         @error('admin_upi_id')
@@ -446,7 +608,7 @@
                         <label for="admin_upi_name" class="form-label small fw-bold">Payee / Account Display Name <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light"><i class="fa-solid fa-building text-primary"></i></span>
-                            <input type="text" name="admin_upi_name" id="admin_upi_name" class="form-control fw-semibold @error('admin_upi_name') is-invalid @enderror" value="{{ old('admin_upi_name', $settings['admin_upi_name'] ?? 'TECH ERA COMPUTER') }}" placeholder="e.g. TECH ERA COMPUTER">
+                            <input type="text" name="admin_upi_name" id="admin_upi_name" class="form-control fw-semibold @error('admin_upi_name') is-invalid @enderror" value="{{ old('admin_upi_name', $settings['admin_upi_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') }}" placeholder="e.g. SKILL BHARAT COMPUTER INSTITUTE">
                         </div>
                         <div class="form-text small">Displayed on PhonePe, GPay, Paytm as the verified receiver name.</div>
                         @error('admin_upi_name')
@@ -461,9 +623,9 @@
                         @error('admin_qr_code')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
-                        @if(!empty($settings['admin_qr_code']))
+                        @if($qrPreview = $resolvePreview($settings['admin_qr_code'] ?? null))
                             <div class="mt-2 p-2 border rounded bg-light d-flex align-items-center gap-3">
-                                <img src="{{ asset('storage/' . $settings['admin_qr_code']) }}" alt="Uploaded QR Code" class="img-thumbnail" style="max-height: 80px;">
+                                <img src="{{ $qrPreview }}" alt="Uploaded QR Code" class="img-thumbnail" style="max-height: 80px;">
                                 <div class="small">
                                     <span class="badge bg-success">Uploaded Merchant QR</span>
                                     <div class="text-muted mt-1 font-monospace" style="font-size: 0.72rem;">{{ $settings['admin_qr_code'] }}</div>
@@ -474,7 +636,7 @@
 
                     <div class="col-md-6">
                         <label for="admin_bank_holder" class="form-label small fw-bold">Bank Account Holder Name</label>
-                        <input type="text" name="admin_bank_holder" id="admin_bank_holder" class="form-control @error('admin_bank_holder') is-invalid @enderror" value="{{ old('admin_bank_holder', $settings['admin_bank_holder'] ?? 'TECH ERA COMPUTER') }}" placeholder="TECH ERA COMPUTER">
+                        <input type="text" name="admin_bank_holder" id="admin_bank_holder" class="form-control @error('admin_bank_holder') is-invalid @enderror" value="{{ old('admin_bank_holder', $settings['admin_bank_holder'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') }}" placeholder="SKILL BHARAT COMPUTER INSTITUTE">
                         @error('admin_bank_holder')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror

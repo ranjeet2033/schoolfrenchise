@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Audit Log Inspection - #LOG-' . $auditLog->id . ' - TECH ERA COMPUTER')
+@section('title', 'Audit Log Inspection - #LOG-' . $auditLog->id . ' - SKILL BHARAT COMPUTER INSTITUTE')
 
 @section('content')
 <div class="container-fluid px-0">

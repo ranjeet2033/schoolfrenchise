@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') . ' | Building Digital Skills for the Future')</title>
-    <meta name="description" content="@yield('meta_description', ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') . ' - Leading Computer Training Institute offering ADCA, DCA, Typing, Tally Prime with GST, and Programming courses in Sasbahana, Sheikhpura, Bihar.')">
-    <meta name="keywords" content="@yield('meta_keywords', 'TECH ERA COMPUTER, Sheikhpura Computer Institute, ADCA, DCA, Typing, Tally Prime, Web Development, Certificate Verification, Bihar, Sasbahana')">
-    <meta name="author" content="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}">
+    <title>@yield('title', ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') . ' | Learn • Practice • Grow')</title>
+    <meta name="description" content="@yield('meta_description', ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') . ' - Leading Computer Training Institute offering ADCA, DCA, Typing, Tally Prime with GST, and Programming courses in Sasbahana, Sheikhpura, Bihar.')">
+    <meta name="keywords" content="@yield('meta_keywords', 'SKILL BHARAT COMPUTER INSTITUTE, Sheikhpura Computer Institute, ADCA, DCA, Typing, Tally Prime, Web Development, Certificate Verification, Bihar, Sasbahana')">
+    <meta name="author" content="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="{{ url()->current() }}">
 
@@ -20,26 +20,26 @@
 
     <!-- Open Graph / Facebook Meta Tags -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}">
-    <meta property="og:title" content="@yield('title', ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))">
-    <meta property="og:description" content="@yield('meta_description', 'Building Digital Skills for the Future - Premier Computer Institute in Sheikhpura, Bihar.')">
+    <meta property="og:site_name" content="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}">
+    <meta property="og:title" content="@yield('title', ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))">
+    <meta property="og:description" content="@yield('meta_description', 'Learn • Practice • Grow - Premier Computer Institute in Sheikhpura, Bihar.')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="@yield('meta_image', $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png'))">
+    <meta property="og:image" content="@yield('meta_image', $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png'))">
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('title', ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))">
-    <meta name="twitter:description" content="@yield('meta_description', 'Building Digital Skills for the Future - Premier Computer Institute in Sheikhpura, Bihar.')">
-    <meta name="twitter:image" content="@yield('meta_image', $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png'))">
+    <meta name="twitter:title" content="@yield('title', ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))">
+    <meta name="twitter:description" content="@yield('meta_description', 'Learn • Practice • Grow - Premier Computer Institute in Sheikhpura, Bihar.')">
+    <meta name="twitter:image" content="@yield('meta_image', $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png'))">
 
     <!-- Schema.org EducationalOrganization JSON-LD -->
     <script type="application/ld+json">
     {
       "@@context": "https://schema.org",
       "@type": "EducationalOrganization",
-      "name": "{{ addslashes($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') }}",
+      "name": "{{ addslashes($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') }}",
       "url": "{{ url('/') }}",
-      "logo": "{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}",
+      "logo": "{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}",
       "telephone": "+91{{ $instituteSettings['contact_phone'] ?? '9162384660' }}",
       "address": {
         "@type": "PostalAddress",
@@ -65,6 +65,15 @@
     <!-- Custom Brand CSS -->
     <link rel="stylesheet" href="{{ asset('css/drishti-custom.css') }}?v={{ filemtime(public_path('css/drishti-custom.css')) }}">
 
+    <style>
+        :root {
+            --brand-primary: {{ $instituteSettings['primary_color'] ?? '#001f6b' }};
+            --brand-secondary: {{ $instituteSettings['secondary_color'] ?? '#0047ab' }};
+            --brand-accent: {{ $instituteSettings['accent_color'] ?? '#d98a00' }};
+            --brand-badge-text: "★  {{ addslashes(strtoupper($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE')) }}";
+            --brand-inner-banner: url('{{ $instituteSettings['inner_banner_url'] ?? asset('images/banners/banner3.jpg') }}');
+        }
+    </style>
     @stack('styles')
 </head>
 <body>
@@ -116,18 +125,25 @@
         <!-- 2. Main Navigation Bar -->
         <nav class="navbar navbar-expand-lg dce-navbar py-2 py-lg-3">
             <div class="container d-flex align-items-center justify-content-between flex-nowrap w-100">
-                <!-- Brand / Logo -->
-                <a class="dce-brand-logo d-flex align-items-center gap-2 text-decoration-none text-nowrap" href="{{ route('home') }}" style="min-width: 0;">
-                    <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" 
-                         alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" 
-                         class="dce-brand-img img-fluid flex-shrink-0" 
-                         style="max-height: 42px; width: auto; object-fit: contain;">
-                    <div class="dce-brand-text text-truncate">
-                        <div class="dce-brand-title fw-bold text-nowrap">
-                            <span style="color: #0284c7;">TECH</span> <span style="color: #ea580c;">ERA</span> <span class="dce-brand-suffix" style="color: #0f172a; display: inline !important;">COMPUTER</span>
+                <!-- Brand / Logo (Clean 2-Line Lockup - Zero Clipping) -->
+                <a class="dce-brand-logo d-flex align-items-center gap-2 text-decoration-none flex-shrink-0 me-3" href="{{ route('home') }}">
+                    <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" 
+                         alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" 
+                         class="dce-brand-img rounded-circle bg-white flex-shrink-0 shadow-sm" 
+                         style="width: 50px; height: 50px; object-fit: cover; border: 2px solid var(--brand-accent, #d98a00); padding: 1px;">
+                    <div class="dce-brand-text d-flex flex-column justify-content-center">
+                        @php
+                            $__navName = trim($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE');
+                            $__navWords = preg_split('/\s+/', $__navName);
+                            $__navLine1A = $__navWords[0] ?? 'SKILL';
+                            $__navLine1B = $__navWords[1] ?? '';
+                            $__navLine2  = count($__navWords) > 2 ? implode(' ', array_slice($__navWords, 2)) : ($instituteSettings['institute_tagline'] ?? 'Learn • Practice • Grow');
+                        @endphp
+                        <div class="dce-brand-title fw-extrabold text-nowrap" style="background: none; -webkit-text-fill-color: initial; font-size: 1.24rem; line-height: 1.05; letter-spacing: -0.3px;">
+                            <span style="color: var(--brand-primary, #001f6b);">{{ $__navLine1A }}</span>@if($__navLine1B) <span style="color: var(--brand-accent, #d98a00);">{{ $__navLine1B }}</span>@endif
                         </div>
-                        <div class="dce-brand-sub d-none d-md-block text-truncate">
-                            {{ $instituteSettings['institute_tagline'] ?? 'Building Digital Skills for the Future' }}
+                        <div class="text-nowrap fw-bold text-uppercase" style="font-size: 0.64rem; letter-spacing: 1.15px; color: #334155; line-height: 1.25; margin-top: 2px;">
+                            {{ $__navLine2 }}
                         </div>
                     </div>
                 </a>
@@ -239,7 +255,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Contact Us</a>
+                            <a class="nav-link text-nowrap {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Contact Us</a>
                         </li>
                     </ul>
                 </div>
@@ -250,15 +266,15 @@
         <div class="offcanvas offcanvas-end d-lg-none dce-mobile-drawer" tabindex="-1" id="dceOffcanvasNav" aria-labelledby="dceOffcanvasNavLabel">
             <div class="offcanvas-header bg-dark text-white p-3 align-items-center">
                 <div class="d-flex align-items-center gap-2">
-                    <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" 
-                         alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" 
-                         class="rounded bg-white p-1" 
-                         style="height: 38px; width: auto; object-fit: contain;">
+                    <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" 
+                         alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" 
+                         class="rounded-circle bg-white flex-shrink-0 shadow-sm" 
+                         style="width: 44px; height: 44px; object-fit: cover; border: 2px solid #f5a623; padding: 1px;">
                     <div>
                         <div class="fw-bold fs-6 lh-1" id="dceOffcanvasNavLabel">
-                            <span style="color: #38bdf8;">TECH</span> <span style="color: #fb923c;">ERA</span> COMPUTER
+                            <span style="color: #ffffff;">{{ $instituteSettings['brand_short_name'] ?? 'SKILL BHARAT' }}</span>
                         </div>
-                        <span class="text-white-50" style="font-size: 0.68rem;">Building Digital Skills</span>
+                        <span style="color: #ffd166; font-size: 0.68rem;">{{ $instituteSettings['institute_tagline'] ?? 'Learn • Practice • Grow' }}</span>
                     </div>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -543,7 +559,7 @@
             <div class="row align-items-center justify-content-center">
                 <div class="col-lg-8">
                     <h3 class="fw-bold mb-1"><i class="fa-solid fa-headset text-warning me-2"></i> Need Admission Guidance or Information?</h3>
-                    <p class="mb-0 text-light opacity-75">Connect directly with TECH ERA COMPUTER Helpdesk for prompt assistance.</p>
+                    <p class="mb-0 text-light opacity-75">Connect directly with SKILL BHARAT COMPUTER INSTITUTE Helpdesk for prompt assistance.</p>
                 </div>
                 <div class="col-lg-4 mt-3 mt-lg-0">
                     <a href="tel:{{ $instituteSettings['contact_phone'] ?? '9162384660' }}" class="btn btn-warning text-dark btn-lg fw-bold px-4 rounded-2 shadow-sm">
@@ -561,22 +577,22 @@
                 <!-- About Col -->
                 <div class="col-lg-4 col-md-6">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" 
-                             alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" 
-                             class="img-fluid bg-white p-1 rounded-2 shadow-sm" 
-                             style="max-height: 52px; width: auto; object-fit: contain;">
+                        <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" 
+                             alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" 
+                             class="rounded-circle bg-white flex-shrink-0 shadow" 
+                             style="width: 62px; height: 62px; object-fit: cover; border: 2px solid #f5a623; padding: 1px;">
                         <div>
-                            <h4 class="text-white fw-bold mb-0" style="font-size: 1.25rem;">
-                                <span style="color: #38bdf8;">TECH</span> <span style="color: #fb923c;">ERA</span> COMPUTER
+                            <h4 class="text-white fw-bold mb-0" style="font-size: 1.15rem; line-height: 1.25;">
+                                {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}
                             </h4>
-                            <div class="text-secondary small">{{ $instituteSettings['institute_tagline'] ?? 'Building Digital Skills for the Future' }}</div>
+                            <div class="small" style="color: #ffd166;">{{ $instituteSettings['institute_tagline'] ?? 'Learn • Practice • Grow' }}</div>
                         </div>
                     </div>
                     <p class="text-secondary small mb-3">
-                        {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }} is a premier computer technology institute offering career-oriented IT programs, programming, accounting, and typing courses designed to build job-ready digital skills.
+                        {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }} is a premier computer technology institute offering career-oriented IT programs, programming, accounting, and typing courses designed to build job-ready digital skills.
                     </p>
                     <div class="d-flex gap-2">
-                        <a href="https://api.whatsapp.com/send?phone=91{{ $instituteSettings['contact_phone'] ?? '9162384660' }}&text=Hi%20Tech%20Era%20Computer" target="_blank" class="btn btn-outline-light btn-sm rounded-circle" style="width:36px; height:36px;"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://api.whatsapp.com/send?phone=91{{ $instituteSettings['contact_phone'] ?? '9162384660' }}&text={{ urlencode('Hi ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE')) }}" target="_blank" class="btn btn-outline-light btn-sm rounded-circle" style="width:36px; height:36px;"><i class="fa-brands fa-whatsapp"></i></a>
                         <a href="tel:{{ $instituteSettings['contact_phone'] ?? '9162384660' }}" class="btn btn-outline-light btn-sm rounded-circle" style="width:36px; height:36px;"><i class="fa-solid fa-phone"></i></a>
                     </div>
                 </div>
@@ -624,7 +640,7 @@
             <!-- Bottom Legal Bar -->
             <div class="dce-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
                 <div>
-                    &copy; {{ date('Y') }} <strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong>. All Rights Reserved.
+                    &copy; {{ date('Y') }} <strong>{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</strong>. All Rights Reserved.
                 </div>
                 <div class="d-flex gap-3 small">
                     <a href="{{ route('privacy') }}" class="text-secondary text-decoration-none">Privacy Policy</a>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $centre->centre_name }} | Authorized Study Centre ({{ $centre->centre_code }})</title>
-    <meta name="description" content="{{ $landingPage->tagline ?? ($centre->centre_name . ' - Authorized Tech Era Computer Education Centre offering certified diploma and vocational courses.') }}">
+    <meta name="description" content="{{ $landingPage->tagline ?? ($centre->centre_name . ' - Authorized Skill Bharat Computer Institute Education Centre offering certified diploma and vocational courses.') }}">
 
     <!-- Favicon & Touch Icons -->
     <link rel="icon" type="image/x-icon" href="{{ $instituteSettings['favicon_ico_url'] ?? asset('favicon.ico') }}">
@@ -595,7 +595,7 @@
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="d-flex align-items-center flex-wrap gap-2">
                 <span class="badge bg-centre-accent text-white font-monospace">{{ $centre->centre_code }}</span>
-                <span class="d-none d-sm-inline">Authorized Study Centre of <strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong></span>
+                <span class="d-none d-sm-inline">Authorized Study Centre of <strong>{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</strong></span>
                 @if(!empty($landingPage->custom_phone))
                     <a href="tel:{{ $landingPage->custom_phone }}" class="text-white text-decoration-none ms-sm-2">
                         <i class="fa-solid fa-phone me-1 text-warning"></i>{{ $landingPage->custom_phone }}
@@ -624,10 +624,10 @@
     <nav class="navbar navbar-expand-lg centre-nav sticky-top py-2">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url()->current() }}">
-                <img src="{{ $landingPage->effective_logo_url }}" alt="{{ $landingPage->custom_centre_name ?? $centre->centre_name }}" height="48" class="rounded" onerror="this.onerror=null;this.src='{{ asset('images/tech-era-logo.png') }}';">
+                <img src="{{ $landingPage->effective_logo_url }}" alt="{{ $landingPage->custom_centre_name ?? $centre->centre_name }}" height="48" class="rounded" onerror="this.onerror=null;this.src='{{ asset('images/skill-bharat-logo.png') }}';">
                 <div>
                     <div class="text-centre-accent fw-bold text-uppercase d-block" style="font-size: 0.68rem; letter-spacing: 0.4px;">
-                        <i class="fa-solid fa-shield-halved me-1"></i> Authorized Study Center of Tech Era Computer
+                        <i class="fa-solid fa-shield-halved me-1"></i> Authorized Study Center of Skill Bharat Computer Institute
                     </div>
                     <h5 class="fw-bold mb-0 text-centre-primary" style="letter-spacing: -0.3px;">{{ $landingPage->custom_centre_name ?? $centre->centre_name }}</h5>
                     <span class="small text-muted d-block font-monospace" style="font-size: 0.75rem;">{{ $landingPage->header_subtext ?? ('Code: ' . $centre->centre_code . ' | ' . $centre->city) }}</span>
@@ -920,7 +920,7 @@
                                 </tr>
                                 <tr>
                                     <td class="text-muted">Head Office:</td>
-                                    <td><strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong></td>
+                                    <td><strong>{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</strong></td>
                                 </tr>
                                 <tr>
                                     <td class="text-muted">Direct Mobile:</td>
@@ -1355,7 +1355,7 @@
     <footer class="bg-centre-primary text-white py-3 border-top border-3 border-centre-accent">
         <div class="container text-center">
             <p class="mb-1 fw-bold">{{ $centre->centre_name }} (Centre Code: {{ $centre->centre_code }})</p>
-            <p class="small text-white-50 mb-0">Affiliated with {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }} | Verified Study Branch</p>
+            <p class="small text-white-50 mb-0">Affiliated with {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }} | Verified Study Branch</p>
         </div>
     </footer>
 

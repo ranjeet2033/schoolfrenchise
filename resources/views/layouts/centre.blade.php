@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Franchise Portal - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))</title>
+    <title>@yield('title', 'Franchise Portal - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))</title>
 
     <!-- Browser Favicon & Touch Icons -->
     <link rel="icon" type="image/x-icon" href="{{ $instituteSettings['favicon_ico_url'] ?? asset('favicon.ico') }}">
@@ -21,24 +21,25 @@
 
     <!-- Bootstrap 5.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/drishti-admin.css') }}?v={{ filemtime(public_path('css/drishti-admin.css')) }}">
 
     <style>
         :root {
-            --centre-navy: #0f172a;
-            --centre-navy-dark: #0a101f;
-            --centre-navy-sidebar: #131b2e;
-            --centre-indigo: #1e1b4b;
-            --centre-indigo-light: #312e81;
-            --centre-accent: #f59e0b;
-            --centre-accent-hover: #d97706;
-            --centre-cyan: #0284c7;
-            --centre-cyan-light: #38bdf8;
+            --centre-navy: {{ $instituteSettings['primary_color'] ?? '#001f6b' }};
+            --centre-navy-dark: #001240;
+            --centre-navy-sidebar: #001448;
+            --centre-indigo: #002373;
+            --centre-indigo-light: {{ $instituteSettings['secondary_color'] ?? '#0047ab' }};
+            --centre-accent: {{ $instituteSettings['accent_color'] ?? '#d98a00' }};
+            --centre-accent-hover: #b87300;
+            --centre-cyan: {{ $instituteSettings['secondary_color'] ?? '#0047ab' }};
+            --centre-cyan-light: #f5a623;
             --centre-teal: #0d9488;
-            --centre-text-dark: #0f172a;
-            --centre-text-muted: #64748b;
-            --centre-bg-page: #f8fafc;
+            --centre-text-dark: #0b1736;
+            --centre-text-muted: #475569;
+            --centre-bg-page: #f4f7fb;
             --centre-card-bg: #ffffff;
-            --centre-border: #e2e8f0;
+            --centre-border: #dbe3ef;
             --centre-sidebar-width: 270px;
             --centre-sidebar-collapsed-width: 76px;
             --centre-header-height: 64px;
@@ -356,11 +357,11 @@
             vertical-align: middle;
         }
 
-        /* Top Header */
+        /* Top Header (BharatSkills Royal Navy + Gold Border) */
         .centre-header {
-            background: linear-gradient(135deg, #090e1f 0%, #0f172a 45%, #1e1b4b 100%);
-            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.25);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: linear-gradient(110deg, #001240 0%, var(--centre-navy) 52%, var(--centre-indigo-light) 100%);
+            box-shadow: 0 4px 18px rgba(0, 18, 64, 0.28);
+            border-bottom: 3px solid var(--centre-accent);
             position: sticky;
             top: 0;
             min-height: 56px;
@@ -429,11 +430,11 @@
             position: relative;
         }
 
-        /* Sidebar Styling */
+        /* Sidebar Styling (BussinessManagement Deep Navy Ink #17233F + Khatabook Gold #D99A2B) */
         .centre-sidebar {
             width: var(--centre-sidebar-width);
-            background-color: var(--centre-navy-sidebar);
-            color: #94a3b8;
+            background: #17233F;
+            color: #8991A5;
             flex-shrink: 0;
             position: sticky;
             top: var(--centre-header-height);
@@ -443,6 +444,7 @@
             display: flex;
             flex-direction: column;
             border-right: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 2px 0 18px -6px rgba(23, 35, 63, 0.28);
             z-index: 1040;
             transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -451,35 +453,41 @@
             width: 5px;
         }
         .centre-sidebar::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.1);
+            background: rgba(0, 0, 0, 0.12);
         }
         .centre-sidebar::-webkit-scrollbar-thumb {
-            background: #334155;
+            background: rgba(255, 255, 255, 0.16);
             border-radius: 4px;
         }
         .centre-sidebar::-webkit-scrollbar-thumb:hover {
-            background: #475569;
+            background: rgba(255, 255, 255, 0.26);
         }
 
         /* Sidebar Centre Profile Card */
         .centre-sidebar-profile {
             padding: 16px;
-            background: linear-gradient(180deg, rgba(30, 27, 75, 0.6) 0%, rgba(15, 23, 42, 0.6) 100%);
+            background: rgba(255, 255, 255, 0.04);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .centre-sidebar-profile .text-white {
+            color: #ffffff !important;
+        }
+        .centre-sidebar-profile .text-white-50 {
+            color: #94a3b8 !important;
         }
 
         .centre-avatar-box {
             width: 44px;
             height: 44px;
             border-radius: 10px;
-            background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
-            color: #ffffff;
+            background: linear-gradient(135deg, #D99A2B 0%, #B87F1B 100%);
+            color: #17233F;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.25rem;
-            font-weight: 700;
-            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(217, 154, 43, 0.3);
             flex-shrink: 0;
         }
 
@@ -489,11 +497,11 @@
         }
 
         .centre-nav-heading {
-            font-size: 0.68rem;
+            font-size: 0.67rem;
             text-transform: uppercase;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: 1px;
-            color: #64748b;
+            color: #8991A5;
             padding: 14px 14px 6px;
             display: flex;
             align-items: center;
@@ -502,48 +510,47 @@
 
         .centre-sidebar .nav-link {
             color: #cbd5e1;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 500;
-            padding: 10px 14px;
+            padding: 9px 12px;
             border-radius: 8px;
             margin-bottom: 2px;
             display: flex;
             align-items: center;
             gap: 12px;
-            min-height: 44px;
+            min-height: 40px;
             text-decoration: none;
-            transition: all 0.2s ease;
+            transition: all 0.16s ease;
             position: relative;
+            border: 1px solid transparent;
         }
 
         .centre-sidebar .nav-link i {
             width: 22px;
-            font-size: 1.05rem;
+            font-size: 0.98rem;
             color: #94a3b8;
             text-align: center;
-            transition: all 0.2s ease;
+            transition: color 0.16s ease;
             flex-shrink: 0;
         }
 
         .centre-sidebar .nav-link:hover {
             color: #ffffff;
-            background-color: rgba(255, 255, 255, 0.08);
-            transform: translateX(2px);
+            background-color: rgba(217, 154, 43, 0.12);
         }
 
         .centre-sidebar .nav-link:hover i {
-            color: var(--centre-cyan-light);
+            color: #e2e8f0;
         }
 
         .centre-sidebar .nav-link.active {
-            color: #ffffff;
-            background: linear-gradient(90deg, rgba(2, 132, 199, 0.25) 0%, rgba(30, 27, 75, 0.2) 100%);
-            border-left: 3px solid var(--centre-cyan-light);
-            font-weight: 700;
+            color: #fbbf24 !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(251, 191, 36, 0.25) !important;
+            font-weight: 600 !important;
         }
-
         .centre-sidebar .nav-link.active i {
-            color: var(--centre-cyan-light);
+            color: #fbbf24 !important;
         }
 
         .centre-sidebar .nav-link .badge {
@@ -930,13 +937,13 @@
                 </button>
 
                 <a href="{{ route('centre.dashboard') }}" class="text-white text-decoration-none d-flex align-items-center gap-2 overflow-hidden">
-                    <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" 
-                         alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" 
-                         class="rounded bg-white p-1 flex-shrink-0 centre-header-logo" 
-                         style="height: 34px; width: auto; object-fit: contain;">
+                    <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" 
+                         alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" 
+                         class="rounded-circle bg-white flex-shrink-0 centre-header-logo shadow-sm" 
+                         style="width: 40px; height: 40px; object-fit: cover; border: 2px solid #f5a623; padding: 1px;">
                     <div class="overflow-hidden lh-1">
                         <div class="centre-brand-title text-white text-truncate">
-                            {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}
+                            {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}
                         </div>
                         <div class="centre-brand-sub text-warning fw-semibold text-truncate mt-0.5">AUTHORIZED STUDY CENTRE PORTAL</div>
                     </div>
@@ -1025,10 +1032,10 @@
             <!-- Mobile Drawer Header with Close Button -->
             <div class="d-flex d-lg-none justify-content-between align-items-center p-3 border-bottom border-white-50 border-opacity-10">
                 <div class="d-flex align-items-center gap-2">
-                    <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" 
-                         alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" 
-                         class="rounded bg-white p-1" 
-                         style="height: 32px; width: auto;">
+                    <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" 
+                         alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" 
+                         class="rounded-circle bg-white flex-shrink-0 shadow-sm" 
+                         style="width: 38px; height: 38px; object-fit: cover; border: 2px solid #f5a623; padding: 1px;">
                     <div class="text-white fw-bold small">FRANCHISE MENU</div>
                 </div>
                 <button type="button" class="btn btn-sm btn-outline-light rounded-circle" id="centreSidebarCloseBtn" style="width: 32px; height: 32px; padding: 0;">
@@ -1235,7 +1242,7 @@
             <div class="centre-sidebar-footer">
                 <div class="centre-sidebar-footer-text d-flex align-items-center justify-content-between">
                     <div>
-                        <div class="text-white small fw-bold">TECH ERA ERP</div>
+                        <div class="text-white small fw-bold">SKILL BHARAT ERP</div>
                         <div class="text-white-50" style="font-size: 0.72rem;">Helpline: 9162384660</div>
                     </div>
                     <span class="badge bg-success-subtle text-success font-monospace">ONLINE</span>

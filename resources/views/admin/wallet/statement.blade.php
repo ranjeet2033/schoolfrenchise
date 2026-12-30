@@ -35,8 +35,8 @@
         <div class="border-bottom pb-4 mb-4">
             <div class="row align-items-center">
                 <div class="col-8">
-                    <h3 class="fw-bold text-dark mb-1">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</h3>
-                    <div class="text-muted small">{{ $instituteSettings['site_tagline'] ?? 'Building Digital Skills for the Future' }}</div>
+                    <h3 class="fw-bold text-dark mb-1">{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</h3>
+                    <div class="text-muted small">{{ $instituteSettings['site_tagline'] ?? 'Learn • Practice • Grow' }}</div>
                     <div class="small text-muted">{{ $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105' }} | Phone: {{ $instituteSettings['contact_phone'] ?? '9162384660' }}</div>
                 </div>
                 <div class="col-4 text-end">
@@ -149,7 +149,7 @@
             <div class="col-6 text-center">
                 <div class="border-top pt-2 mx-auto" style="width: 200px;">
                     <div class="small fw-bold">Authorized Accounts Officer</div>
-                    <div class="text-muted" style="font-size: 10px;">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</div>
+                    <div class="text-muted" style="font-size: 10px;">{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</div>
                 </div>
             </div>
         </div>

@@ -533,13 +533,13 @@
             <!-- Header -->
             <div class="front-header">
                 @php
-                    $franchiseLogo = $centre->centre_logo_url ?? ($instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png'));
+                    $franchiseLogo = $centre->centre_logo_url ?? ($instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png'));
                 @endphp
-                <img src="{{ $franchiseLogo }}" alt="{{ $centre->centre_name }}" class="front-header-logo" onerror="this.onerror=null;this.src='{{ asset('images/tech-era-logo.png') }}';">
+                <img src="{{ $franchiseLogo }}" alt="{{ $centre->centre_name }}" class="front-header-logo" onerror="this.onerror=null;this.src='{{ asset('images/skill-bharat-logo.png') }}';">
                 <div class="front-header-info">
-                    <h1 class="franchise-title">{{ $centre->centre_name ?? 'TECH ERA COMPUTER STUDY CENTRE' }}</h1>
+                    <h1 class="franchise-title">{{ $centre->centre_name ?? 'SKILL BHARAT COMPUTER INSTITUTE STUDY CENTRE' }}</h1>
                     <div class="franchise-address">Address: {{ $centre->address ?? ($centre->city . ', ' . ($centre->district?->name ?? '') . ', ' . ($centre->state?->name ?? 'Bihar')) }}</div>
-                    <div class="authorized-sub">Authorized by: {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</div>
+                    <div class="authorized-sub">Authorized by: {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</div>
                 </div>
             </div>
 
@@ -646,8 +646,8 @@
                 <div class="stamp-center">
                     @if(!empty($centre->seal_url))
                         <img src="{{ $centre->seal_url }}" alt="Seal" style="width: 44px; height: 44px; object-fit: contain;">
-                    @elseif(file_exists(public_path('images/tech-era-seal.png')))
-                        <img src="{{ asset('images/tech-era-seal.png') }}" alt="Tech Era Seal" style="width: 44px; height: 44px; object-fit: contain;">
+                    @elseif(file_exists(public_path('images/skill-bharat-seal.png')))
+                        <img src="{{ asset('images/skill-bharat-seal.png') }}" alt="Skill Bharat Seal" style="width: 44px; height: 44px; object-fit: contain;">
                     @else
                         <svg viewBox="0 0 100 100" style="width: 44px; height: 44px;">
                             <circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="2,1"/>
@@ -656,7 +656,7 @@
                             <path id="dirSealText" d="M 18,50 A 32,32 0 1,1 82,50 A 32,32 0 1,1 18,50" fill="none"/>
                             <text font-size="7" font-weight="bold" fill="#0369a1" letter-spacing="1">
                                 <textPath href="#dirSealText" startOffset="50%" text-anchor="middle">
-                                    {{ strtoupper(substr($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER', 0, 24)) }}
+                                    {{ strtoupper(substr($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE', 0, 24)) }}
                                 </textPath>
                             </text>
                             <path d="M40,54 L50,48 L60,54 L50,60 Z M44,57 L44,63 C44,65 56,65 56,63 L56,57" fill="#0284c7" stroke="#0369a1" stroke-width="0.8"/>
@@ -703,7 +703,7 @@
             <div class="back-terms-box">
                 <h3 class="back-terms-heading">TERMS &amp; CONDITIONS</h3>
                 <p class="back-terms-text">
-                    1. This identity credential certifies authorization to operate an official study centre affiliated with {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}.<br>
+                    1. This identity credential certifies authorization to operate an official study centre affiliated with {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}.<br>
                     2. The Centre Director is authorized to conduct approved computer programs, register students, and manage campus facilities per institutional standards.<br>
                     3. This credential remains the property of the Head Office and must be produced upon official verification or academic inspection.
                 </p>
@@ -757,8 +757,8 @@
                 <div class="stamp-center">
                     @if(!empty($centre->seal_url))
                         <img src="{{ $centre->seal_url }}" alt="Seal" style="width: 58px; height: 58px; object-fit: contain;">
-                    @elseif(file_exists(public_path('images/tech-era-seal.png')))
-                        <img src="{{ asset('images/tech-era-seal.png') }}" alt="Tech Era Seal" style="width: 58px; height: 58px; object-fit: contain;">
+                    @elseif(file_exists(public_path('images/skill-bharat-seal.png')))
+                        <img src="{{ asset('images/skill-bharat-seal.png') }}" alt="Skill Bharat Seal" style="width: 58px; height: 58px; object-fit: contain;">
                     @else
                         <svg viewBox="0 0 100 100" style="width: 58px; height: 58px;">
                             <circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="2,1"/>
@@ -767,7 +767,7 @@
                             <path id="backDirSealText" d="M 18,50 A 32,32 0 1,1 82,50 A 32,32 0 1,1 18,50" fill="none"/>
                             <text font-size="7" font-weight="bold" fill="#0369a1" letter-spacing="1">
                                 <textPath href="#backDirSealText" startOffset="50%" text-anchor="middle">
-                                    {{ strtoupper(substr($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER', 0, 24)) }}
+                                    {{ strtoupper(substr($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE', 0, 24)) }}
                                 </textPath>
                             </text>
                             <path d="M40,54 L50,48 L60,54 L50,60 Z M44,57 L44,63 C44,65 56,65 56,63 L56,57" fill="#0284c7" stroke="#0369a1" stroke-width="0.8"/>
@@ -779,7 +779,7 @@
             <!-- Bottom Branding -->
             <div class="back-branding">
                 <h4 class="back-franchise-name">{{ $centre->centre_name ?? 'AUTHORIZED STUDY CENTRE' }}</h4>
-                <div class="back-authorized-by">Authorized by: {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</div>
+                <div class="back-authorized-by">Authorized by: {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</div>
                 <p class="back-address">Corporate H.Q.: {{ $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105' }}</p>
             </div>
 

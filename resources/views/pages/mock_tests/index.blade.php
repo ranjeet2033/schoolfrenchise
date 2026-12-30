@@ -1,11 +1,11 @@
 @extends($layout ?? 'layouts.app')
 
-@section('title', 'Online Mock Tests & Practice Exams | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Online Mock Tests & Practice Exams | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 @section('meta_description', 'Take free and premium online computer mock tests with real-time countdown timer, instant grading, and detailed explanations. No student login required!')
 
 @section('content')
 <!-- Header Banner -->
-<section class="dce-page-banner py-4 py-md-5 text-white">
+<section class="dce-page-banner text-white">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-8">
@@ -18,8 +18,8 @@
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-                <div class="d-inline-flex flex-column gap-2 text-start bg-white bg-opacity-10 p-3 rounded-3 border border-white border-opacity-15">
-                    <div class="small text-white-50 text-uppercase fw-bold" style="font-size: 0.70rem;">Exam Platform Stats</div>
+                <div class="d-inline-flex flex-column gap-2 text-start p-3 rounded-3 border border-warning border-opacity-50 shadow-lg" style="background: rgba(0, 14, 48, 0.82); backdrop-filter: blur(8px);">
+                    <div class="small text-warning text-uppercase fw-bold" style="font-size: 0.70rem; letter-spacing: 0.8px;">Exam Platform Stats</div>
                     <div class="d-flex gap-3">
                         <div>
                             <div class="fs-4 fw-bold text-warning">{{ $stats['total_available'] }}</div>
@@ -93,23 +93,24 @@
                 @endphp
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden d-flex flex-column transition-hover dce-mock-card" style="border: 1px solid #e2e8f0 !important; background: #ffffff;">
-                        <!-- Thumbnail Cover Image (Clickable) -->
-                        @if($test->thumbnail_url)
-                            <a href="{{ route('mock-tests.show', $test->id) }}" class="d-flex align-items-center justify-content-center overflow-hidden border-bottom" style="aspect-ratio: 16 / 10; background-color: #f8fafc;">
-                                <img src="{{ $test->thumbnail_url }}" alt="{{ $test->title }}" class="w-100 h-100" style="object-fit: contain;">
-                            </a>
-                        @endif
-
-                        <!-- Card Top Bar -->
-                        <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
-                            <span class="badge {{ $isFree ? 'bg-success' : 'bg-warning text-dark' }} px-2.5 py-1.5 fw-bold rounded-pill">
+                        <!-- Thumbnail Cover Image (Always shown with Skill Bharat dummy fallback) -->
+                        @php
+                            $fallbackMockImg = $instituteSettings['default_mocktest_url'] ?? asset('images/default-mocktest.jpg');
+                            $mockThumb = $test->thumbnail_url ?: $fallbackMockImg;
+                        @endphp
+                        <a href="{{ route('mock-tests.show', $test->id) }}" class="d-block overflow-hidden border-bottom position-relative" style="aspect-ratio: 16 / 10; background: #001448;">
+                            <img src="{{ $mockThumb }}"
+                                 alt="{{ $test->title }}"
+                                 class="w-100 h-100 object-fit-cover"
+                                 onerror="this.onerror=null; this.src='{{ $fallbackMockImg }}';">
+                            <span class="position-absolute top-0 start-0 m-2 badge {{ $isFree ? 'bg-success' : 'bg-warning text-dark' }} px-2.5 py-1.5 fw-bold shadow-sm">
                                 <i class="fa-solid {{ $isFree ? 'fa-gift' : 'fa-lock' }} me-1"></i>
-                                {{ $isFree ? 'FREE TEST' : 'PREMIUM (₹' . number_format($test->price, 2) . ')' }}
+                                {{ $isFree ? 'FREE TEST' : 'PREMIUM (₹' . number_format($test->price, 0) . ')' }}
                             </span>
-                            <span class="small text-muted font-monospace">
-                                <i class="fa-regular fa-clock me-1 text-primary"></i>{{ $test->duration_minutes }} Mins
+                            <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark bg-opacity-75 text-white px-2 py-1 font-monospace">
+                                <i class="fa-regular fa-clock me-1 text-warning"></i>{{ $test->duration_minutes }} Mins
                             </span>
-                        </div>
+                        </a>
 
                         <!-- Card Body -->
                         <div class="card-body p-3 p-md-4 d-flex flex-column flex-grow-1">

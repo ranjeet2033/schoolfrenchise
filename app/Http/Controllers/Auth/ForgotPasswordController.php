@@ -111,8 +111,8 @@ class ForgotPasswordController extends Controller
         // Send official password reset email
         try {
             $instituteSettings = \App\Models\Setting::getAllKeyValues();
-            $instituteName = $instituteSettings['institute_name'] ?? config('app.name', 'TECH ERA COMPUTER');
-            $fromAddress = config('mail.from.address', 'noreply@techeracomputer.com');
+            $instituteName = $instituteSettings['institute_name'] ?? config('app.name', 'SKILL BHARAT COMPUTER INSTITUTE');
+            $fromAddress = config('mail.from.address', 'noreply@skillbharatcomputer.com');
             if ($fromAddress === 'hello@example.com' && !empty($instituteSettings['contact_email'])) {
                 $fromAddress = $instituteSettings['contact_email'];
             }

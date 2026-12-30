@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Check Student ID Card | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Check Student ID Card | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 @section('meta_description', 'Search and verify student identity card credentials online by Roll No, Registration No or verification token.')
 
 @section('content')
 <div class="dce-page-banner">
     <div class="container text-center">
         <h1>Verify Student ID Card</h1>
-        <p class="text-white-50">Authentic digital verification system for student cards issued by TECH ERA COMPUTER.</p>
+        <p class="text-white-50">Authentic digital verification system for student cards issued by SKILL BHARAT COMPUTER INSTITUTE.</p>
     </div>
 </div>
 

@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Audit Logs & Security Trail - TECH ERA COMPUTER')
+@section('title', 'Audit Logs & Security Trail - SKILL BHARAT COMPUTER INSTITUTE')
 
 @section('content')
 <div class="container-fluid px-0">

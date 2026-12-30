@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#0b1329">
+    <meta name="theme-color" content="{{ $instituteSettings['primary_color'] ?? '#001f6b' }}">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>@yield('title', 'Student Portal - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))</title>
+    <title>@yield('title', 'Student Portal - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))</title>
 
     <!-- Browser Favicon & Touch Icons -->
     <link rel="icon" type="image/x-icon" href="{{ $instituteSettings['favicon_ico_url'] ?? asset('favicon.ico') }}">
@@ -28,18 +28,18 @@
 
     <style>
         :root {
-            --dce-primary: #0284c7;
-            --dce-primary-dark: #0369a1;
-            --dce-primary-light: #38bdf8;
-            --dce-navy: #0b1329;
-            --dce-navy-surface: #0f172a;
-            --dce-accent: #ea580c;
-            --dce-accent-green: #10b981;
-            --dce-text-dark: #0f172a;
-            --dce-text-muted: #64748b;
-            --dce-bg-page: #f8fafc;
+            --dce-primary: {{ $instituteSettings['secondary_color'] ?? '#0047ab' }};
+            --dce-primary-dark: {{ $instituteSettings['primary_color'] ?? '#001f6b' }};
+            --dce-primary-light: #f5a623;
+            --dce-navy: {{ $instituteSettings['primary_color'] ?? '#001f6b' }};
+            --dce-navy-surface: #001448;
+            --dce-accent: {{ $instituteSettings['accent_color'] ?? '#d98a00' }};
+            --dce-accent-green: #0d9488;
+            --dce-text-dark: #0b1736;
+            --dce-text-muted: #475569;
+            --dce-bg-page: #f4f7fb;
             --dce-card-bg: #ffffff;
-            --dce-border-subtle: #e2e8f0;
+            --dce-border-subtle: #dbe3ef;
         }
 
         html, body {
@@ -82,11 +82,84 @@
             border-radius: 6px !important;
         }
 
-        /* Top Brand Navy Header */
+        /* Unified BharatSkills Panel Cards, Tables & Breadcrumbs */
+        main .card {
+            border: 1px solid #dbe3ef !important;
+            border-radius: 12px !important;
+            box-shadow: 0 4px 16px -4px rgba(0, 31, 107, 0.06), 0 1px 3px rgba(0, 31, 107, 0.03) !important;
+        }
+        main .card-header {
+            background-color: #f8fafd !important;
+            border-bottom: 1px solid #e6ecf5 !important;
+        }
+        main .table thead th {
+            background-color: #f1f5fb !important;
+            color: #0b1736 !important;
+            font-size: 0.72rem !important;
+            font-weight: 800 !important;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #dbe3ef !important;
+        }
+        main .breadcrumb {
+            background: #eef3fb;
+            border: 1px solid #dbe3ef;
+            border-radius: 50px;
+            padding: 0.22rem 0.8rem;
+            display: inline-flex;
+            font-size: 0.78rem;
+        }
+        main .breadcrumb a {
+            color: var(--dce-primary, #0047ab);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        /* Global Auto-Styled Hero Page Header Card (All Student Pages) */
+        main > .container > .d-flex.justify-content-between:first-child,
+        main > .container-fluid > .d-flex.justify-content-between:first-child,
+        main > .d-flex.justify-content-between:first-child {
+            background: linear-gradient(115deg, #001240 0%, var(--dce-navy, #001f6b) 55%, var(--dce-primary, #0047ab) 100%) !important;
+            border-radius: 14px !important;
+            padding: 1.25rem 1.5rem !important;
+            margin-bottom: 1.35rem !important;
+            border-bottom: 4px solid var(--dce-accent, #d98a00) !important;
+            box-shadow: 0 10px 26px -10px rgba(0, 20, 72, 0.36) !important;
+            color: #ffffff !important;
+        }
+        main > .container > .d-flex.justify-content-between:first-child h1,
+        main > .container > .d-flex.justify-content-between:first-child h2,
+        main > .container > .d-flex.justify-content-between:first-child h3,
+        main > .container > .d-flex.justify-content-between:first-child h4,
+        main > .container > .d-flex.justify-content-between:first-child .text-dark,
+        main > .d-flex.justify-content-between:first-child h2,
+        main > .d-flex.justify-content-between:first-child .text-dark {
+            color: #ffffff !important;
+        }
+        main > .container > .d-flex.justify-content-between:first-child p,
+        main > .container > .d-flex.justify-content-between:first-child .text-muted,
+        main > .d-flex.justify-content-between:first-child p,
+        main > .d-flex.justify-content-between:first-child .text-muted {
+            color: #dbeafe !important;
+        }
+        main > .container > .d-flex.justify-content-between:first-child .breadcrumb,
+        main > .d-flex.justify-content-between:first-child .breadcrumb {
+            background: rgba(255, 255, 255, 0.14) !important;
+            border: 1px solid rgba(255, 209, 102, 0.4) !important;
+        }
+        main > .container > .d-flex.justify-content-between:first-child .breadcrumb a,
+        main > .d-flex.justify-content-between:first-child .breadcrumb a {
+            color: #f8fafc !important;
+        }
+        main > .container > .d-flex.justify-content-between:first-child .breadcrumb .active,
+        main > .d-flex.justify-content-between:first-child .breadcrumb .active {
+            color: #ffd166 !important;
+        }
+
+        /* Top Brand Navy Header (BharatSkills Royal Navy + Gold Border) */
         .student-header {
-            background: linear-gradient(135deg, #070d1e 0%, #0b1530 50%, #0284c7 100%);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: linear-gradient(110deg, #001240 0%, var(--dce-navy) 52%, var(--dce-primary) 100%);
+            box-shadow: 0 4px 20px rgba(0, 18, 64, 0.28);
+            border-bottom: 3px solid var(--dce-accent);
             position: sticky;
             top: 0;
             z-index: 1030;
@@ -870,21 +943,21 @@
 
                 <!-- Brand Link (Desktop & Mobile) -->
                 <a href="{{ route('student.dashboard') }}" class="d-flex align-items-center gap-2 gap-sm-3 text-white text-decoration-none overflow-hidden">
-                    <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" 
-                         alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" 
-                         class="rounded-2 bg-white p-1 shadow-sm flex-shrink-0" 
-                         style="height: 34px; width: auto; object-fit: contain;">
+                    <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" 
+                         alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" 
+                         class="rounded-circle bg-white shadow-sm flex-shrink-0" 
+                         style="width: 40px; height: 40px; object-fit: cover; border: 2px solid #f5a623; padding: 1px;">
                     <div class="text-start overflow-hidden lh-1">
                         <div class="d-flex align-items-center gap-2 overflow-hidden">
                             <span class="fw-bold text-white text-uppercase text-truncate" style="font-size: 0.9rem; letter-spacing: 0.4px; max-width: 160px;">
-                                {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}
+                                {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}
                             </span>
                             <span class="badge rounded-pill px-2 py-0.5 fw-semibold text-uppercase d-none d-lg-inline-block" style="background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.4); font-size: 0.65rem; color: #38bdf8;">
                                 <i class="fa-solid fa-graduation-cap me-1"></i> Student Portal
                             </span>
                         </div>
                         <div style="font-size: 0.65rem; letter-spacing: 0.3px;" class="mt-0.5 text-truncate">
-                            <span class="d-none d-md-inline text-white-50">{{ $instituteSettings['institute_tagline'] ?? 'Building Digital Skills for the Future' }}</span>
+                            <span class="d-none d-md-inline text-white-50">{{ $instituteSettings['institute_tagline'] ?? 'Learn • Practice • Grow' }}</span>
                             <span class="d-md-none fw-semibold" style="color: #38bdf8;">Student Portal</span>
                         </div>
                     </div>
@@ -966,12 +1039,12 @@
     <div class="offcanvas offcanvas-start student-offcanvas shadow-lg" tabindex="-1" id="studentOffcanvasNav" aria-labelledby="studentOffcanvasNavLabel">
         <div class="offcanvas-header student-offcanvas-header border-bottom border-light border-opacity-10">
             <div class="d-flex align-items-center gap-2" id="studentOffcanvasNavLabel">
-                <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" 
-                     alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA' }}" 
-                     class="rounded-2 bg-white p-1" 
-                     style="height: 32px; width: auto; object-fit: contain;">
+                <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" 
+                     alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT' }}" 
+                     class="rounded-circle bg-white flex-shrink-0 shadow-sm" 
+                     style="width: 38px; height: 38px; object-fit: cover; border: 2px solid #f5a623; padding: 1px;">
                 <div>
-                    <div class="fw-bold small text-white text-uppercase lh-1" style="letter-spacing: 0.5px;">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</div>
+                    <div class="fw-bold small text-white text-uppercase lh-1" style="letter-spacing: 0.5px;">{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</div>
                     <span class="badge rounded-1 px-1.5 py-0.5 fw-bold text-uppercase mt-1" style="background: rgba(2, 132, 199, 0.3); border: 1px solid rgba(56, 189, 248, 0.4); font-size: 0.65rem; color: #38bdf8;">
                         Student Portal
                     </span>

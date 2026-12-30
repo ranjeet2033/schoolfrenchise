@@ -1,6 +1,6 @@
 @extends($layout ?? 'layouts.app')
 
-@section('title', $mockTest->title . ' - Online Mock Test | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', $mockTest->title . ' - Online Mock Test | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 @section('meta_description', 'Take ' . $mockTest->title . '. Timed online test with instant results and certificate. No login required.')
 
 @section('content')
@@ -497,7 +497,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     key: data.key_id,
                     amount: data.amount_paise,
                     currency: data.currency,
-                    name: "{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}",
+                    name: "{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}",
                     description: "Mock Test: " + data.test_title,
                     order_id: data.order_id,
                     prefill: {

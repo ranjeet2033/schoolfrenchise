@@ -105,8 +105,8 @@
     <div class="email-container">
         <!-- Header -->
         <div class="email-header">
-            <h1>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</h1>
-            <p>{{ $instituteSettings['institute_tagline'] ?? 'Building Digital Skills for the Future' }}</p>
+            <h1>{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</h1>
+            <p>{{ $instituteSettings['institute_tagline'] ?? 'Learn • Practice • Grow' }}</p>
         </div>
 
         <!-- Body -->
@@ -114,7 +114,7 @@
             <div class="greeting">Hello {{ $user->name }},</div>
 
             <div class="message-text">
-                We received a request to reset your password for your account on the <strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong> portal.
+                We received a request to reset your password for your account on the <strong>{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</strong> portal.
             </div>
 
             <div class="btn-container">
@@ -133,7 +133,7 @@
 
         <!-- Footer -->
         <div class="email-footer">
-            <p><strong>{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</strong></p>
+            <p><strong>{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</strong></p>
             <p>{{ $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105' }}</p>
             <p>Helpline: {{ $instituteSettings['contact_phone'] ?? '9162384660' }} | Email: {{ $instituteSettings['contact_email'] ?? 'techera.computer@gmail.com' }}</p>
             <p style="margin-top: 10px; color: #94a3b8; font-size: 11px;">This is an automated system notification. Please do not reply directly to this email.</p>

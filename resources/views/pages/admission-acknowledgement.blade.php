@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admission Application Acknowledgement Slip - {{ $application->application_no }} - {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</title>
+    <title>Admission Application Acknowledgement Slip - {{ $application->application_no }} - {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -274,10 +274,10 @@
                 <!-- Header Letterhead -->
                 <div class="letterhead-header text-center">
                     <div class="d-flex align-items-center justify-content-center gap-3 mb-2">
-                        <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" class="rounded bg-white p-1" style="height: 60px; width: auto; object-fit: contain;">
+                        <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" class="rounded bg-white p-1" style="height: 60px; width: auto; object-fit: contain;">
                         <div>
-                            <div class="institute-title">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</div>
-                            <div class="institute-tagline">{{ $instituteSettings['institute_tagline'] ?? 'Building Digital Skills for the Future' }}</div>
+                            <div class="institute-title">{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</div>
+                            <div class="institute-tagline">{{ $instituteSettings['institute_tagline'] ?? 'Learn • Practice • Grow' }}</div>
                             <div class="institute-accreditation">
                                 Premier Institute for Information Technology & Professional Vocational Education
                             </div>
@@ -475,7 +475,7 @@
                 </div>
                 
                 <p class="text-muted small mb-3" style="font-size: 0.75rem; text-align: justify;">
-                    <strong>Declaration:</strong> I hereby declare that all the information and uploaded particulars furnished in this admission application are true, complete, and correct to the best of my knowledge. I agree to abide by all the academic rules, attendance requirements, and examination regulations of {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}. In the event of any document being found fraudulent or misrepresented, my provisional candidature is liable to be terminated immediately.
+                    <strong>Declaration:</strong> I hereby declare that all the information and uploaded particulars furnished in this admission application are true, complete, and correct to the best of my knowledge. I agree to abide by all the academic rules, attendance requirements, and examination regulations of {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}. In the event of any document being found fraudulent or misrepresented, my provisional candidature is liable to be terminated immediately.
                 </p>
 
                 <div class="row g-3 mb-3 text-center">

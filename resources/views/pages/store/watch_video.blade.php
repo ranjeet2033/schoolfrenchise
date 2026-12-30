@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Watch Course: ' . $product->title . ' | ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Watch Course: ' . $product->title . ' | ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 @section('meta_description', 'Authorized Video Learning Hub for ' . $product->title)
 
 @section('content')

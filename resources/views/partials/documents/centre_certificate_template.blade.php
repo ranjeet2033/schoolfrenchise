@@ -1,16 +1,16 @@
 {{-- SHARED MASTER AUTHORIZED STUDY CENTRE AFFILIATION CERTIFICATE (A4 LANDSCAPE) --}}
 @php
-    $instName = strtoupper($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER');
-    $parentFoundation = 'TECH ERA COMPUTER (OPC) PVT. LTD.';
+    $instName = strtoupper($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE');
+    $parentFoundation = 'SKILL BHARAT COMPUTER INSTITUTE';
     $cinNumber = 'U85499BR2026OPC090202';
     $regOffice = $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105';
     $helplinePhone = $instituteSettings['contact_phone'] ?? '9162384660';
-    $officialEmail = $instituteSettings['official_email'] ?? 'info@techeracomputer.in';
-    $websiteUrl = $instituteSettings['website'] ?? 'www.techeracomputer.in';
+    $officialEmail = $instituteSettings['official_email'] ?? 'info@skillbharatcomputer.com';
+    $websiteUrl = $instituteSettings['website'] ?? 'www.skillbharatcomputer.com';
 
-    $techEraLogo = $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png');
+    $techEraLogo = $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png');
     $centreLogo = $centre->centre_logo_url ?? null;
-    $masterSeal = asset('images/tech-era-seal.png') . '?v=' . @filemtime(public_path('images/tech-era-seal.png'));
+    $masterSeal = asset('images/skill-bharat-seal.png') . '?v=' . @filemtime(public_path('images/skill-bharat-seal.png'));
     $masterSignature = asset('images/deepak-kumar-signature.png') . '?v=' . @filemtime(public_path('images/deepak-kumar-signature.png'));
     $examControllerSignature = asset('images/exam-controller-signature.png') . '?v=' . @filemtime(public_path('images/exam-controller-signature.png'));
 
@@ -43,12 +43,12 @@
             <div class="ccert-content">
                 <!-- 1. HEADER SECTION -->
                 <div class="ccert-header-layout">
-                    <!-- Left: Tech Era Transparent Logo -->
+                    <!-- Left: Skill Bharat Transparent Logo -->
                     <div class="ccert-logo-box">
                         <img src="{{ $techEraLogo }}"
                              alt="{{ $instName }}"
                              class="ccert-main-logo"
-                             onerror="this.onerror=null;this.src='{{ asset('images/tech-era-logo.png') }}';">
+                             onerror="this.onerror=null;this.src='{{ asset('images/skill-bharat-logo.png') }}';">
                     </div>
 
                     <!-- Center: Institute Legal & Brand Info -->
@@ -135,7 +135,7 @@
                         <!-- Transparent Mohar -->
                         <div class="ccert-verified-cell">
                             <div class="ccert-seal-wrap">
-                                <img src="{{ $masterSeal }}" alt="Tech Era Official Mohar" class="ccert-verified-seal-img">
+                                <img src="{{ $masterSeal }}" alt="Skill Bharat Official Mohar" class="ccert-verified-seal-img">
                             </div>
                             <div class="ccert-sign-label">Official Mohar</div>
                             <div class="ccert-sign-org">H.O. SEAL</div>

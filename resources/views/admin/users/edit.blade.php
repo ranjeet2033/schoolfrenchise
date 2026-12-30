@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit User - ' . $user->name . ' - TECH ERA COMPUTER')
+@section('title', 'Edit User - ' . $user->name . ' - SKILL BHARAT COMPUTER INSTITUTE')
 
 @section('content')
 <div class="container-fluid px-0" style="max-width: 900px;">

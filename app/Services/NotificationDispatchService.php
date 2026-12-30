@@ -26,14 +26,15 @@ class NotificationDispatchService
         $loginUrl = url('/student');
         $passwordText = $plainPassword ? " Temporary Password: {$plainPassword}." : " Default password is your mobile number.";
 
-        $message = "Dear {$name}, congratulations! Your admission at TECH ERA COMPUTER for {$courseTitle} has been officially approved. Reg No: {$regNo}, Roll No: {$rollNo}. Access your Student Portal at {$loginUrl}.{$passwordText} - TECH ERA COMPUTER";
+        $brand = \App\Models\Setting::get('institute_name', 'SKILL BHARAT COMPUTER INSTITUTE');
+        $message = "Dear {$name}, congratulations! Your admission at {$brand} for {$courseTitle} has been officially approved. Reg No: {$regNo}, Roll No: {$rollNo}. Access your Student Portal at {$loginUrl}.{$passwordText} - {$brand}";
 
         // 1. Create System Notification for Student
         if ($student->user_id) {
             SystemNotification::create([
                 'user_id' => $student->user_id,
                 'title' => 'Admission Approved & Portal Activated',
-                'message' => "Welcome to TECH ERA COMPUTER! Your Roll No is {$rollNo} and Reg No is {$regNo}.",
+                'message' => "Welcome to {$brand}! Your Roll No is {$rollNo} and Reg No is {$regNo}.",
                 'type' => 'system',
                 'action_url' => '/student/profile',
                 'data' => [
@@ -66,10 +67,11 @@ class NotificationDispatchService
         $name = $student?->full_name ?? 'Student';
         $amount = number_format((float) $receipt->amount, 2);
         $receiptNo = $receipt->receipt_no;
-        $centreName = $receipt->centre?->centre_name ?? 'TECH ERA COMPUTER';
+        $brand = \App\Models\Setting::get('institute_name', 'SKILL BHARAT COMPUTER INSTITUTE');
+        $centreName = $receipt->centre?->centre_name ?? $brand;
         $receiptUrl = url("/student/fees/receipts/{$receipt->id}");
 
-        $message = "Dear {$name}, your fee payment of Rs. {$amount} has been successfully received at {$centreName}. Receipt No: {$receiptNo}. Download your computerized receipt: {$receiptUrl}. - TECH ERA COMPUTER";
+        $message = "Dear {$name}, your fee payment of Rs. {$amount} has been successfully received at {$centreName}. Receipt No: {$receiptNo}. Download your computerized receipt: {$receiptUrl}. - {$brand}";
 
         // 1. Create System Notification for Student
         if ($student?->user_id) {
@@ -108,7 +110,8 @@ class NotificationDispatchService
         $examDate = $exam->exam_date ? $exam->exam_date->format('d M, Y') : 'Announced Date';
         $downloadUrl = url("/student/exams/{$exam->id}/admit-card");
 
-        $message = "Dear {$name}, your Admit Card / Hall Ticket for {$examTitle} scheduled on {$examDate} has been released. Please download and print your hall ticket: {$downloadUrl}. - TECH ERA COMPUTER";
+        $brand = \App\Models\Setting::get('institute_name', 'SKILL BHARAT COMPUTER INSTITUTE');
+        $message = "Dear {$name}, your Admit Card / Hall Ticket for {$examTitle} scheduled on {$examDate} has been released. Please download and print your hall ticket: {$downloadUrl}. - {$brand}";
 
         if ($student->user_id) {
             SystemNotification::create([
@@ -147,7 +150,8 @@ class NotificationDispatchService
         $certNo = $certificate->certificate_no;
         $verifyUrl = url('/check-certificate-marksheet');
 
-        $message = "Congratulations {$name}! Your official Certificate #{$certNo} for {$courseName} has been officially issued by Central Examination Board. Verify online at {$verifyUrl}. - TECH ERA COMPUTER";
+        $brand = \App\Models\Setting::get('institute_name', 'SKILL BHARAT COMPUTER INSTITUTE');
+        $message = "Congratulations {$name}! Your official Certificate #{$certNo} for {$courseName} has been officially issued by Central Examination Board. Verify online at {$verifyUrl}. - {$brand}";
 
         if ($student?->user_id) {
             SystemNotification::create([
@@ -187,7 +191,8 @@ class NotificationDispatchService
         $balAfter = number_format((float) $txn->balance_after, 2);
         $ref = $txn->reference_no;
 
-        $message = "Dear {$centreName}, your franchise wallet has been {$type}ed with Rs. {$amount}. Current Balance: Rs. {$balAfter}. Ref: {$ref}. - TECH ERA COMPUTER";
+        $brand = \App\Models\Setting::get('institute_name', 'SKILL BHARAT COMPUTER INSTITUTE');
+        $message = "Dear {$centreName}, your franchise wallet has been {$type}ed with Rs. {$amount}. Current Balance: Rs. {$balAfter}. Ref: {$ref}. - {$brand}";
 
         if ($centre?->user_id) {
             SystemNotification::create([
@@ -245,7 +250,8 @@ class NotificationDispatchService
                 ]);
             }
 
-            $dispatchResult = self::sendRaw($recipientUser?->mobile, "Dear {$recipientUser?->name}, you have a new response on your support ticket #{$ticket->ticket_no} at TECH ERA COMPUTER. View details: " . url($url), 'both');
+            $brand = \App\Models\Setting::get('institute_name', 'SKILL BHARAT COMPUTER INSTITUTE');
+            $dispatchResult = self::sendRaw($recipientUser?->mobile, "Dear {$recipientUser?->name}, you have a new response on your support ticket #{$ticket->ticket_no} at {$brand}. View details: " . url($url), 'both');
         } else {
             // Student or centre user replied, notify assigned staff or super admin
             $recipientUser = $ticket->assignee ?? \App\Models\User::where('role', 'super_admin')->first();

@@ -75,10 +75,10 @@
     <!-- Header -->
     <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
         <div class="d-flex align-items-center gap-3">
-            <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}" class="rounded bg-white p-1" style="height: 55px; width: auto; object-fit: contain;">
+            <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" alt="{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}" class="rounded bg-white p-1" style="height: 55px; width: auto; object-fit: contain;">
             <div>
-                <h4 class="brand-title mb-0" style="color: #0284c7;">{{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }}</h4>
-                <div class="small text-muted fw-semibold">{{ $instituteSettings['institute_tagline'] ?? 'Building Digital Skills for the Future' }}</div>
+                <h4 class="brand-title mb-0" style="color: #0284c7;">{{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }}</h4>
+                <div class="small text-muted fw-semibold">{{ $instituteSettings['institute_tagline'] ?? 'Learn • Practice • Grow' }}</div>
                 <div class="small text-muted">Campus: {{ $instituteSettings['corporate_address'] ?? 'Sasbahana, Sheikhpura, Bihar - 801105' }} | Helpline: {{ $instituteSettings['contact_phone'] ?? '9162384660' }}</div>
             </div>
         </div>

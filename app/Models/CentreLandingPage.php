@@ -62,7 +62,7 @@ class CentreLandingPage extends Model
         if (!empty($this->custom_logo)) {
             return asset('storage/' . $this->custom_logo);
         }
-        return $this->centre?->centre_logo_url ?? asset('images/tech-era-logo.png');
+        return $this->centre?->centre_logo_url ?? asset('images/skill-bharat-logo.png');
     }
 
     public function getEffectiveOwnerPhotoUrlAttribute(): string

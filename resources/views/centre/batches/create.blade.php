@@ -1,6 +1,6 @@
 @extends('layouts.centre')
 
-@section('title', 'Create Training Batch - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Create Training Batch - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="mb-4">

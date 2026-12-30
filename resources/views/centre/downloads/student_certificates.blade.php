@@ -1,6 +1,6 @@
 @extends('layouts.centre')
 
-@section('title', 'Student Certificates - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Student Certificates - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
@@ -148,7 +148,7 @@
                             @php
                                 $rMob = preg_replace('/[^0-9]/', '', $cert->student->mobile ?? '');
                                 if (strlen($rMob) === 10) { $rMob = '91' . $rMob; }
-                                $instName = $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER';
+                                $instName = $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE';
                                 $vLink = $cert->verification_url ?? route('verify.cert.direct', ['cert_no' => $cert->certificate_no]);
                                 $rowWaText = "🎓 *Official Course Certificate Issued!*\n\n"
                                     . "🏛️ *Institution:* {$instName}\n"

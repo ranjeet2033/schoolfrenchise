@@ -183,7 +183,7 @@ class AdminAdmissionController extends Controller
             $rollNo = "DCE" . substr($year, -2) . rand(10000, 99999);
 
             // Create or Link Student User
-            $userEmail = !empty($application->email) ? $application->email : "student_{$rollNo}@techeracomputer.in";
+            $userEmail = !empty($application->email) ? $application->email : "student_{$rollNo}@skillbharatcomputer.com";
             $studentUser = User::firstOrCreate(
                 ['mobile' => $application->mobile],
                 [

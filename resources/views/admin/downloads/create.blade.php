@@ -45,7 +45,7 @@
                 <div class="card-body p-4">
                     <div class="mb-3">
                         <label class="form-label fw-semibold small">Resource Title <span class="text-danger">*</span></label>
-                        <input type="text" name="title" class="form-control @error('title') is-invalid @enderror" value="{{ old('title') }}" required placeholder="e.g. Tech Era Official Prospectus 2026-27">
+                        <input type="text" name="title" class="form-control @error('title') is-invalid @enderror" value="{{ old('title') }}" required placeholder="e.g. Skill Bharat Official Prospectus 2026-27">
                         @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
 

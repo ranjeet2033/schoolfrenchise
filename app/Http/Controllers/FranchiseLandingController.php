@@ -78,7 +78,7 @@ class FranchiseLandingController extends Controller
             $landingPage = CentreLandingPage::create([
                 'centre_id'       => $centre->id,
                 'slug'            => strtolower($centre->centre_code),
-                'tagline'         => 'Authorized Tech Era Computer Education Centre',
+                'tagline'         => 'Authorized Skill Bharat Computer Institute Education Centre',
                 'theme_color'     => '#0d2238',
                 'accent_color'    => '#8f9f1b',
                 'about_heading'   => 'About ' . $centre->centre_name,

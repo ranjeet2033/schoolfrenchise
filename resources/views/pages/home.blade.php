@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER') . ' - Building Digital Skills for the Future')
-@section('meta_description', 'TECH ERA COMPUTER, Sasbahana, Sheikhpura, Bihar - Leading Computer Training Institute offering ADCA, DCA, Typing, Tally Prime with GST, and Programming courses.')
+@section('title', ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE') . ' - Learn • Practice • Grow')
+@section('meta_description', 'SKILL BHARAT COMPUTER INSTITUTE, Sasbahana, Sheikhpura, Bihar - Leading Computer Training Institute offering ADCA, DCA, Typing, Tally Prime with GST, and Programming courses.')
 
 @section('content')
     @if(isset($banners) && $banners->isNotEmpty())
@@ -423,14 +423,14 @@
     <!-- 5.6 Online Mock Tests Section (6 Mock Tests) -->
     @include('partials.mock_tests_section')
 
-    <!-- 6. Why Study With Us (Why Choose TECH ERA COMPUTER - 2-Column Mobile Optimized) -->
+    <!-- 6. Why Study With Us (Why Choose SKILL BHARAT COMPUTER INSTITUTE - 2-Column Mobile Optimized) -->
     <section class="py-5 dce-why-section border-top border-bottom">
         <div class="container">
             <div class="dce-section-header">
                 <span class="dce-section-tag bg-primary-subtle text-primary">
                     <i class="fa-solid fa-award me-1"></i> Why Study With Us
                 </span>
-                <h2 class="dce-section-title">Why Choose TECH ERA COMPUTER?</h2>
+                <h2 class="dce-section-title">Why Choose SKILL BHARAT COMPUTER INSTITUTE?</h2>
                 <p class="dce-section-subtitle">
                     Equipping students with modern technical skills for competitive exams, accounting roles, and high-growth IT careers with 100% practical lab training.
                 </p>
@@ -654,7 +654,7 @@
                     <img id="homeGalleryModalImage" src="" alt="" class="img-fluid" style="max-height: 75vh; width: auto; object-fit: contain;">
                 </div>
                 <div class="modal-footer border-0 bg-light py-2 px-3 d-flex justify-content-between align-items-center">
-                    <small class="text-muted"><i class="fa-solid fa-certificate text-warning me-1"></i> {{ $instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER' }} &bull; Verified Campus Photo</small>
+                    <small class="text-muted"><i class="fa-solid fa-certificate text-warning me-1"></i> {{ $instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE' }} &bull; Verified Campus Photo</small>
                     <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
                 </div>
             </div>
@@ -1099,7 +1099,7 @@
                     <i class="fa-solid fa-star me-1"></i> Student Reviews
                 </span>
                 <h2 class="dce-section-title">What Our Students Say</h2>
-                <p class="dce-section-subtitle">Real feedback from students who transformed their technical skills and built successful careers with TECH ERA COMPUTER.</p>
+                <p class="dce-section-subtitle">Real feedback from students who transformed their technical skills and built successful careers with SKILL BHARAT COMPUTER INSTITUTE.</p>
             </div>
 
             <div class="row g-3 g-lg-4">
@@ -1112,7 +1112,7 @@
                             <span class="badge bg-primary-subtle text-primary small">ADCA Graduate</span>
                         </div>
                         <p class="dce-testimonial-quote">
-                            "The 1:1 computer ratio at TECH ERA helped me practice coding and advanced Excel without waiting for turns. I received my QR-verified diploma and got placed as a Computer Operator in Sheikhpura!"
+                            "The 1:1 computer ratio at SKILL BHARAT helped me practice coding and advanced Excel without waiting for turns. I received my QR-verified diploma and got placed as a Computer Operator in Sheikhpura!"
                         </p>
                         <div class="dce-testimonial-user mt-auto pt-3 border-top">
                             <div class="dce-testimonial-avatar bg-primary text-white">AK</div>
@@ -1177,9 +1177,9 @@
                     <span class="dce-section-tag bg-primary-subtle text-primary mb-2">
                         <i class="fa-solid fa-building-columns me-1"></i> About The Institute
                     </span>
-                    <h2 class="display-6 fw-extrabold text-dark mb-3">Welcome to TECH ERA COMPUTER</h2>
+                    <h2 class="display-6 fw-extrabold text-dark mb-3">Welcome to SKILL BHARAT COMPUTER INSTITUTE</h2>
                     <p class="text-muted lead fs-6">
-                        <strong>TECH ERA COMPUTER</strong> is an advanced technical and vocational computer education institute committed to excellence across India.
+                        <strong>SKILL BHARAT COMPUTER INSTITUTE</strong> is an advanced technical and vocational computer education institute committed to excellence across India.
                     </p>
                     <p class="text-secondary" style="line-height: 1.7;">
                         Our mission is to empower youth and students everywhere with high-demand digital skills, software literacy, accounting competence, and certified vocational training. From basic computer concepts to advanced programming, accounting with GST, and rapid bilingual typing, we guide each student toward real-world self-reliance and career success.
@@ -1197,12 +1197,12 @@
                 <div class="col-lg-6">
                     <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
                         <div class="d-flex align-items-center gap-3 mb-4">
-                            <img src="{{ $instituteSettings['logo_url'] ?? asset('images/tech-era-logo.png') }}" 
-                                 alt="Tech Era Logo" 
+                            <img src="{{ $instituteSettings['logo_url'] ?? asset('images/skill-bharat-logo.png') }}" 
+                                 alt="Skill Bharat Logo" 
                                  class="img-fluid" 
                                  style="max-height: 58px; width: auto;">
                             <div>
-                                <h4 class="fw-bold text-dark mb-0">TECH ERA COMPUTER</h4>
+                                <h4 class="fw-bold text-dark mb-0">SKILL BHARAT COMPUTER INSTITUTE</h4>
                                 <span class="text-muted small">Campus & Admissions Desk</span>
                             </div>
                         </div>

@@ -1,6 +1,6 @@
 @extends('layouts.centre')
 
-@section('title', 'Centre Director Dashboard - ' . ($instituteSettings['institute_name'] ?? 'TECH ERA COMPUTER'))
+@section('title', 'Centre Director Dashboard - ' . ($instituteSettings['institute_name'] ?? 'SKILL BHARAT COMPUTER INSTITUTE'))
 
 @section('content')
 <!-- Header Banner Card -->
