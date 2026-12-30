@@ -294,7 +294,7 @@ section .card.shadow-lg {
     transform: scale(0.97);
 }
 
-/* Header & Navbar */
+/* Header & Navbar (High z-index so dropdowns always float ABOVE ticker & badges marquee) */
 .dce-navbar {
     background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(14px);
@@ -302,6 +302,18 @@ section .card.shadow-lg {
     border-bottom: 1px solid rgba(0, 31, 107, 0.1);
     box-shadow: 0 6px 24px -6px rgba(0, 31, 107, 0.1);
     transition: var(--dce-transition);
+    position: relative;
+    z-index: 1050;
+}
+
+.dce-navbar .dropdown-menu {
+    z-index: 1080 !important;
+}
+
+.dce-marquee-container,
+.govt-accreditation-marquee {
+    position: relative;
+    z-index: 10;
 }
 
 .dce-brand-logo {
